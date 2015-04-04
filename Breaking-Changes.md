@@ -20,35 +20,35 @@ This page lists features present in NUnit 2.6, which are either removed in NUnit
 
 ######Assertions and Constraints
 
-|          Feature                     |          Notes                                        |
-|--------------------------------------|-------------------------------------------------------|
-| **Assert.IsNullOrEmpty**             | No longer supported. Use `Assert.That(..., Is.Null.Or.Empty)` |
-| **Assert.IsNotNullOrEmpty**          | No longer supported. Use `Assert.That(..., Is.Not.Null.Or.Empty)` |
-| **Is.InstanceOfType**                | No longer supported. Use `Is.InstanceOf`                    |
-| **Is.StringStarting**                | Deprecated. Use `Does.StartWith` |
-| **Is.StringContaining**              | Deprecated. Use `Does.Contain` |
-| **Is.StringEnding**                  | Deprecated. Use `Does.EndWith` |
-| **Is.StringMatching**                | Deprecated. Use `Does.Match` |
-| **NullOrEmptyStringConstraint**      | No longer supported. See `Assert.IsNullOrEmpty` above   |
-| **SubDirectoryContainsConstraint**   | No longer supported. Various alternatives are available.    |
-| **Text.All**                         | No longer supported. Use `Does.All` |
-| **Text.Contains**                    | No longer supported. Use `Does.Contain` or `Contains.Substring` |
-| **Text.DoesNotContain**              | No longer supported. Use `Does.Not.Contain` |
-| **Text.StartsWith**                  | No longer supported. Use `Does.StartWith` |
-| **Text.DoesNotStartWith**            | No longer supported. Use `Does.Not.StartWith` |
-| **Text.EndsWith**                    | No longer supported. Use `Does.EndWith` |
-| **Text.DoesNotEndWith**              | No longer supported. Use `Does.Not.EndWith` |
-| **Text.Matches**                     | No longer supported. Use `Does.Match` |
-| **Text.DoesNotMatch**                | No longer supported. Use `Does.Not.Match` |
+|          Feature                 |          Notes                                        |
+|----------------------------------|-------------------------------------------------------|
+| Assert.IsNullOrEmpty             | No longer supported. Use `Assert.That(..., Is.Null.Or.Empty)` |
+| Assert.IsNotNullOrEmpty          | No longer supported. Use `Assert.That(..., Is.Not.Null.Or.Empty)` |
+| Is.InstanceOfType                | No longer supported. Use `Is.InstanceOf`                    |
+| Is.StringStarting                | Deprecated. Use `Does.StartWith` |
+| Is.StringContaining              | Deprecated. Use `Does.Contain` |
+| Is.StringEnding                  | Deprecated. Use `Does.EndWith` |
+| Is.StringMatching                | Deprecated. Use `Does.Match` |
+| NullOrEmptyStringConstraint      | No longer supported. See `Assert.IsNullOrEmpty` above   |
+| SubDirectoryContainsConstraint   | No longer supported. Various alternatives are available.    |
+| Text.All                         | No longer supported. Use `Does.All` |
+| Text.Contains                    | No longer supported. Use `Does.Contain` or `Contains.Substring` |
+| Text.DoesNotContain              | No longer supported. Use `Does.Not.Contain` |
+| Text.StartsWith                  | No longer supported. Use `Does.StartWith` |
+| Text.DoesNotStartWith            | No longer supported. Use `Does.Not.StartWith` |
+| Text.EndsWith                    | No longer supported. Use `Does.EndWith` |
+| Text.DoesNotEndWith              | No longer supported. Use `Does.Not.EndWith` |
+| Text.Matches                     | No longer supported. Use `Does.Match` |
+| Text.DoesNotMatch                | No longer supported. Use `Does.Not.Match` |
 
 ######Other Framework Features
 
-|          Feature                     |          Notes                                        |
-|--------------------------------------|-------------------------------------------------------|
-| **Addins**                           | No longer supported. See [[Addin Replacement in the Framework]]. |
-| **CurrentDirectory**                 | No longer set to the directory containing the test assembly. Use `TestContext.TestDirectory` to locate that directory. |
-| **NUnitLite**                        | NUnitLite executable tests must now reference nunit.framework in addition to nunitlite. |
-| **SetUpFixture**                     | Now uses `OneTimeSetUpAttribute` and `OneTimeTearDownAttribute` to designate higher-level setup and teardown methods. `SetUpAttribute` and `TearDownAttribute` are no longer allowed. |
+|      Feature       |          Notes                                        |
+|--------------------|-------------------------------------------------------|
+| Addins             | No longer supported. See [[Addin Replacement in the Framework]]. |
+| CurrentDirectory   | No longer set to the directory containing the test assembly. Use `TestContext.TestDirectory` to locate that directory. |
+| NUnitLite          | NUnitLite executable tests must now reference nunit.framework in addition to nunitlite. |
+| SetUpFixture       | Now uses `OneTimeSetUpAttribute` and `OneTimeTearDownAttribute` to designate higher-level setup and teardown methods. `SetUpAttribute` and `TearDownAttribute` are no longer allowed. |
 
 ######Console Command-line Options
 

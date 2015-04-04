@@ -17,46 +17,39 @@
 
 ####Engine
 
-<ul>
-<li>The engine API has now been finalized. It permits specifying a minimum version of the engine that a runner is able to use. The best installed version of the engine will be loaded. Third-party runners may override the selection process by including a copy of the engine in their installation directory and specifying that it must be used.
-<li>The V2 framework driver now uses the event listener and test listener passed to it by the runner. This corrects several outstanding issues  caused by events not being received and allows selecting V2 tests to  be run from the command-line, in the same way that V3 tests are selected.
-</ul>
+ * The engine API has now been finalized. It permits specifying a minimum version of the engine that a runner is able to use. The best installed version of the engine will be loaded. Third-party runners may override the selection process by including a copy of the engine in their installation directory and specifying that it must be used.
+ * The V2 framework driver now uses the event listener and test listener passed to it by the runner. This corrects several outstanding issues  caused by events not being received and allows selecting V2 tests to  be run from the command-line, in the same way that V3 tests are selected.
 
 ####Console
 
-<ul>
-<li>The console now defaults to not using shadowcopy. There is a new option
-<b>--shadowcopy</b> to turn it on if needed.
-</ul>
+ * The console now defaults to not using shadowcopy. There is a new option **--shadowcopy** to turn it on if needed.
 
 ####Issues Resolved
 
-<ul>
-<li>224	Silverlight Support
-<li>318	TestActionAttribute: Retrieving the TestFixture
-<li>428	Add ExpectedExceptionAttribute to C# samples
-<li>440	Automatic selection of Test Engine to use
-<li>450	Create master install that includes the framework, engine and console installs
-<li>477	Assert does not work with ArraySegment
-<li>482	nunit-console has multiple errors related to -framework option
-<li>483	Adds constraint for asserting that a dictionary contains a particular key
-<li>484	Missing file in NUnit.Console nuget package
-<li>485	Can't run v2 tests with nunit-console 3.0
-<li>487	NUnitLite can't load assemblies by their file name
-<li>488	Async setup and teardown still don't work
-<li>497	Framework installer shold register the portable framework
-<li>504	Option --workers:0 is ignored
-<li>508	Travis builds with failure in engine tests show as successful
-<li>509	Under linux, not all mono profiles are listed as available
-<li>512	Drop the .NET 3.5 build
-<li>517	V2 FrameworkDriver does not make use of passed in TestEventListener
-<li>523	Provide an option to disable shadowcopy in NUnit v3
-<li>528	V2 FrameworkDriver does not make use of passed in TestFilter
-<li>530	Color display for Silverlight runner
-<li>531	Display text output from tests in Silverlight runner
-<li>534	Add classname and methodname to test result xml
-<li>541	Console help doesn't indicate defaults
-</ul>
+ * 224	Silverlight Support
+ * 318	TestActionAttribute: Retrieving the TestFixture
+ * 428	Add ExpectedExceptionAttribute to C# samples
+ * 440	Automatic selection of Test Engine to use
+ * 450	Create master install that includes the framework, engine and console installs
+ * 477	Assert does not work with ArraySegment
+ * 482	nunit-console has multiple errors related to -framework option
+ * 483	Adds constraint for asserting that a dictionary contains a particular key
+ * 484	Missing file in NUnit.Console nuget package
+ * 485	Can't run v2 tests with nunit-console 3.0
+ * 487	NUnitLite can't load assemblies by their file name
+ * 488	Async setup and teardown still don't work
+ * 497	Framework installer shold register the portable framework
+ * 504	Option --workers:0 is ignored
+ * 508	Travis builds with failure in engine tests show as successful
+ * 509	Under linux, not all mono profiles are listed as available
+ * 512	Drop the .NET 3.5 build
+ * 517	V2 FrameworkDriver does not make use of passed in TestEventListener
+ * 523	Provide an option to disable shadowcopy in NUnit v3
+ * 528	V2 FrameworkDriver does not make use of passed in TestFilter
+ * 530	Color display for Silverlight runner
+ * 531	Display text output from tests in Silverlight runner
+ * 534	Add classname and methodname to test result xml
+ * 541	Console help doesn't indicate defaults
 
 <h3>NUnit 3.0.0 Alpha 5 - January 30, 2015</h3>
 

@@ -21,16 +21,9 @@
 
 <p>Beginning with NUnit 2.4, a new "Constraint-based" model was 
    introduced. This approach uses a single method of the Assert class
-   for all assertions, passing a <?php echo nunit_doc_link("constraintModel", "Constraint") ?>
-   object that specifies the test to be performed.
+   for all assertions, passing a [[constraint object|Constraints]]
+   that specifies the test to be performed.
 
 <p>This constraint-based model is now used internally by NUnit
    for all assertions. The methods of the classic approach have been 
    re-implemented on top of this new model.
-   
-   <!--
-<h4>See Also...</h4>
-<ul>
-<li>
-</ul>
--->

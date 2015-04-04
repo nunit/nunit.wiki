@@ -4,20 +4,16 @@
 
 ####General
 
-<ul>
-<li>There is now a master windows installer for the framework, engine and console runner.
-</ul>
+ * There is now a master windows installer for the framework, engine and console runner.
 
 ####Framework
 
-<ul>
-<li>We no longer create a separate framework build for .NET 3.5. The 2.0 and 3.5 builds were essentially the same, so the former should now be used under both runtimes.
-<li>A new Constraint, <b>DictionaryContainsKeyConstraint</b>, may be used to test that a specified key is present in a dictionary.
-<li><b>LevelOfParallelizationAttribute</b> has been renamed to <b>LevelOfParallelismAttribute</b>.
-<li>The Silverlight runner now displays output in color and includes any text output created by the tests.
-<li>The class and method names of each test are included in the output xml where applicable.
-<li>String arguments used in test case names are now truncated to 40 rather than 20 characters.
-</ul>
+ * We no longer create a separate framework build for .NET 3.5. The 2.0 and 3.5 builds were essentially the same, so the former should now be used under both runtimes.
+ * A new Constraint, <b>DictionaryContainsKeyConstraint</b>, may be used to test that a specified key is present in a dictionary.
+ * <b>LevelOfParallelizationAttribute</b> has been renamed to <b>LevelOfParallelismAttribute</b>.
+ * The Silverlight runner now displays output in color and includes any text output created by the tests.
+ * The class and method names of each test are included in the output xml where applicable.
+ * String arguments used in test case names are now truncated to 40 rather than 20 characters.
 
 ####Engine
 

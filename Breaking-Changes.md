@@ -1,24 +1,24 @@
 This page lists features present in NUnit 2.6, which are either removed in NUnit 3.0 or have had their behavior modified in a way that will break existing code.
 
-#####Attributes
+######Attributes
 
-|            Name                      |          Notes                                        |
-|--------------------------------------|-------------------------------------------------------|
-| **ExpectedExceptionAttribute**       | No longer supported. Use `Assert.Throws` or `Assert.That`. |
-| **IgnoreAttribute**                  | The reason is now mandatory |
-| **RequiredAddinAttribute             | No longer supported.
-| **RequiresMTAAttribute**             | Deprecated. Use `ApartmentAttribute`                    |
-| **RequiresSTAAttribute**             | Deprecated. Use `ApartmentAttribute`                    |
-| **SuiteAttribute**                   | No longer supported. |
-| **System.MTAThreadAttribute**        | No longer treated as `RequiresMTAAttribute`             |
-| **System.STAThreadAttribute**        | No longer treated as `RequiresSTAAttribute`             | 
-| **TearDown** and **OneTimeTearDown** | There is a change to the logic by which teardown methods are called. See [[SetUp and TearDown]] for details. |
-| **TestCaseAttribute**                | Named parameter `Result=` is no longer supported. Use `ExpectedResult=`. Named parameter Ignore= now takes a string, giving the reason for ignoring the test.|
-| **TestFixtureAttribute**             | Named parameter Ignore= now takes a string, giving the reason for ignoring the test. |
-| **TestFixtureSetUpAttribute**        | Deprecated. Use `OneTimeSetUpAttribute'.  |
-| **TestFixtureTearDownAttribute**     | Deprecated. Use `OneTimeTearDownAttribute'.  |
+|            Name              |          Notes                                        |
+|------------------------------|-------------------------------------------------------|
+| ExpectedExceptionAttribute   | No longer supported. Use `Assert.Throws` or `Assert.That`. |
+| IgnoreAttribute              | The reason is now mandatory |
+| RequiredAddinAttribute       | No longer supported. |
+| RequiresMTAAttribute         | Deprecated. Use `ApartmentAttribute`                    |
+| RequiresSTAAttribute         | Deprecated. Use `ApartmentAttribute`                    |
+| SuiteAttribute               | No longer supported. |
+| System.MTAThreadAttribute    | No longer treated as `RequiresMTAAttribute`             |
+| System.STAThreadAttribute    | No longer treated as `RequiresSTAAttribute`             | 
+| TearDown and OneTimeTearDown | There is a change to the logic by which teardown methods are called. See [[SetUp and TearDown]] for details. |
+| TestCaseAttribute            | Named parameter `Result=` is no longer supported. Use `ExpectedResult=`. Named parameter Ignore= now takes a string, giving the reason for ignoring the test.|
+| TestFixtureAttribute         | Named parameter Ignore= now takes a string, giving the reason for ignoring the test. |
+| TestFixtureSetUpAttribute    | Deprecated. Use `OneTimeSetUpAttribute'.  |
+| TestFixtureTearDownAttribute | Deprecated. Use `OneTimeTearDownAttribute'.  |
 
-#####Assertions and Constraints
+######Assertions and Constraints
 
 |          Feature                     |          Notes                                        |
 |--------------------------------------|-------------------------------------------------------|
@@ -41,7 +41,7 @@ This page lists features present in NUnit 2.6, which are either removed in NUnit
 | **Text.Matches**                     | No longer supported. Use `Does.Match` |
 | **Text.DoesNotMatch**                | No longer supported. Use `Does.Not.Match` |
 
-#####Other Framework Features
+######Other Framework Features
 
 |          Feature                     |          Notes                                        |
 |--------------------------------------|-------------------------------------------------------|
@@ -50,7 +50,7 @@ This page lists features present in NUnit 2.6, which are either removed in NUnit
 | **NUnitLite**                        | NUnitLite executable tests must now reference nunit.framework in addition to nunitlite. |
 | **SetUpFixture**                     | Now uses `OneTimeSetUpAttribute` and `OneTimeTearDownAttribute` to designate higher-level setup and teardown methods. `SetUpAttribute` and `TearDownAttribute` are no longer allowed. |
 
-#####Console Command-line Options
+######Console Command-line Options
 
 |      Option       |     Function                            |     Notes                |
 |-------------------|-----------------------------------------|--------------------------|

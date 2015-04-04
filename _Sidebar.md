@@ -1,5 +1,7 @@
 * [[Home]]
 * [[Index]]
+* [[Release Notes]]
+* [[License]]
 
 ***
 
@@ -50,8 +52,3 @@ Extending NUnit
   * [[Attribute Hierarchy]]
   * [[Attribute Interfaces]]
   
-***
-
-[[Release Notes]]
-
-[[License]]

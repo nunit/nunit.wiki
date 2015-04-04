@@ -13,7 +13,3 @@ Those who have used earlier releases may want to begin with the
 [[Upgrading]] section.
 
 See the [[Release Notes]] for more information on this release.
-
-All documentation is included in the release packages of NUnit.
-You may also choose to [download](http://nunit.org/index.php?p=download) the documentation
-separately.

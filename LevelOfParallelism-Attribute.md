@@ -1,11 +1,17 @@
-<h3>LevelOfParallelismAttribute (NUnit 3.0)</h3> 
+This is an _assembly-level_ attribute, which may be used to specify the level of 
+parallelism, that is, the maximum number of worker threads executing tests in the assembly.
+It may be overridden using a command-line option in the console runner.
 
-<p>This is an <b>assembly-level</b> attribute, which may be used to specify the level of 
-   parallelism, that is, the maximum number of worker threads executing tests in the assembly.
-   It may be overridden using a command-line option in the console runner. If it is not specified,
-   NUnit uses the processor count or 2, whichever is greater.
+This attribute is optional. If it is not specified, NUnit uses the processor count or 2,
+whichever is greater. For example, on a four processor machine the default value is 4.
 
-<h4>See also...</h4>
-<ul>
-    <li><?php echo nunit_doc_link("parallelizable", "ParallelizableAttribute") ?>
-</ul>
+####Example
+
+The following code, which might be placed in AssemblyInfo.cs, sets the level of parallelism to 3:
+
+```C#
+  [assembly:LevelOfParallelismAttribute(3)]
+```
+
+####See also...
+ * [[Parallelizable Attribute]]

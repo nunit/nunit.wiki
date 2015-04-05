@@ -8,14 +8,16 @@
 
 ```C#
 Assert.AreEqual( double expected, double actual, double tolerance );
-Assert.AreEqual( double expected, double actual, double tolerance, string message, 
-                    params object[] parms );
+Assert.AreEqual( double expected, double actual, double tolerance, 
+                 string message, params object[] parms );
 
 Assert.AreEqual( object expected, object actual );
-Assert.AreEqual( object expected, object actual, string message, params object[] parms );
+Assert.AreEqual( object expected, object actual, 
+                 string message, params object[] parms );
 
 Assert.AreNotEqual( object expected, object actual );
-Assert.AreNotEqual( object expected, object actual, string message, params object[] parms );
+Assert.AreNotEqual( object expected, object actual, 
+                    string message, params object[] parms );
 ```
 
 <h4>Comparing Numerics of Different Types</h4>

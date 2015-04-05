@@ -6,7 +6,8 @@
     second. The following methods are provided:
 </p>
 
-<pre class="prettyprint">Assert.IsTrue( bool condition );
+```C#
+Assert.IsTrue( bool condition );
 Assert.IsTrue( bool condition, string message, params object[] parms );
 
 Assert.True( bool condition );
@@ -43,7 +44,8 @@ Assert.IsEmpty( ICollection collection );
 Assert.IsEmpty( ICollection collection, string message, params object[] args );
 
 Assert.IsNotEmpty( ICollection collection );
-Assert.IsNotEmpty( ICollection collection, string message, params object[] args );</pre>
+Assert.IsNotEmpty( ICollection collection, string message, params object[] args );
+```
 
 <p>
     Two forms are provided for the True, False, Null and NotNull
@@ -57,6 +59,4 @@ Assert.IsNotEmpty( ICollection collection, string message, params object[] args 
 </p>
 
 <h4>See also...</h4>
-<ul>
-    <li><?php echo nunit_doc_link("conditionConstraints", "ConditionConstraints") ?>
-</ul>
+ * [[Condition Constraints]]

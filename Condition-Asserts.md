@@ -41,10 +41,12 @@ Assert.IsNotEmpty( string aString );
 Assert.IsNotEmpty( string aString, string message, params object[] args );
 
 Assert.IsEmpty( ICollection collection );
-Assert.IsEmpty( ICollection collection, string message, params object[] args );
+Assert.IsEmpty( ICollection collection, string message,
+                params object[] args );
 
 Assert.IsNotEmpty( ICollection collection );
-Assert.IsNotEmpty( ICollection collection, string message, params object[] args );
+Assert.IsNotEmpty( ICollection collection, string message,
+                   params object[] args );
 ```
 
 <p>

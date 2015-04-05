@@ -11,7 +11,7 @@ This table lists all the attributes supported by NUnit.
 | [[Combinatorial Attribute]]       ||
 | [[Culture Attribute]]             ||
 | [[Datapoint Attribute]]           ||
-| [[Datapoints Attribute]]          ||
+| [[DatapointSource Attribute]]     ||
 | [[Description Attribute]]         ||
 | [[Explicit Attribute]]            ||
 | [[Ignore Attribute]]              ||

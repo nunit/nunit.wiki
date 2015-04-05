@@ -1,36 +1,23 @@
-<h2>Action Attributes (NUnit 2.6 / 3.0)</h2>
+`Action Attributes` are a feature of NUnit designed to better enable composability of test logic. 
 
-<p><b>Action Attributes</b> are a feature of NUnit designed to better enable composability of test logic. Often 
-when writing unit tests we have logic that we want to run upon certain events in the test cycle (e.g. SetUp, 
-TearDown, FixtureSetUp, FixtureTearDown, etc.). NUnit has had the ability to execute code upon these events by 
-decorating fixture classes and methods with the appropriate NUnit- provided attributes. <b>Action Attributes</b>
-allow the user to create custom attributes to encapsulate specific actions for use before or after any test
-is run.
+Often when writing unit tests we have logic that we want to run upon certain events in the test cycle (e.g. SetUp, TearDown, FixtureSetUp, FixtureTearDown, etc.). NUnit has had the ability to execute code upon these events by decorating fixture classes and methods with the appropriate NUnit- provided attributes.
 
-<h3>The Problem of Composability</h3>
+`Action Attributes` allow the user to create custom attributes to encapsulate specific actions for use before or after any test is run.
 
-<p>Suppose we have some tests in multiple fixtures that need the same in-memory test database to be created and 
-destroyed on each test run. We could create a base fixture class and derive each fixture that depends on the test 
-from that class. Alternatively, we could create a <b>SetUpFixture</b> class at the level of a common namespace
-shared by each fixture. 
+###The Problem of Composability
 
-<p>This works fine, until we need some other reusable functionality, say the ability to configure or reset a 
-ServiceLocator. We could put that functionality in the base fixture class or setup fixture, but now we're mixing 
-two different responsibilities into the base class. In the case of a setup fixture, this only works if all classes
-requiring both features are located in a common namespace. In some cases we may *not* want the test database, but 
-we do want ServiceLocator configuration; and sometimes we want the opposite. Still other times we'll want both
- - so we'd have to make the base class configurable.
+Suppose we have some tests in multiple fixtures that need the same in-memory test database to be created and destroyed on each test run. We could create a base fixture class and derive each fixture that depends on the test from that class. Alternatively, we could create a `SetUpFixture` class at the level of a common namespace shared by each fixture. 
 
-<p>If we now discover a third piece of functionality we need to reuse, like configuring the Thread's CurrentPrincipal 
-in arbitrary ways, the complexity of the solution very quickly. We've violated the Single Responsibility Principle 
-and are suffering for it. What we really want is the ability to separate the different pieces of resuable test logic 
-and compose them together as our tests need them.
+This works fine, until we need some other reusable functionality, say the ability to configure or reset a 
+ServiceLocator. We could put that functionality in the base fixture class or setup fixture, but now we're mixing two different responsibilities into the base class. In the case of a setup fixture, this only works if all classes requiring both features are located in a common namespace. In some cases we may *not* want the test database, but we do want ServiceLocator configuration; and sometimes we want the opposite. Still other times we'll want both - so we'd have to make the base class configurable.
 
-<h3>Resolving the Problem</h3>
+If we now discover a third piece of functionality we need to reuse, like configuring the Thread's CurrentPrincipal in arbitrary ways, the complexity of the solution very quickly. We've violated the Single Responsibility Principle and are suffering for it. What we really want is the ability to separate the different pieces of resuable test logic and compose them together as our tests need them.
 
-<p><b>Action Attributes</b> get us out of our bind. Consider this example:
+###Resolving the Problem
 
-<pre class="prettyprint">
+`Action Attributes` get us out of our bind. Consider this example:
+
+```C#
 [TestFixture, ResetServiceLocator]
 public class MyTests
 {
@@ -46,27 +33,26 @@ public class MyTests
     [Test, AsGuestPrincipal]
     public void Test4() { /* ... */ }
 }
-</pre>
+```
 
-<p>Here we have used user-defined attributes to identify five different actions
+Here we have used user-defined attributes to identify five different actions
 that we want to compose together in different ways for different tests:
-<ul>
-  <li>ResetServiceLocator
-  <li>CreateTestDatabase
-  <li>AsAdministratorPrincipal
-  <li>AsNamedPrincipal
-  <li>AsGuestPrincipal
-</ul>
+  * ResetServiceLocator
+  * CreateTestDatabase
+  * AsAdministratorPrincipal
+  * AsNamedPrincipal
+  * AsGuestPrincipal
+
 We can reuse these actions in other test fixtures, simply by decorating
 them with the appropriate attributes.without having to inherit from a base class.
 We can even develop and distribute a library of common test actions.
 
-<h3>Implementing an Action Attribute</h3>
+###Implementing an Action Attribute
 
-<p>Action attributes are defined by the programmer. They implement the <b>ITestAction</b>
+Action attributes are defined by the programmer. They implement the `ITestAction`
 interface, which is defined as follows:
 
-<pre class="prettyprint">
+```C#
 public interface ITestAction
 {
     void BeforeTest(ITest test);
@@ -75,13 +61,18 @@ public interface ITestAction
 
     ActionTargets Targets { get; }
 }
-</pre>
+```
 
-<p>For convenience, you may derive your own action attribute from NUnit's <b>TestActionAttribute</b>,
+For convenience, you may derive your own action attribute from NUnit's `TestActionAttribute`,
 an abstract class with virtual implementations of each member of the interface. Alternatively, you
-may derive from <b>System.Attribute</b> and implement the interface directly.
+may derive from `System.Attribute` and implement the interface directly.
 
-<pre class="prettyprint">
+####Action Targets
+
+The value returned from the `Targets` property determines when the `BeforeTest` and
+`AfterTest` methods will be called. The ActionTargets enum is defined as follows:
+
+```C#
 [Flags]
 public enum ActionTargets
 {
@@ -91,36 +82,31 @@ public enum ActionTargets
 
     Suite = 2
 }
-</pre>
+```
 
-<h4>Action Targets</h4>
+When an attribute that returns `ActionTargets.Suite` is applied to either a class or a parameterized 
+method, NUnit will execute the attribute's `BeforeTest` method prior to executing the test suite
+and then execute the `AfterTest` method after the test suite has finished executing. This is similar 
+to how the `OneTimeSetUp` and `OneTimeTearDown` attributes work.
 
-<p>The value returned from the <b>Targets</b> property determines when the <b>BeforeTest</b> and
-<b>AfterTest</b> methods will be called. The ActionTargets enum is defined as follows:
+On the other hand, when an attribute that returns `ActionTargets.Test` is used in the same
+situations, NUnit will execute the attribute's `BeforeTest` method prior to each contained
+test case and the `AfterTest` method after each test case. This is similar to how the `SetUp`
+and `TearDown` attributes work.
 
-<p>When an attribute that returns <b>ActionTargets.Suite</b> is applied to either a class or a parameterized 
-method, NUnit will execute the attribute's <b>BeforeTest</b> method prior to executing the test suite
-and then execute the <b>AfterTest</b> method after the test suite has finished executing. This is similar 
-to how the <b>OneTimeSetUp</b> and <b>OneTimeTearDown</b> attributes work.
+Action attributes that return `ActionTargets.Default` target the particular code item to
+which they are attached. When attached to a method, they behave as if `ActionTargets.Test` had been
+specified. When attached to a class or assembly, they behave as if `ActionTargets.Suite` was returned.
 
-<p>On the other hand, when an attribute that returns <b>ActionTargets.Test</b> is used in the same
-situations, NUnit will execute the attribute's <b>BeforeTest</b> method prior to each contained
-test case and the <b>AfterTest</b> method after each test case. This is similar to how the <b>SetUp</b>
-and <b>TearDown</b> attributes work.
+####ITest Interface
 
-<p>Action attributes that return <b>ActionTargets.Default</b> target the particular code item to
-which they are attached. When attached to a method, they behave as if <b>ActionTargets.Test</b> had been
-specified. When attached to a class or assembly, they behave as if <b>ActionTargets.Suite</b> was returned.
-
-<h4>ITest Interface</h4>
-
-<p>The <b>BeforeTest</b> and <b>AfterTest</b> methods are provided with information
-about the test that is about to run (before) or has just run (after). The <b>ITest</b>
+The `BeforeTest` and `AfterTest` methods are provided with information
+about the test that is about to run (before) or has just run (after). The `ITest`
 interface is an internal NUnit inteface to the representation of a test, which may be
 either a test case or a suite. The before and after methods may use the interface 
-to decide what actions to take or retrieve information about the test.</p>
+to decide what actions to take or retrieve information about the test.
 
-<pre class="prettyprint">
+```C#
 public interface ITest : IXmlNodeBuilder
 {
     // Gets the id of the test
@@ -162,13 +148,13 @@ public interface ITest : IXmlNodeBuilder
     // Gets this test's child tests
     System.Collections.Generic.IList<ITest> Tests { get; }
 }
-</pre>
+```
 
-<h3>Examples</h3>
+###Examples
 
-<p>The examples that follow all use the following sample Action Attribute:
+The examples that follow all use the following sample Action Attribute:
 
-<pre class="prettyprint">
+```C#
 [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class |
                 AttributeTargets.Interface | AttributeTargets.Assembly,
                 AllowMultiple = true)]
@@ -203,23 +189,15 @@ public class ConsoleActionAttribute : Attribute, ITestAction
             test.Method != null ? test.Method.Name : "{no method}");
     }
 }
-</pre>
+```
 
-<p>Note that the above Action Attribute returns the union of ActionTargets.Test and 
-   ActionTargets.Suite.
-   This is permitted, but will probably not be the normal case. It is done here so we can
-   reuse the attribute in multiple examples. The attribute takes a single 
-   constructor argument, a message, that will be used to write output to the console. All of
-   the Before and After methods write output via the WriteToConsole method.
+Note that the above Action Attribute returns the union of ActionTargets.Test and ActionTargets.Suite. This is permitted, but will probably not be the normal case. It is done here so we can reuse the attribute in multiple examples. The attribute takes a single constructor argument, a message, that will be used to write output to the console. All of the Before and After methods write output via the WriteToConsole method.
    
-<p><b>Note:</b> Due to a bug in the current alpha release, use of the union of the two ActionTargets
-does not currently work. Use a single value only with this release.
+###Method Attached Actions
 
-<h3>Method Attached Actions</h3>
+####Example 1 (applied to simple test method):
 
-<h4>Example 1 (applied to simple test method):</h4>
-
-<pre class="prettyprint">
+```C#
 [TestFixture]
 public class ActionAttributeSampleTests
 {
@@ -229,18 +207,18 @@ public class ActionAttributeSampleTests
         Console.WriteLine("Test ran.");
     }
 }
-</pre>
+```
 
-<h5>Console Output:</h5>
-<pre class="prettyprint">
+#####Console Output:
+```
   Before Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   Test ran.
   After Case: Hello, from ActionAttributeSampleTests.SimpleTest.
-</pre>
+```
 
-<h4>Example 2 (applied action twice to test method):</h4>
+####Example 2 (applied action twice to test method):
 
-<pre class="prettyprint">
+```C#
 [TestFixture]
 public class ActionAttributeSampleTests
 {
@@ -251,25 +229,25 @@ public class ActionAttributeSampleTests
         Console.WriteLine("Test run.");
     }
 }
-</pre>
+```
 
-<h5>Console Output:</h5>
-<pre class="prettyprint">
+#####Console Output:
+```
   Before Case: Greetings, from ActionAttributeSampleTests.SimpleTest.
   Before Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   Test run.
   After Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   After Case: Greetings, from ActionAttributeSampleTests.SimpleTest.
-</pre>
+```
 
-<h5>Remarks</h5>
+#####Remarks
 You are permitted to apply the same attribute multiple times. Note
 that the order in which attributes are applied is indeterminate, although
 it will generally be stable for a single release of .NET.
 
-<h4>Example 3 (applied to a test method with test cases):</h4>
+####Example 3 (applied to a test method with test cases):
 
-<pre class="prettyprint">
+```C#
 [TestFixture]
 public class ActionAttributeSampleTests
 {
@@ -281,10 +259,10 @@ public class ActionAttributeSampleTests
         Console.WriteLine("Test run {0}.", number);
     }
 }
-</pre>
+```
 
-<h5>Console Output:</h5>
-<pre class="prettyprint">
+#####Console Output:
+```
   Before Suite: Hello, from ActionAttributeSampleTests.SimpleTest.
   Before Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   Test run 01.
@@ -293,19 +271,19 @@ public class ActionAttributeSampleTests
   Test run 02.
   After Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   After Suite: Hello, from ActionAttributeSampleTests.SimpleTest.
-</pre>
+```
 
-<h5>Remarks</h5>
+#####Remarks
 When one or more [TestCase] attributes are applied to a method, NUnit treats the method as a test suite.  
 You'll notice that BeforeTest was run once before the suite and AfterTest was run once after it.
 In addition, BeforeTest and AfterTest are run again for each individual test case.
 Note that the order in which test cases are executed is indeterminate.
 
-<h3>Type Attached Actions</h3>
+###Type Attached Actions
 
-<h4>Example 1:</h4>
+####Example 1:
 
-<pre class="prettyprint">
+```C#
 [TestFixture] [ConsoleAction("Hello")]
 public class ActionAttributeSampleTests
 {
@@ -321,10 +299,10 @@ public class ActionAttributeSampleTests
         Console.WriteLine("Test Two.");
     }
 }
-</pre>
+```
 
-<h5>Console Output:</h5>
-<pre class="prettyprint">
+#####Console Output:
+```
   Before Suite: Hello, from ActionAttributeSampleTests.{no method}.
   Before Case: Hello, from ActionAttributeSampleTests.SimpleTestOne.
   Test ran.
@@ -333,14 +311,14 @@ public class ActionAttributeSampleTests
   Test ran.
   After Case: Hello, from ActionAttributeSampleTests.SimpleTestTwo.
   After Suite: Hello, from ActionAttributeSampleTests.{no method}.
-</pre>
+```
 
-<h5>Remarks</h5>
+#####Remarks
 In this case, the class is the test suite. BeforeTest and AfterTest are run once each for this class and then again for each test.
 
-<h4>Example 2 (attached to interface):</h4>
+####Example 2 (attached to interface):
 
-<pre class="prettyprint">
+```C#
 [ConsoleAction("Hello")]
 public interface IHaveAnAction
 {
@@ -355,23 +333,23 @@ public class ActionAttributeSampleTests : IHaveAnAction
         Console.WriteLine("Test run.");
     }
 }
-</pre>
+```
 
-<h5>Console Output:</h5>
-<pre class="prettyprint">
+#####Console Output:
+```
   Before Suite: Hello, from ActionAttributeSampleTests.{no method}.
   Before Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   Test run.
   After Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   After Suite: Hello, from ActionAttributeSampleTests.{no method}.
-</pre>
+```
 
-<h5>Remarks</h5>
+#####Remarks
 Action attributes can be applied to an interface.  If a class marked with [TestFixture] implements an interface that has an action attribute applied to the interface, the class inherits the action attribute from the interface.  It behaves as if you applied the action attribute to the class itself.
 
-<h4>Example 3 (action attribute is applied to interface and attribute uses interface to provide data to tests):</h4>
+####Example 3 (action attribute is applied to interface and attribute uses interface to provide data to tests):
 
-<pre class="prettyprint">
+```C#
 [AttributeUsage(AttributeTargets.Interface)]
 public class InterfaceAwareActionAttribute : TestActionAttribute
 {
@@ -406,24 +384,24 @@ public class ActionAttributeSampleTests : IHaveAnAction
 
     public string Message { get; set; }
 }
-</pre>
+```
 
-<h5>Console Output:</h5>
-<pre class="prettyprint">
+#####Console Output:
+```C#
   Hello, World!
-</pre>
+```
 
-<h5>Remarks</h5>
-<p>Here we see a new action attribute, [InterfaceAwareAction].  This attribute uses the Fixture property of the TestDetails passed into BeforeTest and casts it to an interface, IHaveAnAction.  If the fixture implements the IHaveAnAction interface, the attribute sets the Message property to the string passed into the constructor of the attribute.  Since the attribute is applied to the interface, any class that implements this interface gets it's Message property set to the string provided to the constructor of the attribute.  This is useful when the action attribute provides some data or service to the tests.
+#####Remarks</h5>
+Here we see a new action attribute, `InterfaceAwareAction`.  This attribute uses the Fixture property of the TestDetails passed into BeforeTest and casts it to an interface, IHaveAnAction.  If the fixture implements the IHaveAnAction interface, the attribute sets the Message property to the string passed into the constructor of the attribute.  Since the attribute is applied to the interface, any class that implements this interface gets it's Message property set to the string provided to the constructor of the attribute.  This is useful when the action attribute provides some data or service to the tests.
 
-<p>Note that this attribute inherits from <b>TestActionAttribute</b>. It uses the default (do-nothing) implementation
-   of <b>AfterTest</b> and overrides both <b>BeforeTest</b> and <b>Target</b>.
+Note that this attribute inherits from `TestActionAttribute`. It uses the default (do-nothing) implementation
+of `AfterTest` and overrides both `BeforeTest` and `Target`.
 
-<h3>Assembly Attached Action</h3>
+###Assembly Attached Action
 
-<h4>Example 1:</h4>
+####Example 1:
 
-<pre class="prettyprint">
+```C#
 [assembly: ConsoleAction("Hello")]
 
 [TestFixture]
@@ -435,16 +413,16 @@ public class ActionAttributeSampleTests
         Console.WriteLine("Test run.");
     }
 }
-</pre>
+```
 
-<h5>Console Output:</h5>
-<pre class="prettyprint">
+#####Console Output:
+```C#
   Before Suite: Hello, from {no fixture}.{no method}.
   Before Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   Test run.
   After Case: Hello, from ActionAttributeSampleTests.SimpleTest.
   After Suite: Hello, from {no fixture}.{no method}.
-</pre>
+```
 
-<h5>Remarks</h5>
-The [ConsoleAction] attribute in this example is applied to the entire assembly.  NUnit treats an assembly as a test suite (in fact, a suite of suites).  Since the [ConsoleAction] attribute implements both ITestSuiteAction and ITestCaseAction, NUnit will run BeforeTest once before any tests are run in the assembly, and AfterTest after all tests are run in the assembly.  Additionally, BeforeTest and AfterTest will be run for every test case in the assembly.  It is unlikely that action attributes are applied to assemblies often.  However, it is useful to build action attributes that ensure state gets cleaned up before and after each tests to prevent individual tests from affecting the outcome of other test.  For example, if you have any static or cached data or services, an action attribute can be used to clean them up for each test.
+#####Remarks
+The `ConsoleAction` attribute in this example is applied to the entire assembly.  NUnit treats an assembly as a test suite (in fact, a suite of suites).  Since the `ConsoleAction` attribute implements both ITestSuiteAction and ITestCaseAction, NUnit will run BeforeTest once before any tests are run in the assembly, and AfterTest after all tests are run in the assembly.  Additionally, BeforeTest and AfterTest will be run for every test case in the assembly.  It is unlikely that action attributes are applied to assemblies often.  However, it is useful to build action attributes that ensure state gets cleaned up before and after each tests to prevent individual tests from affecting the outcome of other test.  For example, if you have any static or cached data or services, an action attribute can be used to clean them up for each test.

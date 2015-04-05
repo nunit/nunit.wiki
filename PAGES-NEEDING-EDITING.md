@@ -27,8 +27,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Category Attribute]]             |       |
 | [[Combinatorial Attribute]]        |       |
 | [[Culture Attribute]]              |       |
-| [[Datapoint Attribute]]            |       |
-| [[Datapoints Attribute]]           |       |
 | [[Description Attribute]]          |       |
 | [[Ignore Attribute]]               |       |
 | [[LevelOfParallelism Attribute]]   |       |

@@ -29,12 +29,10 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Culture Attribute]]              |       |
 | [[Description Attribute]]          |       |
 | [[Ignore Attribute]]               |       |
-| [[LevelOfParallelism Attribute]]   |       |
 | [[Maxtime Attribute]]              |       |
 | [[OneTimeSetUp Attribute]]         |       |
 | [[OneTimeTearDown Attribute]]      |       |
 | [[Pairwise Attribute]]             |       |
-| [[Parallelizable Attribute]]       |       |
 | [[Platform Attribute]]             |       |
 | [[Property Attribute]]             |       |
 | [[Random Attribute]]               |       |
@@ -52,8 +50,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[TestCase Attribute]]             |       |
 | [[TestCaseSource Attribute]]       |       |
 | [[TestFixture Attribute]]          |       |
-| [[TestFixtureSetup Attribute]]     |       |
-| [[TestFixtureTeardown Attribute]]  |       |
 | [[TestOf Attribute]]               |       |
 | [[Theory Attribute]]               |       |
 | [[Timeout Attribute]]              |       |

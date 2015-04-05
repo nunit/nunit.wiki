@@ -5,28 +5,28 @@ Assert.IsInstanceOfType( Type expected, object actual );
 Assert.IsInstanceOfType( Type expected, object actual, 
                          string message, params object[] parms );
 Assert.IsInstanceOf<T>( object actual );
-Assert.IsInstanceOf&lt;T&gt;( object actual, 
+Assert.IsInstanceOf<T>( object actual, 
                         string message, params object[] parms );
 				
 Assert.IsNotInstanceOfType( Type expected, object actual );
 Assert.IsNotInstanceOfType( Type expected, object actual, 
                             string message, params object[] parms );
-Assert.IsNotInstanceOf&lt;T&gt;( object actual );
-Assert.IsNotInstanceOf&lt;T&gt;( object actual, 
+Assert.IsNotInstanceOf<T>( object actual );
+Assert.IsNotInstanceOf<T>( object actual, 
                            string message, params object[] parms );
 			
 Assert.IsAssignableFrom( Type expected, object actual );
 Assert.IsAssignableFrom( Type expected, object actual, 
                          string message, params object[] parms );
-Assert.IsAssignableFrom&lt;T&gt;( object actual );
-Assert.IsAssignableFrom&lt;T&gt;( object actual, 
+Assert.IsAssignableFrom<T>( object actual );
+Assert.IsAssignableFrom<T>( object actual, 
                             string message, params object[] parms );
 				
 Assert.IsNotAssignableFrom( Type expected, object actual );
 Assert.IsNotAssignableFrom( Type expected, object actual, 
                             string message, params object[] parms );
-Assert.IsNotAssignableFrom&lt;T&gt;( object actual );
-Assert.IsNotAssignableFrom&lt;T&gt;( object actual, 
+Assert.IsNotAssignableFrom<T>( object actual );
+Assert.IsNotAssignableFrom<T>( object actual, 
                                string message, params object[] parms );
 ```
 

@@ -1,3 +1,7 @@
+* [[Home]]
+* [[Index]]
+* [[Release Notes]]
+* [[License]]
 * [[Getting Started]]
 * [[Writing Tests]]
   * [[Assertions]]
@@ -97,5 +101,3 @@
   * [[Framework Distributions]]
   * [[Attribute Hierarchy]]
   * [[Attribute Interfaces]]
-* [[Release Notes]]
-* [[License]]

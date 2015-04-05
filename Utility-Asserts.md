@@ -30,7 +30,7 @@ developing your own project-specific assertions.
 Here's an example of its use to create a private assertion that tests whether a
 string contains an expected value.
 
-'''C#
+```C#
 public void AssertStringContains( string expected, string actual )
 {
     AssertStringContains( expected, actual, string.Empty );

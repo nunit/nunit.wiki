@@ -1,4 +1,4 @@
-We are in the process of creating this documentation wiki for NUnit, based in part on pages from our website at http://nunit.org. This page gives guidelines for editing the pages as well as a list of pages that need to be edited.
+We are in the process of creating this documentation wiki for NUnit, based in part on pages from our website at http://nunit.org. This page gives guidelines for editing the pages. For a list of pages that need to be edited, see [[PAGES NEEDING EDITING]].
 
 ###Content Guidelines
 
@@ -24,7 +24,7 @@ Since the common HTML elements we use are accepted in GitHub Markdown pages, it 
 
  * **Inline code elements** Format like `this`: \`this\`
 
- * **Tables** Use the standard Markdown Header for a table or leave as HTML. Here's a Markdown example:
+ * **Tables** Use the standard Markdown Header for a table or leave as HTML. Here's a Markdown example - click 'Edit' to see the code.
 
 |   Name          |   Language      |
 |-----------------|-----------------|

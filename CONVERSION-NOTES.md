@@ -28,8 +28,8 @@ We are in the process of creating this documentation wiki for NUnit, based in pa
 
    * **Tables** Use the standard Markdown Header for a table or leave as HTML. Here's a Markdown example - click 'Edit' to see the code.
 
-                  |   Name          |   Language      |
-                  |-----------------|-----------------|
-                  | Henri           | French          |
-                  | Brutus          | Latin           |
-                  | Dante           | Italian         |
+|   Name          |   Language      |
+|-----------------|-----------------|
+| Henri           | French          |
+| Brutus          | Latin           |
+| Dante           | Italian         |

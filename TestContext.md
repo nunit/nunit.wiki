@@ -15,44 +15,44 @@ Gets a TextWriter used for sending output to the current test result.
 ###Static Methods
 
 ```C#
-    Write(bool value)</br>
-    Write(char value)</br>
-    Write(char[] value)</br>
-    Write(double value)</br>
-    Write(Int32 value)</br>
-    Write(Int64 value)</br>
-    Write(decimal value)</br>
-    Write(object value)</br>
-    Write(Single value)</br>
-    Write(string value)</br>
-    Write(UInt32 value)</br>
-    Write(UInt64 value)</br>
-    Write(string format, object arg1)</br>
-    Write(string format, object arg1, object arg2)</br>
-    Write(string format, object arg1, object arg2, object arg3)</br>
-    Write(string format, params object[] args)</h4>
+    Write(bool value)
+    Write(char value)
+    Write(char[] value)
+    Write(double value)
+    Write(Int32 value)
+    Write(Int64 value)
+    Write(decimal value)
+    Write(object value)
+    Write(Single value)
+    Write(string value)
+    Write(UInt32 value)
+    Write(UInt64 value)
+    Write(string format, object arg1)
+    Write(string format, object arg1, object arg2)
+    Write(string format, object arg1, object arg2, object arg3)
+    Write(string format, params object[] args)
 ```
 
 Writes text to the current test result.
 
 ```C#
-    WriteLine()</br>
-    WriteLine(bool value)</br>
-    WriteLine(char value)</br>
-    WriteLine(char[] value)</br>
-    WriteLine(double value)</br>
-    WriteLine(Int32 value)</br>
-    WriteLine(Int64 value)</br>
-    WriteLine(decimal value)</br>
-    WriteLine(object value)</br>
-    WriteLine(Single value)</br>
-    WriteLine(string value)</br>
-    WriteLine(UInt32 value)</br>
-    WriteLine(UInt64 value)</br>
-    WriteLine(string format, object arg1)</br>
-    WriteLine(string format, object arg1, object arg2)</br>
-    WriteLine(string format, object arg1, object arg2, object arg3)</br>
-    WriteLine(string format, params object[] args)</h4>
+    WriteLine()
+    WriteLine(bool value)
+    WriteLine(char value)
+    WriteLine(char[] value)
+    WriteLine(double value)
+    WriteLine(Int32 value)
+    WriteLine(Int64 value)
+    WriteLine(decimal value)
+    WriteLine(object value)
+    WriteLine(Single value)
+    WriteLine(string value)
+    WriteLine(UInt32 value)
+    WriteLine(UInt64 value)
+    WriteLine(string format, object arg1)
+    WriteLine(string format, object arg1, object arg2)
+    WriteLine(string format, object arg1, object arg2, object arg3)
+    WriteLine(string format, params object[] args)
 ```
 
 Writes text to the current test result, followed by a newline.

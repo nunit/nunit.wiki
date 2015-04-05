@@ -6,7 +6,8 @@
     automatically box values can use them directly.
 </p>
 
-    <pre class="prettyprint">Assert.AreEqual( double expected, double actual, double tolerance );
+```C#
+Assert.AreEqual( double expected, double actual, double tolerance );
 Assert.AreEqual( double expected, double actual, double tolerance, string message, 
                     params object[] parms );
 
@@ -14,16 +15,17 @@ Assert.AreEqual( object expected, object actual );
 Assert.AreEqual( object expected, object actual, string message, params object[] parms );
 
 Assert.AreNotEqual( object expected, object actual );
-Assert.AreNotEqual( object expected, object actual, string message, params object[] parms );</pre>
+Assert.AreNotEqual( object expected, object actual, string message, params object[] parms );
+```
 
 <h4>Comparing Numerics of Different Types</h4>
 
-<p>
-    The method overloads that compare two objects make special provision so that numeric
-    values of different types compare as expected. This assert succeeds:
-    <pre class="prettyprint">Assert.AreEqual( 5, 5.0 );</pre>
-</p>
+The method overloads that compare two objects make special provision so that numeric
+values of different types compare as expected. This assert succeeds:
 
+```C#
+Assert.AreEqual( 5, 5.0 );
+```
 <h4>Comparing Floating Point Values</h4>
 
 <p>
@@ -36,9 +38,11 @@ Assert.AreNotEqual( object expected, object actual, string message, params objec
 
 <p>Special values are handled so that the following Asserts succeed:</p>
 
-<pre class="prettyprint">Assert.AreEqual( double.PositiveInfinity, double.PositiveInfinity );
+```C#
+Assert.AreEqual( double.PositiveInfinity, double.PositiveInfinity );
 Assert.AreEqual( double.NegativeInfinity, double.NegativeInfinity );
-Assert.AreEqual( double.NaN, double.NaN );</pre>
+Assert.AreEqual( double.NaN, double.NaN );
+```
 
 <blockquote>
     <i>
@@ -49,16 +53,13 @@ Assert.AreEqual( double.NaN, double.NaN );</pre>
     </i>
 </blockquote>
 
-<h4>Comparing Arrays and Collections</h4>
+####Comparing Arrays and Collections
 
-<p>
     Since version 2.2, NUnit has been able to compare two single-dimensioned arrays.
     Beginning with version 2.4, multi-dimensioned arrays, nested arrays (arrays of arrays)
     and collections may be compared. Two arrays or collections will be treated as equal
     by Assert.AreEqual if they have the same dimensions and if each of the corresponding
-    elements is equal. NUnit 3.0 adds the ability to compare generic collections and dictionaries.</p>
+    elements is equal. NUnit 3.0 adds the ability to compare generic collections and dictionaries.
 
-<h4>See also...</h4>
-<ul>
-    <li><?php echo nunit_doc_link("equalConstraint", "EqualConstraint") ?>
-</ul>
+####See also...
+ * [[EqualConstraint]]

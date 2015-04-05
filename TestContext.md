@@ -73,14 +73,14 @@ Gets a representation of the current test, with the following properties:
 
 Gets a representation of the test result, with the following properties:
 
- * **Outcome - A `ResultState` representing the outcome of the test. `ResultState` has the following properties:
-   * **Status - A `TestStatus` with possible values
+ * **Outcome** - A `ResultState` representing the outcome of the test. `ResultState` has the following properties:
+   * **Status** - A `TestStatus` with possible values
      * Inconclusive
      * Skipped
      * Passed
      * Failed
-   * **Label - An optional string value, which further characterizes the result
-   * **Site - A `FailureSite` value, indicating the stage of execution in which the test generated its result. Possible values are
+   * **Label** - An optional string value, which further characterizes the result
+   * **Site** - A `FailureSite` value, indicating the stage of execution in which the test generated its result. Possible values are
      * Test
      * SetUp
      * TearDown

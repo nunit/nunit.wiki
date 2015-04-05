@@ -7,13 +7,13 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Assertions]]                     | Figure out whether these   |
 | [[Classic Model]]                  | three pages ought to be    |
 | [[Constraint Model]]               | combined or linked.        |
-| [[Equality Asserts]]               | Split?      |
-| [[Identity Asserts]]               | Split?      |
-| [[Condition Asserts]]              | Split?      |
-| [[Comparison Asserts]]             | Split?      |
-| [[Type Asserts]]                   | Split?      |
-| [[Exception Asserts]]              | Split?      |
-| [[Utility Asserts]]                | Split?      |
+| [[Equality Asserts]]               | Split      |
+| [[Identity Asserts]]               | Split      |
+| [[Condition Asserts]]              | Split      |
+| [[Comparison Asserts]]             | Split      |
+| [[Type Asserts]]                   | Split      |
+| [[Exception Asserts]]              | Split      |
+| [[Utility Asserts]]                | Split      |
 | [[String Assert]]                  |       |
 | [[Collection Assert]]              |       |
 | [[File Assert]]                    |       |

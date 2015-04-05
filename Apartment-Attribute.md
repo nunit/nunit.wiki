@@ -1,22 +1,20 @@
-<h3>ApartmentAttribute (NUnit 3.0)</h3>
+The `ApartmentAttribute` is used on a test method, class or assembly
+to specify that the tests should be run in a particular apartment, either
+the STA or the MTA.
+   
+When running tests in parallel, the test is simply scheduled to execute 
+from a queue that uses the apartment specified. When the parallel feature 
+is not in use, it causes creation of a new thread if the parent test is 
+not already running in the correct apartment.
+   
+When this attribute is not specified, tests run in the MTA.
 
-<p>The <b>ApartmentAttribute</b> is used on a test method, class or assembly
-   to specify that the tests should be run in a particular apartment, either
-   the STA or the MTA.
+This attribute replaces the RequiresMTA and RequiresSTA attributes, which
+are now considered obsolete.
    
-<p>When running tests in parallel, the test is simply scheduled to execute 
-   from a queue that uses the apartment specified. When the parallel feature 
-   is not in use, it causes creation of a new thread if the parent test is 
-   not already running in the correct apartment.
+####Assembly Level Examples
    
-<p>When this attribute is not specified, tests run in the MTA.
-
-<p>This attribute replaces the RequiresMTA and RequiresSTA attributes, which
-   are now considered obsolete.
-   
-<h4>Assembly Level Examples</h4>
-   
-<div class="code"><pre class="prettyprint">
+```C#
 
 // All the tests in this assembly will use the MTA by default. Since
 // this is the general default, the attribute is not actually needed.
@@ -27,11 +25,11 @@
 // All the tests in this assembly will use the STA by default
 [assembly:Apartment(ApartmentState.STA)]
 
-</pre></div>
+```
 
-<h4>Test Fixture Examples</h4>
+####Test Fixture Examples
    
-<div class="code"><pre class="prettyprint">
+```C#
 
 // TestFixture requiring use of the MTA. The attribute is not 
 // needed unless the STA was specified at a higher level.
@@ -48,12 +46,11 @@ public class FixtureRequiringSTA
   // All tests in the fixture will run in the STA.
 }
 
-</pre></div>
+```
 
-<h4>Test Method Examples</h4>
+####Test Method Examples
    
-<div class="code"><pre class="prettyprint">
-
+```C#
 [TestFixture]
 public class AnotherFixture
 {
@@ -69,11 +66,8 @@ public class AnotherFixture
     // This test will run in the STA.
   }
 }
+```
 
-</pre></div>
-
-<h4>See also...</h4>
-<ul>
-<li><?php echo nunit_doc_link("requiresThread", "RequiresThreadAttribute") ?>
-</ul>
+####See also...
+ * [[RequiresThread Attribute]]
    

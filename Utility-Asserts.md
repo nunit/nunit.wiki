@@ -36,7 +36,8 @@ public void AssertStringContains( string expected, string actual )
     AssertStringContains( expected, actual, string.Empty );
 }
 
-public void AssertStringContains( string expected, string actual, string message )
+public void AssertStringContains( string expected, string actual, 
+                                  string message )
 {
     if ( actual.IndexOf( expected ) < 0 )
         Assert.Fail( message );

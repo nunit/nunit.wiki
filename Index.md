@@ -96,8 +96,8 @@
 
 * Extending NUnit
   * [[Custom Attributes]]
+  * [[Custom Asserts]]
   * [[Custom Constraints]]
-  * [[Addins]]
 
 * [[Technical Notes]]
   * [[Architectural Overview]]

@@ -4,13 +4,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 
 | Page                               | Notes |
 |------------------------------------|-------|
-| [[Home]]                           |       |
-| [[Index]]                          |       |
-| [[Release Notes]]                  |       |
-| [[License]]                        |       |
-| [[Installation]]                   |       |
-| [[Upgrading]]                      |       |
-| [[Breaking Changes]]               |       |
 | [[Assertions]]                     |       |
 | [[Equality Asserts]]               |       |
 | [[Identity Asserts]]               |       |
@@ -107,3 +100,5 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Framework Distributions]]        |       |
 | [[Attribute Hierarchy]]            |       |
 | [[Attribute Interfaces]]           |       |
+| [[SetUp and TearDown]]             |       |
+| [[Addin Replacement in the Framework]] |   |

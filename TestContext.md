@@ -1,79 +1,110 @@
-<h2>Constraint-Based Assert Model (NUnit 2.4)</h2>
+<p>Each NUnit test runs in an execution context, which includes information about the environment as well as the test itself.
+The <b>TestContext</b> class allows tests to access certain information about the execution context.
 
-<p>The constraint-based Assert model uses a single method of the Assert class
-   for all assertions. The logic necessary to carry out each assertion is
-   embedded in the constraint object passed as the second parameter to that
-   method.
-   
-<p>Here's a very simple assert using the constraint model:
-<pre class="prettyprint">      Assert.That( myString, Is.EqualTo("Hello") );</pre>
+<h3>Static Properties</h3>
 
-<p>The second argument in this assertion uses one of NUnit's <b>syntax helpers</b>
-to create an <b>EqualConstraint</b>. The same assertion could also be made in this form:
-<pre class="prettyprint">      Assert.That( myString, new EqualConstraint("Hello") );</pre>
+<h4>CurrentContext</h4>
 
-<p>Using this model, all assertions are made using one of the forms of the
-   Assert.That() method, which has a number of overloads...
-   
-<div class="code" style="width: 36em">
-<pre class="prettyprint">
-Assert.That( ActualValueDelegate del, IResolveConstraint constraint )
-Assert.That( ActualValueDelegate del, IResolveConstraint constraint,
-             string message, object[] parms )
-             
-Assert.That<T>( ref T actual, IResolveConstraint constraint )
-Assert.That<T>( ref T actual, IResolveConstraint constraint,
-             string message, params object[] parms )
-			 
-Assert.That( bool condition );
-Assert.That( bool condition, string message, params object[] parms );
+<p>Gets the context of the currently executing test. This context
+is created separately for each test before it begins execution.
+See below for properties of the current context.
 
-Assert.That( Func<bool> condition );
-Assert.That( Func<bool> condition, string message, params object[] parms );              
-			 
-Assert.That( TestDelegate del, IResolveConstraint constraint );
-</pre>
-</div>
+<h4>Out</h4>
 
-<p>If you derive your test fixture class from <b>AssertionHelper</b>, the
-Expect() method may be used in place of Assert.That()...
+<p>Gets a TextWriter used for sending output to the current test result.
 
-<div class="code" style="width: 36em">
-<pre class="prettyprint">
-Expect( object actual, IResolveConstraint constraint )
-Expect( object actual, IResolveConstraint constraint, 
-             string message, params object[] parms )
-			 
-Expect( ActualValueDelegate del, IResolveConstraint constraint )
-Expect( ActualValueDelegate del, IResolveConstraint constraint,
-             string message, params object[] parms )
-			 
-Expect<T>( ref T actual, IResolveConstraint constraint )
-Expect<T>( ref T actual, IResolveConstraint constraint,
-             string message, params object[] parms )
-			 
-Expect( bool condition );
-Expect( bool condition, string message, params object[] parms );
+<h3>Static Methods</h4>
 
-Expect( TestDelegate del, IResolveConstraint constraint );
-</pre>
-</div>
+<h4>Write(bool value)</br>
+    Write(char value)</br>
+    Write(char[] value)</br>
+    Write(double value)</br>
+    Write(Int32 value)</br>
+    Write(Int64 value)</br>
+    Write(decimal value)</br>
+    Write(object value)</br>
+    Write(Single value)</br>
+    Write(string value)</br>
+    Write(UInt32 value)</br>
+    Write(UInt64 value)</br>
+    Write(string format, object arg1)</br>
+    Write(string format, object arg1, object arg2)</br>
+    Write(string format, object arg1, object arg2, object arg3)</br>
+    Write(string format, params object[] args)</h4>
 
-<p>The overloads that take a bool work exactly like Assert.IsTrue.
-   
-<p>For overloads taking a constraint, the argument must be a object implementing 
-  the <b>IConstraint</b> interface, which supports performing a test
-   on an actual value and generating appropriate messages. This interface
-   is described in more detail under 
-   <?php echo nunit_doc_link( "customConstraints", "Custom Constraints" ) ?>.
-   
-<p>NUnit provides a number of constraint classes similar to the <b>EqualConstraint</b>
-   used in the example above. Generally, these classes may be used directly or
-   through a syntax helper. Test fixture classes inheriting from <b>AssertionHelper</b>
-   are able to use shorter forms. The valid forms are described on the pages related to
-   each constraint. Note that the menu items listed to the right generally reflect the
-   names of the syntax helpers.
-   
-<p><b>See also:</b> the 
-<?php echo nunit_doc_link( "classicModel", "classic model" ) ?> of assertions.
-   
+<p>Writes text to the current test result.
+
+<h4>WriteLine()</br>
+    WriteLine(bool value)</br>
+    WriteLine(char value)</br>
+    WriteLine(char[] value)</br>
+    WriteLine(double value)</br>
+    WriteLine(Int32 value)</br>
+    WriteLine(Int64 value)</br>
+    WriteLine(decimal value)</br>
+    WriteLine(object value)</br>
+    WriteLine(Single value)</br>
+    WriteLine(string value)</br>
+    WriteLine(UInt32 value)</br>
+    WriteLine(UInt64 value)</br>
+    WriteLine(string format, object arg1)</br>
+    WriteLine(string format, object arg1, object arg2)</br>
+    WriteLine(string format, object arg1, object arg2, object arg3)</br>
+    WriteLine(string format, params object[] args)</h4>
+
+<p>Writes text to the current test result, followed by a newline.
+
+<h3>Properties of the CurrentContext</b>
+
+<h4>Test</h4>
+
+<p>Gets a representation of the current test, with the following properties:
+
+<ul>
+<li><b>ID</b> - The unique Id of the test
+<li><b>Name</b> - The name of the test, whether set by the user or generated automatically
+<li><b>FullName</b> - The fully qualified name of the test
+<li><b>MethodName</b> - The name of the method representing the test, if any
+<li><b>Properties</b> - An <b>IPropertyBag</b> of the test properties
+</ul>
+
+<h4>Result</h4>
+
+<p>Gets a representation of the test result, with the following properties:
+
+<ul>
+<li><b>Outcome</b> - A <b>ResultState</b> representing the outcome of the test. <b>ResultState</b> has the following properties:
+  <ul>
+  <li><b>Status</b> - A <b>TestStatus</b> with possible values
+    <ul>
+    <li>Inconclusive
+    <li>Skipped
+    <li>Passed
+    <li>Failed
+    </ul>
+  <li><b>Label</b> - An optional string value, which further characterizes the result
+  <li><b>Site</b> - A <b>FailureSite</b> value, indicating the stage of execution in which the test generated its result. Possible values are
+    <ul>
+    <li>Test
+    <li>SetUp
+    <li>TearDown
+    <li>Parent
+    <li>Child
+    </ul>
+  </ul>
+</ul>
+
+Although the outcome of the test may be accessed during setup or test execution, it only has a useful value in the teardown stage.
+
+<h4>TestDirectory</h4>
+
+<p>Gets the full path of the directory containing the current test assembly. Not available in the Silverlight or Portable builds.
+
+<h4>WorkDirectory</h4>
+
+<p>Gets the full path of the directory to be used for output from this test run. The XML result file and any redirected output files are located under this directory. This is normally the directory that was current when execution of
+NUnit began but may be changed by use of the <b>/work</b> option of nunit-console.
+
+<h4>Random</h4>
+
+<p>Returns a <b>RandomGenerator</b> object, which may be used in the test code to generate random values. These values are repeatable on reruns of the tests so long as (a) the test assembly is not changed and (b) the same seed is used. The initial random seed used in any test run may be found in the XML result file and may be provided to a subsequent run on the command line.

@@ -2,11 +2,13 @@
 * [[Index]]
 * [[Release Notes]]
 * [[License]]
+
 * Getting Started
   * [[Installation]]
   * [[Upgrading]]
   * [[Breaking Changes]]
-* Writing Tests]]
+
+* Writing Tests
   * [[Assertions]]
     * [[Equality Asserts]]
     * [[Identity Asserts]]
@@ -79,7 +81,8 @@
     * [[List Mapper]]
     * [[Reusable Constraint]]
   * [[TestContext]]
-* [[Running Tests]]
+
+* Running Tests
   * [[Console Runner]]
   * [[NUnit Agent]]
   * [[NUnitLite Runner]]
@@ -89,10 +92,12 @@
   * [[Configuration Files]]
   * [[Multiple Assemblies]]
   * [[Visual Studio Support]]
-* [[Extending NUnit]]
+
+* Extending NUnit
   * [[Custom Attributes]]
   * [[Custom Constraints]]
   * [[Addins]]
+
 * [[Technical Notes]]
   * [[Architectural Overview]]
   * [[Framework Design]]

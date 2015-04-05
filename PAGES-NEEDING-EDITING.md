@@ -4,7 +4,9 @@ If you finish a page, please remove it. If you find a page not here that needs w
 
 | Page                               | Notes |
 |------------------------------------|-------|
-| [[Assertions]]                     |       |
+| [[Assertions]]                     | Figure out whether these   |
+| [[Classic Model]]                  | three pages ought to be    |
+| [[Constraint Model]]               | combined or linked.        |
 | [[Equality Asserts]]               |       |
 | [[Identity Asserts]]               |       |
 | [[Condition Asserts]]              |       |

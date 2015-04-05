@@ -55,11 +55,11 @@ Assert.AreEqual( double.NaN, double.NaN );
 
 ####Comparing Arrays and Collections
 
-    Since version 2.2, NUnit has been able to compare two single-dimensioned arrays.
-    Beginning with version 2.4, multi-dimensioned arrays, nested arrays (arrays of arrays)
-    and collections may be compared. Two arrays or collections will be treated as equal
-    by Assert.AreEqual if they have the same dimensions and if each of the corresponding
-    elements is equal. NUnit 3.0 adds the ability to compare generic collections and dictionaries.
+Since version 2.2, NUnit has been able to compare two single-dimensioned arrays.
+Beginning with version 2.4, multi-dimensioned arrays, nested arrays (arrays of arrays)
+and collections may be compared. Two arrays or collections will be treated as equal
+by Assert.AreEqual if they have the same dimensions and if each of the corresponding
+elements is equal. NUnit 3.0 adds the ability to compare generic collections and dictionaries.
 
 ####See also...
  * [[EqualConstraint]]

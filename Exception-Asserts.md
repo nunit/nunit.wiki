@@ -31,21 +31,24 @@ Exception Assert.Throws( IResolveConstraint constraint, TestDelegate code );
 Exception Assert.Throws( IResolveConstraint constraint, TestDelegate code, 
                          string message, params object[] parms);
 
-Assert.Throws&lt;T&gt;( TestDelegate code );
-Assert.Throws&lt;T&gt;( TestDelegate code, string message, params object[] parms);
+Assert.Throws<T>( TestDelegate code );
+Assert.Throws<T>( TestDelegate code, 
+                  string message, params object[] parms);
 		
 void Assert.DoesNotThrow( TestDelegate code );
-void Assert.DoesNotThrow( TestDelegate code, string message, params object[] parms);
+void Assert.DoesNotThrow( TestDelegate code, 
+                          string message, params object[] parms);
 
 Exception Assert.Catch( TestDelegate code );
-Exception Assert.Catch( TestDelegate code, string message, params object[] parms);
+Exception Assert.Catch( TestDelegate code, 
+                        string message, params object[] parms);
 
 Exception Assert.Catch( Type expectedExceptionType, TestDelegate code );
 Exception Assert.Catch( Type expectedExceptionType, TestDelegate code, 
                         string message, params object[] parms);
 
-Assert.Catch&lt;T&gt;( TestDelegate code );
-Assert.Catch&lt;T&gt;( TestDelegate code, string message, params object[] parms);
+Assert.Catch<T>( TestDelegate code );
+Assert.Catch<T>( TestDelegate code, string message, params object[] parms);
 ```
 
 <p>

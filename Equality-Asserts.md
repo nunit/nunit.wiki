@@ -62,4 +62,4 @@ by Assert.AreEqual if they have the same dimensions and if each of the correspon
 elements is equal. NUnit 3.0 adds the ability to compare generic collections and dictionaries.
 
 ####See also...
- * [[EqualConstraint]]
+ * [[Equal Constraint]]

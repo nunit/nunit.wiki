@@ -7,10 +7,12 @@
 
 ```C#
 Assert.AreSame( object expected, object actual );
-Assert.AreSame( object expected, object actual, string message, params object[] parms );
+Assert.AreSame( object expected, object actual,
+                string message, params object[] parms );
 
 Assert.AreNotSame( object expected, object actual );
-Assert.AreNotSame( object expected, object actual, string message, params object[] parms );
+Assert.AreNotSame( object expected, object actual, string message, 
+                   params object[] parms );
 ```
 
 <p>
@@ -20,7 +22,8 @@ Assert.AreNotSame( object expected, object actual, string message, params object
 
 ```C#
 Assert.Contains( object anObject, IList collection );
-Assert.Contains( object anObject, IList collection, string message, params object[] parms );
+Assert.Contains( object anObject, IList collection,
+                 string message, params object[] parms );
 ```
 
 <h4>See also...</h4>

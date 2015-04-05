@@ -13,7 +13,7 @@ public enum ParallelScope
 {
     None,     // the test may not be run in parallel with other tests
     Self,     // the test itself may be run in parallel with other tests
-    Children, // child tests may be run in parallel with respect to one another
+    Children, // child tests may be run in parallel with one another
     Fixtures  // fixtures may be run in parallel with one another
 }
 ```

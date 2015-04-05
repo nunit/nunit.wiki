@@ -1,5 +1,3 @@
-<h2>Exception Asserts (NUnit 2.5)</h2>
-
 <p>
     The <b>Assert.Throws</b> method is pretty much in a class by itself. Rather than
     comparing values, it attempts to invoke a code snippet, represented as
@@ -24,7 +22,7 @@
     <b>Assert.Catch</b> is similar to <b>Assert.Throws</b> but will pass for an exception
     that is derived from the one specified.
 
-        <pre class="prettyprint">
+```C#
 Exception Assert.Throws( Type expectedExceptionType, TestDelegate code );
 Exception Assert.Throws( Type expectedExceptionType, TestDelegate code, string message, 
                     params object[] parms);
@@ -48,7 +46,7 @@ Exception Assert.Catch( Type expectedExceptionType, TestDelegate code, string me
 
 Assert.Catch&lt;T&gt;( TestDelegate code );
 Assert.Catch&lt;T&gt;( TestDelegate code, string message, params object[] parms);
-</pre>
+```
 
 <p>
     In the above code <b>TestDelegate</b> is a delegate of the form
@@ -60,7 +58,7 @@ Assert.Catch&lt;T&gt;( TestDelegate code, string message, params object[] parms)
     The following example shows different ways of writing the
     same test.
 
-        <pre class="prettyprint">
+```C#
 [TestFixture]
 public class AssertThrowsTests
 {
@@ -85,13 +83,13 @@ public class AssertThrowsTests
     throw new ArgumentException();
   }
 }
-</pre>
+```
 
 <p>
     This example shows use of the return value to perform
     additional verification of the exception.
 
-        <pre class="prettyprint">
+```C#
 [TestFixture]
 public class UsingReturnValue
 {
@@ -104,13 +102,13 @@ public class UsingReturnValue
     Assert.That( ex.MyParam, Is.EqualTo( 42 ) ); 
   }
 }
-</pre>
+```
 
 <p>
     This example does the same thing
     using the overload that includes a constraint.
 
-        <pre class="prettyprint">
+```C#
 [TestFixture]
 public class UsingConstraint
 {
@@ -123,7 +121,7 @@ public class UsingConstraint
       delegate { throw new MyException( "message", 42 ); } );
   }
 }
-</pre>
+```
 
 <p>
     Use the form that matches your style of coding.
@@ -138,7 +136,7 @@ public class UsingConstraint
     which differs from <b>Assert.Throws</b> in allowing derived
     types. See the following code for examples:
 
-        <pre class="prettyprint">
+```C#
 // Require an ApplicationException - derived types fail!
 Assert.Throws( typeof(ApplicationException), code );
 Assert.Throws&lt;ApplicationException&gt;()( code );
@@ -152,9 +150,7 @@ Assert.Catch&lt;ApplicationException&gt;( code );
 
 // Allow any kind of exception
 Assert.Catch( code );
-</pre>
+```
 
 <h4>See also...</h4>
-<ul>
-    <li><?php echo nunit_doc_link("throwsConstraint", "ThrowsConstraint") ?>
-</ul>
+ * [[Throws Constraint]]

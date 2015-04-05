@@ -2,8 +2,11 @@
 * [[Index]]
 * [[Release Notes]]
 * [[License]]
-* [[Getting Started]]
-* [[Writing Tests]]
+* Getting Started
+  * [[Installation]]
+  * [[Upgrading]]
+  * [[Breaking Changes]]
+* Writing Tests]]
   * [[Assertions]]
     * [[Equality Asserts]]
     * [[Identity Asserts]]

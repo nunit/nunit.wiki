@@ -16,7 +16,7 @@
     * [[Comparison Asserts]]
     * [[Type Asserts]]
     * [[Exception Asserts]]
-    * [[Utility Methods]]
+    * [[Utility Asserts]]
     * [[String Assert]]
     * [[Collection Assert]]
     * [[File Assert]]

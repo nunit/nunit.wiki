@@ -8,23 +8,25 @@ We are in the process of creating this documentation wiki for NUnit, based in pa
 
 ###Formatting Guidelines
 
-The original pages use HTML and PHP. All PHP code must be removed.
+ * **Titles** Many pages have a title line specified as the first line. These are not needed under the wiki, which displays the title automatically. These lines should be removed.
 
-Since the common HTML elements we use are accepted in GitHub Markdown pages, it isn't necessary to change to Markdown unless you are doing substantial editing. If you do change the format to Markdown, use the following equivalences:
+ * **PHP** Some pages include PHP code that needs to be removed and replaced. Most frequently, it is code to display a link to another page, so you can just use double square brackets instead.
 
- * **Headers** Use the same number of # marks before the header text as the level of the header. That is, &lt;h3&gt; becomes ###. Be sure to remove the ending tag.
+ * **HTML** Since the common HTML elements we use are accepted in GitHub Markdown pages, it isn't necessary to change to Markdown unless you are doing substantial editing. If you do change the format to Markdown, use the following equivalences:
 
- * **Paragraphs** Remove all &lt;p&gt; and &lt;/p&gt; elements. Use a blank line between paragraphs.
+   * **Headers** Use the same number of # marks before the header text as the level of the header. That is, &lt;h3&gt; becomes ###. Be sure to remove the ending tag.
 
- * **Line break** If a &lt;br/&gt; tag is absolutely needed, just leave it in place.
+   * **Paragraphs** Remove all &lt;p&gt; and &lt;/p&gt; elements. Use a blank line between paragraphs.
 
- * **Code blocks** Precede with \`\`\`C# and follow with \`\`\`.
+   * **Line break** If a &lt;br/&gt; tag is absolutely needed, just leave it in place.
 
- * **Non-code preformatted blocks** use the \`\`\` fence before and after
+   * **Code blocks** Precede with \`\`\`C# and follow with \`\`\`.
 
- * **Inline code elements** Format like `this`: \`this\`
+   * **Non-code preformatted blocks** use the \`\`\` fence before and after
 
- * **Tables** Use the standard Markdown Header for a table or leave as HTML. Here's a Markdown example - click 'Edit' to see the code.
+   * **Inline code elements** Format like `this`: \`this\`
+
+   * **Tables** Use the standard Markdown Header for a table or leave as HTML. Here's a Markdown example - click 'Edit' to see the code.
 
 |   Name          |   Language      |
 |-----------------|-----------------|

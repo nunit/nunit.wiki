@@ -11,8 +11,8 @@ Assert.AreSame( object expected, object actual,
                 string message, params object[] parms );
 
 Assert.AreNotSame( object expected, object actual );
-Assert.AreNotSame( object expected, object actual, string message, 
-                   params object[] parms );
+Assert.AreNotSame( object expected, object actual, 
+                   string message, params object[] parms );
 ```
 
 <p>

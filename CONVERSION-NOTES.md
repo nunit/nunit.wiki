@@ -4,7 +4,7 @@ We are in the process of creating this documentation wiki for NUnit, based in pa
 
 * The old NUnit docs contain a lot of history. NUnit 3.0 is a fresh start. For the new docs, leave out info about what version introduced a feature and when various enhancements were introduced. The older docs will remain available for anyone who is interested in the history.
 
-* Pages with code examples in multiple languages can be reduced to C# examples only. We'll create some separate example pages. All the javascript and special blocks associated with switching language should be removed.
+* Some pages contain code examples in multiple languages and use javascript to switch between them. These can either be converted to static displays without switching or be reduced to C# examples only. We'll create some separate example pages for other languages. All the javascript and special blocks associated with switching the language should be removed.
 
 ###Formatting Guidelines
 

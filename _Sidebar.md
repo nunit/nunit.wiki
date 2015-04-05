@@ -26,6 +26,7 @@ Running Tests
   * [[NUnitLite Runner]]
   * [[Test Engine]]
   * [[Runtime Selection]]
+  * [[Platform Selection]]
   * [[Assembly Isolation]]
   * [[Configuration Files]]
   * [[Multiple Assemblies]]

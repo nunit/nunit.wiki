@@ -24,7 +24,7 @@ is suppressed.
    
 <h4>Example</h4>
 
-For an example of use, see [[TheoryAttribute]]
+For an example of use, see [[Theory Attribute]]
    
 <h4>See also...</h4>
 

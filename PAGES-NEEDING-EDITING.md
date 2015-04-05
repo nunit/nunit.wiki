@@ -2,6 +2,7 @@ This is a list of pages that need work. In some cases there is an indication of 
 
 If you finish a page, please remove it. If you find a page not here that needs work, please add it.
 
+######Assertions
 | Page                               | Notes |
 |------------------------------------|-------|
 | [[Assertions]]                     | Figure out whether these   |
@@ -18,17 +19,17 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Collection Assert]]              |       |
 | [[File Assert]]                    |       |
 | [[Directory Assert]]               |       |
-| [[Attributes]]                     |       |
-| [[Action Attributes]]              |       |
+
+######Attributes
+| Page                               | Notes |
+|------------------------------------|-------|
 | [[Apartment Attribute]]            |       |
-| [[Author Attribute]]               |       |
 | [[Category Attribute]]             |       |
 | [[Combinatorial Attribute]]        |       |
 | [[Culture Attribute]]              |       |
 | [[Datapoint Attribute]]            |       |
 | [[Datapoints Attribute]]           |       |
 | [[Description Attribute]]          |       |
-| [[Explicit Attribute]]             |       |
 | [[Ignore Attribute]]               |       |
 | [[LevelOfParallelism Attribute]]   |       |
 | [[Maxtime Attribute]]              |       |
@@ -60,7 +61,10 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Timeout Attribute]]              |       |
 | [[Values Attribute]]               |       |
 | [[ValueSource Attribute]]          |       |
-| [[Constraints]]                    |       |
+
+######Constraints
+| Page                               | Notes |
+|------------------------------------|-------|
 | [[Equal Constraint]]               |       |
 | [[SameAs Constraint]]              |       |
 | [[Condition Constraints]]          |       |
@@ -78,6 +82,10 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Delayed Constraint]]             |       |
 | [[List Mapper]]                    |       |
 | [[Reusable Constraint]]            |       |
+
+######Miscellaneous
+| Page                               | Notes |
+|------------------------------------|-------|
 | [[TestContext]]                    |       |
 | [[Console Runner]]                 |       |
 | [[NUnit Agent]]                    |       |
@@ -88,9 +96,18 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Configuration Files]]            |       |
 | [[Multiple Assemblies]]            |       |
 | [[Visual Studio Support]]          |       |
+
+######Extensibility
+| Page                               | Notes |
+|------------------------------------|-------|
+| [[Action Attributes]]              |       |
 | [[Custom Attributes]]              |       |
 | [[Custom Asserts]]                 |       |
 | [[Custom Constraints]]             |       |
+
+######Technical Notes
+| Page                               | Notes |
+|------------------------------------|-------|
 | [[Technical Notes]]                |       |
 | [[Architectural Overview]]         |       |
 | [[Framework Design]]               |       |

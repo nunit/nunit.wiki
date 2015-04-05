@@ -27,3 +27,17 @@
 <p>This constraint-based model is now used internally by NUnit
    for all assertions. The methods of the classic approach have been 
    re-implemented on top of this new model.
+
+###List of Assertions
+
+    * [[Equality Asserts]]
+    * [[Identity Asserts]]
+    * [[Condition Asserts]]
+    * [[Comparison Asserts]]
+    * [[Type Asserts]]
+    * [[Exception Asserts]]
+    * [[Utility Asserts]]
+    * [[String Assert]]
+    * [[Collection Assert]]
+    * [[File Assert]]
+    * [[Directory Assert]]

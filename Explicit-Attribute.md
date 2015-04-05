@@ -13,9 +13,6 @@ it is not considered as ignored and is not even counted in the total number
 of tests. In the gui, the tree node for the test remains gray and the
 status bar color is not affected.
 	
-<blockquote><i><b>Note:</b> In versions of NUnit prior to 2.4, these tests were
-    shown as ignored.</i></blockquote>
-
 <h4>Test Fixture Syntax</h4>
 #####C\# #####
 ```C#

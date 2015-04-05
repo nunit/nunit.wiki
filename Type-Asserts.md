@@ -4,7 +4,7 @@
 Assert.IsInstanceOfType( Type expected, object actual );
 Assert.IsInstanceOfType( Type expected, object actual, 
                          string message, params object[] parms );
-Assert.IsInstanceOf&lt;T&gt;( object actual );
+Assert.IsInstanceOf<T>( object actual );
 Assert.IsInstanceOf&lt;T&gt;( object actual, 
                         string message, params object[] parms );
 				

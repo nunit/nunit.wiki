@@ -7,7 +7,7 @@ It automatically saves its results in XML format, allowing you to produce report
 or otherwise process the results. The following is a screenshot of the console 
 program output.
 
-[IMAGE]
+[[images/nunit-mock.png]]
 
 In this example, nunit-console has just run the tests in the mock-assembly.dll 
 that is part of the NUnit distribution. This assembly contains a number of tests, some

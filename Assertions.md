@@ -16,10 +16,10 @@
 <h3>Two Models</h3>
 
 <p>Before NUnit 2.4, a separate method of the Assert class was used for each
-   different assertion. We call this the "Classic Model." It
+   different assertion. We call this the [[Classic Model]]. It
    continues to be supported in NUnit, since many people prefer it.</p>
 
-<p>Beginning with NUnit 2.4, a new "Constraint-based" model was 
+<p>Beginning with NUnit 2.4, a new [[Constraint Model]] was 
    introduced. This approach uses a single method of the Assert class
    for all assertions, passing a [[constraint object|Constraints]]
    that specifies the test to be performed.

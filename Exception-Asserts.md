@@ -1,26 +1,21 @@
-<p>
-    The <b>Assert.Throws</b> method is pretty much in a class by itself. Rather than
-    comparing values, it attempts to invoke a code snippet, represented as
-    a delegate, in order to verify that it throws a particular exception.
+The <b>Assert.Throws</b> method is pretty much in a class by itself. Rather than
+comparing values, it attempts to invoke a code snippet, represented as
+a delegate, in order to verify that it throws a particular exception.
 
-<p>
-    It's also in a class by itself in that it returns an Exception, rather
-    than void, if the Assert is successful. See the example below for
-    a few ways to use this.
+It's also in a class by itself in that it returns an Exception, rather
+than void, if the Assert is successful. See the example below for
+a few ways to use this.
 
-<p>
-    <b>Assert.Throws</b> may be used with a constraint argument, which is applied
-    to the actual exception thrown, or with the Type of exception expected.
-    The Type format is available in both both a non-generic and (in the .NET 2.0 version)
-    generic form.
+<b>Assert.Throws</b> may be used with a constraint argument, which is applied
+to the actual exception thrown, or with the Type of exception expected.
+The Type format is available in both both a non-generic and (in the .NET 2.0 version)
+generic form.
 
-<p>
-    <b>Assert.DoesNotThrow</b> simply verifies that the delegate does not throw
-    an exception.
+<b>Assert.DoesNotThrow</b> simply verifies that the delegate does not throw
+an exception.
 
-<p>
-    <b>Assert.Catch</b> is similar to <b>Assert.Throws</b> but will pass for an exception
-    that is derived from the one specified.
+<b>Assert.Catch</b> is similar to <b>Assert.Throws</b> but will pass for an exception
+that is derived from the one specified.
 
 ```C#
 Exception Assert.Throws( Type expectedExceptionType, TestDelegate code );
@@ -48,18 +43,17 @@ Exception Assert.Catch( Type expectedExceptionType, TestDelegate code,
                         string message, params object[] parms);
 
 Assert.Catch<T>( TestDelegate code );
-Assert.Catch<T>( TestDelegate code, string message, params object[] parms);
+Assert.Catch<T>( TestDelegate code, 
+                 string message, params object[] parms);
 ```
 
-<p>
-    In the above code <b>TestDelegate</b> is a delegate of the form
-    <b>void TestDelegate()</b>, which is used to execute the code
-    in question. Under .NET 2.0, this may be an anonymous delegate.
-    If compiling under C# 3.0, it may be a lambda expression.
+In the above code <b>TestDelegate</b> is a delegate of the form
+<b>void TestDelegate()</b>, which is used to execute the code
+in question. Under .NET 2.0, this may be an anonymous delegate.
+If compiling under C# 3.0, it may be a lambda expression.
 
-<p>
-    The following example shows different ways of writing the
-    same test.
+The following example shows different ways of writing the
+same test.
 
 ```C#
 [TestFixture]
@@ -67,17 +61,13 @@ public class AssertThrowsTests
 {
   [Test]
   public void Tests()
-  {
-    // .NET 1.x
-    Assert.Throws( typeof(ArgumentException),
-      new TestDelegate(MethodThatThrows) );
-	  
+  {  
     // .NET 2.0
-    Assert.Throws&lt;ArgumentException&gt;( MethodThatThrows() );
-    Assert.Throws&lt;ArgumentException&gt;(
+    Assert.Throws<ArgumentException>( MethodThatThrows() );
+    Assert.Throws<ArgumentException>(
 	  delegate { throw new ArgumentException(); } );
     // Using C# 3.0	  
-    Assert.Throws&lt;ArgumentException&gt;(
+    Assert.Throws<ArgumentException>(
       () => throw new ArgumentException(); } );
   }
   
@@ -88,9 +78,8 @@ public class AssertThrowsTests
 }
 ```
 
-<p>
-    This example shows use of the return value to perform
-    additional verification of the exception.
+This example shows use of the return value to perform
+additional verification of the exception.
 
 ```C#
 [TestFixture]
@@ -107,9 +96,8 @@ public class UsingReturnValue
 }
 ```
 
-<p>
-    This example does the same thing
-    using the overload that includes a constraint.
+This example does the same thing
+using the overload that includes a constraint.
 
 ```C#
 [TestFixture]
@@ -126,18 +114,16 @@ public class UsingConstraint
 }
 ```
 
-<p>
-    Use the form that matches your style of coding.
+Use the form that matches your style of coding.
 
-    <h3>Exact Versus Derived Types</h3>
+###Exact Versus Derived Types
 
-<p>
-    When used with a Type argument, <b>Assert.Throws</b> requires
-    that exact type to be thrown. If you want to test for any
-    derived Type, use one of the forms that allows specifying
-    a constraint. Alternatively, you may use <b>Assert.Catch</b>,
-    which differs from <b>Assert.Throws</b> in allowing derived
-    types. See the following code for examples:
+When used with a Type argument, <b>Assert.Throws</b> requires
+that exact type to be thrown. If you want to test for any
+derived Type, use one of the forms that allows specifying
+a constraint. Alternatively, you may use <b>Assert.Catch</b>,
+which differs from <b>Assert.Throws</b> in allowing derived
+types. See the following code for examples:
 
 ```C#
 // Require an ApplicationException - derived types fail!

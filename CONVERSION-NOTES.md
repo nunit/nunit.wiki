@@ -2,11 +2,32 @@ We are in the process of creating this documentation wiki for NUnit, based in pa
 
 ###Content Guidelines
 
+* The old NUnit docs contain a lot of history. NUnit 3.0 is a fresh start. For the new docs, leave out info about what version introduced a feature and when various enhancements were introduced. The older docs will remain available for anyone who is interested in the history.
+
+* Pages with code examples in multiple languages can be reduced to C# examples only. We'll create some separate example pages. All the javascript and special blocks associated with switching language should be removed.
+
 ###Formatting Guidelines
 
-The original pages use HTML. Since the common HTML elements we use are accepted in GitHub Markdown pages, it isn't necessary to change this in most cases. If you do change the format to Markdown, use the following equivalences:
+The original pages use HTML and PHP. All PHP code must be removed.
+
+Since the common HTML elements we use are accepted in GitHub Markdown pages, it isn't necessary to change to Markdown unless you are doing substantial editing. If you do change the format to Markdown, use the following equivalences:
+
  * **Headers** Use the same number of # marks before the header text as the level of the header. That is, &lt;h3&gt; becomes ###. Be sure to remove the ending tag.
- * **Line break** If a &lt;br/&gt; tag is needed, just leave it in place.
- * **Inline code** Use \` around the word or phrase
+
+ * **Paragraphs** Remove all &lt;p&gt; and &lt;/p&gt; elements. Use a blank line between paragraphs.
+
+ * **Line break** If a &lt;br/&gt; tag is absolutely needed, just leave it in place.
+
+ * **Code blocks** Precede with \`\`\`C# and follow with \`\`\`.
+
  * **Non-code preformatted blocks** use the \`\`\` fence before and after
- * **Code blocks** Precede with \`\`\`C# and follow with \`\`\`. 
+
+ * **Inline code elements** Format like `this`: \`this\`
+
+ * **Tables** Use the standard Markdown Header for a table or leave as HTML. Here's a Markdown example:
+
+|   Name          |   Language      |
+|-----------------|-----------------|
+| Henri           | French          |
+| Brutus          | Latin           |
+| Dante           | Italian         |

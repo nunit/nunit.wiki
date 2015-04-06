@@ -50,7 +50,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[TestCaseSource Attribute]]       |       |
 | [[TestFixture Attribute]]          |       |
 | [[TestOf Attribute]]               |       |
-| [[Theory Attribute]]               |       |
 | [[Timeout Attribute]]              |       |
 | [[Values Attribute]]               |       |
 | [[ValueSource Attribute]]          |       |

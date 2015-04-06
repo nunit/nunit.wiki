@@ -74,7 +74,7 @@ the following definition:
 ```C#
 public class SqrtTests
 {
-    [Datapoints]
+    [DatapointSource]
     public double[] values = new double[] { 0.0, 1.0, -1.0, 42.0 };
 
     [Theory]

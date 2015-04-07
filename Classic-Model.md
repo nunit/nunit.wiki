@@ -15,7 +15,10 @@ For convenience of presentation, we group Assert methods as follows:
  * [[Type Asserts]]
  * [[Condition Asserts]]
  * [[Exception Asserts]]
- * [[Utility Asserts]]
+ * [[Assert.Pass]]
+ * [[Assert.Fail]]
+ * [[Assert.Ignore]]
+ * [[Assert.Inconclusive]]
  
 Beyond the basic facilities of Assert, additional assertions are provided by 
 the following classes:

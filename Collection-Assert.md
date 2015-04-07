@@ -65,6 +65,7 @@ CollectionAssert.IsOrdered(
 CollectionAssert.IsOrdered( IEnumerable collection, IComparer comparer );
 CollectionAssert.IsOrdered( IEnumerable collection,
     IComparer comparer, string message, params object[] args );
+```
 
 ####See also...
  * [[Collection Constraints]]

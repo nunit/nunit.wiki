@@ -15,8 +15,12 @@ Getting Started
 ***
 
 Writing Tests
-  * [[Assertions]]
   * [[Attributes]]
+  * [[Assertions]]
+    * [[Constraint Model]]
+    * [[Assumptions]]
+    * [[AssertionHelper Class]]
+    * [[Classic Asserts]]
   * [[Constraints]]
   * [[TestContext]]
 

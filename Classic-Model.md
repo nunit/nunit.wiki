@@ -19,10 +19,10 @@ For convenience of presentation, we group Assert methods as follows:
  
 Beyond the basic facilities of Assert, additional assertions are provided by 
 the following classes:
- * [[StringAssert]]
- * [[CollectionAssert]]
- * [[FileAssert]]
- * [[DirectoryAssert]]
+ * [[String Assert]]
+ * [[Collection Assert]]
+ * [[File Assert]]
+ * [[Directory Assert]]
 
 ####See also... 
  * [[Constraint Model]]

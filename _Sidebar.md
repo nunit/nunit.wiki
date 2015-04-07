@@ -25,7 +25,6 @@ Writing Tests
 Running Tests
   * [[Console Runner]]
   * [[NUnitLite Runner]]
-
   * [Visual Studio Test Adapter](https://github.com/nunit/nunit3-vs-adapter/wiki) (Separate site)
 
 ***

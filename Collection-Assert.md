@@ -7,8 +7,8 @@ NUnit's default equality comparison.
 
 ```C#
 CollectionAssert.AllItemsAreInstancesOfType( IEnumerable collection, Type expectedType );
-CollectionAssert.AllItemsAreInstancesOfType( IEnumerable collection, Type expectedType, 
-                                             string message, params object[] args );
+CollectionAssert.AllItemsAreInstancesOfType( 
+    IEnumerable collection, Type expectedType, string message, params object[] args );
 
 CollectionAssert.AllItemsAreNotNull( IEnumerable collection );
 CollectionAssert.AllItemsAreNotNull( 
@@ -19,41 +19,44 @@ CollectionAssert.AllItemsAreUnique(
     IEnumerable collection, string message, params object[] args );
 
 CollectionAssert.AreEqual( IEnumerable expected, IEnumerable actual );
-CollectionAssert.AreEqual( IEnumerable expected, IEnumerable actual, string message, 
-                    params object[] args );
+CollectionAssert.AreEqual( 
+    IEnumerable expected, IEnumerable actual, string message, params object[] args );
 
 CollectionAssert.AreEquivalent( IEnumerable expected, IEnumerable actual);
-CollectionAssert.AreEquivalent( IEnumerable expected, IEnumerable actual, string message, 
-                    params object[] args );
+CollectionAssert.AreEquivalent( 
+    IEnumerable expected, IEnumerable actual, string message, params object[] args );
 
 CollectionAssert.AreNotEqual( IEnumerable expected, IEnumerable actual );
-CollectionAssert.AreNotEqual( IEnumerableon expected, IEnumerable actual, string message, 
-                    params object[] args );
+CollectionAssert.AreNotEqual( 
+    IEnumerableon expected, IEnumerable actual, string message, params object[] args );
 
 CollectionAssert.AreNotEquivalent( IEnumerable expected, IEnumerable actual );
-CollectionAssert.AreNotEquivalent( IEnumerable expected, IEnumerable actual, string message, 
-                    params object[] args );
+CollectionAssert.AreNotEquivalent( 
+    IEnumerable expected, IEnumerable actual, string message, params object[] args );
 
 CollectionAssert.Contains( IEnumerable expected, object actual );
-CollectionAssert.Contains( IEnumerable expected, object actual, string message, params object[] args );
+CollectionAssert.Contains( 
+    IEnumerable expected, object actual, string message, params object[] args );
 
 CollectionAssert.DoesNotContain( IEnumerable expected, object actual );
-CollectionAssert.DoesNotContain( IEnumerable expected, object actual, string message, 
-                    params object[] args );
+CollectionAssert.DoesNotContain( 
+    IEnumerable expected, object actual, string message, params object[] args );
 
 CollectionAssert.IsSubsetOf( IEnumerable subset, IEnumerable superset );
-CollectionAssert.IsSubsetOf( IEnumerable subset, IEnumerable superset, string message, 
-                    params object[] args );
+CollectionAssert.IsSubsetOf( 
+    IEnumerable subset, IEnumerable superset, string message, params object[] args );
 
 CollectionAssert.IsNotSubsetOf( IEnumerable subset, IEnumerable superset);
-CollectionAssert.IsNotSubsetOf( IEnumerable subset, IEnumerable superset, string message, 
-                    params object[] args );
+CollectionAssert.IsNotSubsetOf( 
+    IEnumerable subset, IEnumerable superset, string message, params object[] args );
 
 CollectionAssert.IsEmpty( IEnumerable collection );
-CollectionAssert.IsEmpty( IEnumerable collection, string message, params object[] args );
+CollectionAssert.IsEmpty( 
+    IEnumerable collection, string message, params object[] args );
 
 CollectionAssert.IsNotEmpty( IEnumerable collection );
-CollectionAssert.IsNotEmpty( IEnumerable collection, string message, params object[] args );
+CollectionAssert.IsNotEmpty( 
+    IEnumerable collection, string message, params object[] args );
 ```
 
 <p>

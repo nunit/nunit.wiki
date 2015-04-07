@@ -28,7 +28,7 @@ CollectionAssert.AreEquivalent(
 
 CollectionAssert.AreNotEqual( IEnumerable expected, IEnumerable actual );
 CollectionAssert.AreNotEqual( 
-    IEnumerableon expected, IEnumerable actual, string message, params object[] args );
+    IEnumerable expected, IEnumerable actual, string message, params object[] args );
 
 CollectionAssert.AreNotEquivalent( IEnumerable expected, IEnumerable actual );
 CollectionAssert.AreNotEquivalent( 
@@ -57,21 +57,14 @@ CollectionAssert.IsEmpty(
 CollectionAssert.IsNotEmpty( IEnumerable collection );
 CollectionAssert.IsNotEmpty( 
     IEnumerable collection, string message, params object[] args );
-```
 
-<p>
-    The following methods are available beginning with NUnit 2.5
-
-        <pre class="prettyprint">
 CollectionAssert.IsOrdered( IEnumerable collection );
-CollectionAssert.IsOrdered( IEnumerable collection, string message, params object[] args );
+CollectionAssert.IsOrdered( 
+    IEnumerable collection, string message, params object[] args );
 		  
 CollectionAssert.IsOrdered( IEnumerable collection, IComparer comparer );
-CollectionAssert.IsOrdered( IEnumerable collection, IComparer comparer,
-                    string message, params object[] args );
-</pre>
+CollectionAssert.IsOrdered( IEnumerable collection,
+    IComparer comparer, string message, params object[] args );
 
-<h4>See also...</h4>
-<ul>
-    <li><?php echo nunit_doc_link("collectionConstraints", "CollectionConstraints") ?>
-</ul>
+####See also...
+ * [[Collection Constraints]]

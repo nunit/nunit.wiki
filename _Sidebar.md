@@ -18,9 +18,9 @@ Writing Tests
   * [[Attributes]]
   * [[Assertions]]
     * [[Constraint Model]]
+    * [[Classic Model]]
     * [[Assumptions]]
-    * [[AssertionHelper Class]]
-    * [[Classic Asserts]]
+    * [[AssertionHelper]]
   * [[Constraints]]
   * [[TestContext]]
 

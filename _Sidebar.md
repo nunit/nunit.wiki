@@ -25,16 +25,9 @@ Writing Tests
 
 Running Tests
   * [[Console Runner]]
-  * [Visual Studio Test Adapter](https://github.com/nunit/nunit3-vs-adapter/wiki) (Separate site)
-  * [[NUnit Agent]]
   * [[NUnitLite Runner]]
-  * [[Test Engine]]
-  * [[Runtime Selection]]
-  * [[Platform Selection]]
-  * [[Assembly Isolation]]
-  * [[Configuration Files]]
-  * [[Multiple Assemblies]]
-  * [[Visual Studio Support]]
+
+  * [Visual Studio Test Adapter](https://github.com/nunit/nunit3-vs-adapter/wiki) (Separate site)
 
 ***
 
@@ -56,4 +49,12 @@ Extending NUnit
   * [[Framework Distributions]]
   * [[Attribute Hierarchy]]
   * [[Attribute Interfaces]]
+  * [[NUnit Agent]]
+  * [[Test Engine]]
+  * [[Runtime Selection]]
+  * [[Platform Selection]]
+  * [[Assembly Isolation]]
+  * [[Configuration Files]]
+  * [[Multiple Assemblies]]
+  * [[Visual Studio Support]]
   

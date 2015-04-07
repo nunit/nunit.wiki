@@ -6,15 +6,18 @@ are equal, but without regard to order. In both cases, elements are compared usi
 NUnit's default equality comparison.
 
 ```C#
-CollectionAssert.AllItemsAreInstancesOfType( IEnumerable collection, Type expectedType );
-CollectionAssert.AllItemsAreInstancesOfType( IEnumerable collection, Type expectedType, string message, 
-                    params object[] args );
+CollectionAssert.AllItemsAreInstancesOfType( IEnumerable collection, 
+                    Type expectedType );
+CollectionAssert.AllItemsAreInstancesOfType( IEnumerable collection, 
+                    Type expectedType, string message, params object[] args );
 
 CollectionAssert.AllItemsAreNotNull( IEnumerable collection );
-CollectionAssert.AllItemsAreNotNull( IEnumerable collection, string message, params object[] args );
+CollectionAssert.AllItemsAreNotNull( IEnumerable collection, 
+                    string message, params object[] args );
 
 CollectionAssert.AllItemsAreUnique( IEnumerable collection ); 
-CollectionAssert.AllItemsAreUnique( IEnumerable collection, string message, params object[] args );
+CollectionAssert.AllItemsAreUnique( IEnumerable collection, 
+                    string message, params object[] args );
 
 CollectionAssert.AreEqual( IEnumerable expected, IEnumerable actual );
 CollectionAssert.AreEqual( IEnumerable expected, IEnumerable actual, string message, 

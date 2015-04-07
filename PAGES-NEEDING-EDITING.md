@@ -15,7 +15,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Type Asserts]]                   | Split      |
 | [[Exception Asserts]]              | Split      |
 | [[Utility Asserts]]                | Split      |
-| [[Directory Assert]]               |       |
 
 ######Attributes
 | Page                               | Notes |

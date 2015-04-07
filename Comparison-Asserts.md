@@ -1,5 +1,3 @@
-<h2>Comparisons (NUnit 2.2.4)</h2>
-
 <p>
     The following methods test whether one object is greater than than another.
     Contrary to the normal order of Asserts, these methods are designed to be

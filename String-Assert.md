@@ -1,10 +1,10 @@
-<h2>StringAssert (NUnit 2.2.3)</h2>
 <p>
     The StringAssert class provides a number of methods that are useful
     when examining string values.
 </p>
 
-<pre class="prettyprint">StringAssert.Contains( string expected, string actual );
+```C#
+StringAssert.Contains( string expected, string actual );
 StringAssert.Contains( string expected, string actual, string message, params object[] args );
 
 StringAssert.DoesNotContain( string expected, string actual );
@@ -37,6 +37,4 @@ StringAssert.DoesNotMatch( string regexPattern, string actual );
 StringAssert.DoesNotMatch( string regexPattern, string actual, string message, params object[] args );</pre>
 
 <h4>See also...</h4>
-<ul>
-    <li><?php echo nunit_doc_link("stringConstraints", "StringConstraints") ?>
-</ul>
+* [[String Constraints]]

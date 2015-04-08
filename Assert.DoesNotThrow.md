@@ -8,4 +8,5 @@ void Assert.DoesNotThrow( TestDelegate code,
 ```
 
 <h4>See also...</h4>
+ * [[Assert.Throws]]
  * [[Throws Constraint]]

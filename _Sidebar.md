@@ -1,5 +1,4 @@
 * [[Home]]
-* [[Index]]
 * [[Release Notes]]
 * [[License]]
 * [[CONVERSION NOTES]]

@@ -7,8 +7,7 @@ Here's a simple assert using the classic model:
       StringAssert.AreEqualIgnoringCase( "Hello", myString );
 ```
    
-The Assert class provides the most commonly used assertions.
-For convenience of presentation, we group Assert methods as follows:
+The Assert class provides the most common assertions in NUnit:
  * [[Equality Asserts]]
  * [[Identity Asserts]]
  * [[Comparison Asserts]]
@@ -20,8 +19,7 @@ For convenience of presentation, we group Assert methods as follows:
  * [[Assert.Ignore]]
  * [[Assert.Inconclusive]]
  
-Beyond the basic facilities of Assert, additional assertions are provided by 
-the following classes:
+Additional assertions are provided by the following classes:
  * [[String Assert]]
  * [[Collection Assert]]
  * [[File Assert]]

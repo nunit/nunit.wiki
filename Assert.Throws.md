@@ -8,14 +8,7 @@ a few ways to use this.
 
 <b>Assert.Throws</b> may be used with a constraint argument, which is applied
 to the actual exception thrown, or with the Type of exception expected.
-The Type format is available in both both a non-generic and (in the .NET 2.0 version)
-generic form.
-
-<b>Assert.DoesNotThrow</b> simply verifies that the delegate does not throw
-an exception.
-
-<b>Assert.Catch</b> is similar to <b>Assert.Throws</b> but will pass for an exception
-that is derived from the one specified.
+The Type format is available in both both a non-generic and generic form.
 
 ```C#
 Exception Assert.Throws( Type expectedExceptionType, TestDelegate code );
@@ -29,28 +22,12 @@ Exception Assert.Throws( IResolveConstraint constraint, TestDelegate code,
 Assert.Throws<T>( TestDelegate code );
 Assert.Throws<T>( TestDelegate code, 
                   string message, params object[] parms);
-		
-void Assert.DoesNotThrow( TestDelegate code );
-void Assert.DoesNotThrow( TestDelegate code, 
-                          string message, params object[] parms);
-
-Exception Assert.Catch( TestDelegate code );
-Exception Assert.Catch( TestDelegate code, 
-                        string message, params object[] parms);
-
-Exception Assert.Catch( Type expectedExceptionType, TestDelegate code );
-Exception Assert.Catch( Type expectedExceptionType, TestDelegate code, 
-                        string message, params object[] parms);
-
-Assert.Catch<T>( TestDelegate code );
-Assert.Catch<T>( TestDelegate code, 
-                 string message, params object[] parms);
 ```
 
 In the above code <b>TestDelegate</b> is a delegate of the form
 <b>void TestDelegate()</b>, which is used to execute the code
-in question. Under .NET 2.0, this may be an anonymous delegate.
-If compiling under C# 3.0, it may be a lambda expression.
+in question. This may be an anonymous delegate or, when compiling
+under C# 3.0 or greater, a lambda expression.
 
 The following example shows different ways of writing the
 same test.
@@ -62,11 +39,14 @@ public class AssertThrowsTests
   [Test]
   public void Tests()
   {  
-    // .NET 2.0
-    Assert.Throws<ArgumentException>( MethodThatThrows() );
+    // Using a method as a delegate
+    Assert.Throws<ArgumentException>( MethodThatThrows );
+
+    // Using an anonymous delegate
     Assert.Throws<ArgumentException>(
 	  delegate { throw new ArgumentException(); } );
-    // Using C# 3.0	  
+
+    // Using a Lambda expression
     Assert.Throws<ArgumentException>(
       () => throw new ArgumentException(); } );
   }
@@ -88,8 +68,9 @@ public class UsingReturnValue
   [Test]
   public void TestException()
   {
-    MyException ex = Assert.Throws&lt;MyException&gt;(
+    MyException ex = Assert.Throws<MyException>(
       delegate { throw new MyException( "message", 42 ); } );
+
     Assert.That( ex.Message, Is.EqualTo( "message" ) );
     Assert.That( ex.MyParam, Is.EqualTo( 42 ) ); 
   }
@@ -106,7 +87,7 @@ public class UsingConstraint
   [Test]
   public void TestException()
   {
-    Assert.Throws( Is.Typeof&lt;MyException&gt;()
+    Assert.Throws( Is.Typeof<MyException>()
                  .And.Message.EqualTo( "message" )
                  .And.Property( "MyParam" ).EqualTo( 42 ),
       delegate { throw new MyException( "message", 42 ); } );
@@ -128,14 +109,14 @@ types. See the following code for examples:
 ```C#
 // Require an ApplicationException - derived types fail!
 Assert.Throws( typeof(ApplicationException), code );
-Assert.Throws&lt;ApplicationException&gt;()( code );
+Assert.Throws<ApplicationException>()( code );
 
 // Allow both ApplicationException and any derived type
 Assert.Throws( Is.InstanceOf( typeof(ApplicationException), code );
-Assert.Throws( Is.InstanceOf&lt;ApplicationException&gt;(), code );
+Assert.Throws( Is.InstanceOf<ApplicationException>;(), code );
 
 // Allow both ApplicationException and any derived type
-Assert.Catch&lt;ApplicationException&gt;( code );
+Assert.Catch<ApplicationException>( code );
 
 // Allow any kind of exception
 Assert.Catch( code );

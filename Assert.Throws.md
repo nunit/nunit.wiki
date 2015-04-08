@@ -102,7 +102,7 @@ Use the form that matches your style of coding.
 When used with a Type argument, <b>Assert.Throws</b> requires
 that exact type to be thrown. If you want to test for any
 derived Type, use one of the forms that allows specifying
-a constraint. Alternatively, you may use <b>Assert.Catch</b>,
+a constraint. Alternatively, you may use [[Assert.Catch]],
 which differs from <b>Assert.Throws</b> in allowing derived
 types. See the following code for examples:
 
@@ -123,4 +123,5 @@ Assert.Catch( code );
 ```
 
 <h4>See also...</h4>
+ * [[Assert.Catch]]
  * [[Throws Constraint]]

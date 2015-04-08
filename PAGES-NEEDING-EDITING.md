@@ -9,7 +9,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Classic Model]]                  | three pages ought to be    |
 | [[Constraint Model]]               | combined or linked.        |
 | [[Equality Asserts]]               | Split      |
-| [[Identity Asserts]]               | Split      |
 | [[Type Asserts]]                   | Split      |
 | [[Exception Asserts]]              | Split      |
 | [[Assert.Inconclusive]]            | Needs more explanation about what Inconclusive means      |

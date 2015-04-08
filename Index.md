@@ -11,7 +11,9 @@
 * Writing Tests
   * [[Assertions]]
     * [[Equality Asserts]]
-    * [[Identity Asserts]]
+    * [[Assert.AreSame]]
+    * [[Assert.AreNotSame]]
+    * [[Assert.Contains]]
     * [[Assert.True]]
     * [[Assert.False]]
     * [[Assert.Null]]

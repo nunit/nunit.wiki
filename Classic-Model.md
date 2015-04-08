@@ -10,7 +10,10 @@ Here's a simple assert using the classic model:
 The Assert class provides the most common assertions in NUnit:
  * [[Equality Asserts]]
  * [[Identity Asserts]]
- * [[Comparison Asserts]]
+ * [[Assert.Greater]]
+ * [[Assert.GreaterOrEqual]]
+ * [[Assert.Less]]
+ * [[Assert.LessOrEqual]]
  * [[Type Asserts]]
  * [[Condition Asserts]]
  * [[Exception Asserts]]

@@ -1,4 +1,4 @@
-**Assert.NotNull** and **Assert.IsNotNull** test that the specified condition is non-null.
+**Assert.NotNull** and **Assert.IsNotNull** test that the specified object is non-null.
 The two forms are provided for compatibility with past versions of NUnit and
 NUnitLite.
 

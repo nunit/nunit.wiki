@@ -1,6 +1,4 @@
-**Assert.Null** and **Assert.IsNull** test that the specified double value is NaN.
-The two forms are provided for compatibility with past versions of NUnit and
-NUnitLite.
+**Assert.IsNaN** tests that the specified double value is NaN.
 
 ```C#
 Assert.IsNaN( double aDouble );

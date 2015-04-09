@@ -1,6 +1,6 @@
-<p>An EqualConstraint is used to test whether an actual value
-   is equal to the expected value supplied in its constructor,
-   optionally within a specified tolerance.
+An EqualConstraint is used to test whether an actual value
+is equal to the expected value supplied in its constructor,
+optionally within a specified tolerance.
 
 <h4>Constructor</h4>
 
@@ -37,10 +37,10 @@ Is.EqualTo( object expected )
 ```
 
 <h4>Comparing Numerics</h4>
-<p>Numerics are compared based on their values. Different types
-   may be compared successfully if their values are equal.
+Numerics are compared based on their values. Different types
+may be compared successfully if their values are equal.
    
-<p>Using the <b>Within</b> modifier, numerics may be tested
+Using the <b>Within</b> modifier, numerics may be tested
 for equality within a fixed or percent tolerance.
 
 ```C#
@@ -54,12 +54,12 @@ Assert.That( 5.5, Is.EqualTo( 5 ).Within(1.5).Percent;
 ```
 
 <h4>Comparing Floating Point Values</h4>
-<p>Values of type float and double are normally compared using a tolerance
+Values of type float and double are normally compared using a tolerance
 specified by the <b>Within</b> modifier. The special values PositiveInfinity, 
 NegativeInfinity and NaN compare
 as equal to themselves.
 
-<p>Floating-point values may be compared using a tolerance
+Floating-point values may be compared using a tolerance
 in "Units in the Last Place" or ULPs. For certain types of numerical work,
 this is safer than a fixed tolerance because it automatically compensates
 for the added inaccuracy of larger numbers.
@@ -74,9 +74,9 @@ Assert.That( 20000000000000004.0, Is.EqualTo(20000000000000000.0).Within(1).Ulps
 
 <h4>Comparing Strings</h4>
 
-<p>String comparisons normally respect case. The <b>IgnoreCase</b> modifier 
-   causes the comparison to be case-insensitive. It may also be used when 
-   comparing arrays or collections of strings.
+String comparisons normally respect case. The <b>IgnoreCase</b> modifier 
+causes the comparison to be case-insensitive. It may also be used when 
+comparing arrays or collections of strings.
 
 ```C#
 Assert.That( "Hello!", Is.Not.EqualTo( "HELLO!" ) );
@@ -87,13 +87,13 @@ string[] actual = new string[] { "HELLO", "world" };
 Assert.That( actual, Is.EqualTo( expected ).IgnoreCase;
 ```
 
-<h4>Comparing DateTimes and TimeSpans</h4>
+####Comparing DateTimes and TimeSpans
 
-<p><b>DateTimes</b> and <b>TimeSpans</b> may be compared either with or without
-   a tolerance. A tolerance is specified using <b>Within</b> with either a 
-   <b>TimeSpan</b> as an argument or with a numeric value followed by a one of 
-   the time conversion modifiers: <b>Days</b>, <b>Hours</b>, <b>Minutes</b>,
-   <b>Seconds</b>, <b>Milliseconds</b> or <b>Ticks</b>.
+<b>DateTimes</b> and <b>TimeSpans</b> may be compared either with or without
+a tolerance. A tolerance is specified using <b>Within</b> with either a 
+<b>TimeSpan</b> as an argument or with a numeric value followed by a one of 
+the time conversion modifiers: <b>Days</b>, <b>Hours</b>, <b>Minutes</b>,
+<b>Seconds</b>, <b>Milliseconds</b> or <b>Ticks</b>.
 
 ```C#
 DateTime now = DateTime.Now;
@@ -106,18 +106,18 @@ Assert.That( later, Is.EqualTo(now).Within(3).Hours;
 
 <h4>Comparing Arrays and Collections</h4>
 
-<p>Since version 2.2, NUnit has been able to compare two single-dimensioned arrays.
-    Beginning with version 2.4, multi-dimensioned arrays, nested arrays (arrays of arrays)
-	and collections may be compared. With version 2.5, any IEnumerable is supported.
-	Two arrays, collections or IEnumerables are considered equal if they have the
-	the same dimensions and if each of the corresponding elements is equal.</p>
+Since version 2.2, NUnit has been able to compare two single-dimensioned arrays.
+Beginning with version 2.4, multi-dimensioned arrays, nested arrays (arrays of arrays)
+and collections may be compared. With version 2.5, any IEnumerable is supported.
+Two arrays, collections or IEnumerables are considered equal if they have the
+the same dimensions and if each of the corresponding elements is equal.
 	
-<p>If you want to treat two arrays of different shapes as simple collections 
-   for purposes of comparison, use the <b>AsCollection</b> modifier, which causes 
-   the comparison to be made element by element, without regard for the rank or 
-   dimensions of the array. Note that jagged arrays (arrays of arrays) do not
-   have a single underlying collection. The modifier would be applied
-   to each array separately, which has no effect in most cases. 
+If you want to treat two arrays of different shapes as simple collections 
+for purposes of comparison, use the <b>AsCollection</b> modifier, which causes 
+the comparison to be made element by element, without regard for the rank or 
+dimensions of the array. Note that jagged arrays (arrays of arrays) do not
+have a single underlying collection. The modifier would be applied
+to each array separately, which has no effect in most cases. 
 
 ```C#
 int[] i3 = new int[] { 1, 2, 3 };
@@ -134,20 +134,20 @@ Assert.That( array2x2, Is.EqualTo( array4 ).AsCollection );
 
 <h4>Comparing Dictionaries</h4>
 
-<p>Two dictionaries are considered equal if
+Two dictionaries are considered equal if
 
 <ol>
 <li>The list of keys is the same - without regard to ordering.
 <li>The values associated with each key are equal.
 </ol>
 
-<p>You can use this capability to compare any two objects implementing
+You can use this capability to compare any two objects implementing
 <b>IDictionary</b>. Generic and non-generic dictionaries (Hashtables) 
 may be successfully compared.
 
 <h4>Comparing DirectoryInfo</h4>
 
-<p>Two DirectoryInfo objects are considered equal if
+Two DirectoryInfo objects are considered equal if
 both have the same path, creation time and last access time.
 
 ```C#
@@ -156,18 +156,18 @@ Assert.That(new DirectoryInfo(actual), Is.EqualTo(expected));
 
 <h4>User-Specified Comparers</h4>
 
-<p>If the default NUnit or .NET behavior for testing equality doesn't
+If the default NUnit or .NET behavior for testing equality doesn't
 meet your needs, you can supply a comparer of your own through the
 <b>Using</b> modifier. When used with <b>EqualConstraint</b>, you
 may supply an <b>IEqualityComparer</b>, <b>IEqualityComparer&lt;T&gt;</b>,
 <b>IComparer</b>, <b>IComparer&lt;T&gt</b>; or <b>Comparison&lt;T&gt;</b> 
 as the argument to <b>Using</b>.
 
-<pre class="prettyprint">
+```C#
 Assert.That( myObj1, Is.EqualTo( myObj2 ).Using( myComparer ) );
-</pre>
+```
 
-<p>Prior to NUnit 2.6, only one comparer could be used. If multiple
+Prior to NUnit 2.6, only one comparer could be used. If multiple
 comparers were specified, all but one was ignored. Beginning with NUnit 2.6,
 multiple generic comparers for different types may be specified. NUnit 
 will use the appropriate comparer for any two types being compared. As a result,
@@ -175,7 +175,7 @@ it is now possible to provide a comparer for an array, a collection type or
 a dictionary. The user-provided comparer will be used directly, bypassing the
 default NUnit logic for array, collection or dictionary equality.
 
-<pre class="prettyprint">
+```C#
 class ListOfIntComparer : IEqualityComparer&lt;List&lt;int&gt;&gt;
 {
 	...
@@ -186,7 +186,7 @@ var list2 = new List&lt;int&gt;();
 var myComparer = new ListOfIntComparer();
 ...
 Assert.That( list1, Is.EqualTo(list2).Using( myComparer ) );
-</pre>
+```
 
 <h4>Notes</h4>
 <ol>

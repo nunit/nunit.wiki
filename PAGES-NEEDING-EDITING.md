@@ -34,8 +34,7 @@ If you finish a page, please remove it. If you find a page not here that needs w
 ######Constraints
 | Page                               | Notes |
 |------------------------------------|-------|
-| [[Equal Constraint]]               |       |
-| [[SameAs Constraint]]              |       |
+| [[EqualConstraint]]                |       |
 | [[Comparison Constraints]]         |       |
 | [[Path Constraints]]               |       |
 | [[File and Directory Constraints]] |       |

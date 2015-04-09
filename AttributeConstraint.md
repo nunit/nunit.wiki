@@ -9,10 +9,18 @@ AttributeConstraint(Type type, IConstraint baseConstraint)
 ####Syntax
 
 ```C#
-Has.Attribute( typeof(TestFixtureAttribute) )
-Has.Attribute<TestFixtureAttribute>()
+Has.Attribute( typeof(TestFixtureAttribute) )...
+Has.Attribute<TestFixtureAttribute>()...
 ```
 
+####Example
+
+```C#
+Assert.That( anObject, Has.Attribute<DescriptionAttribute>().Property("Property").Property("Keys").Contains("Description"));
+```
+
+####See also...
+ * [[AttributeExistsConstraint]]
 
 ####Examples of Use
 

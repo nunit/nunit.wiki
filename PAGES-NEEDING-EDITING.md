@@ -35,18 +35,18 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | Page                               | Notes |
 |------------------------------------|-------|
 | [[EqualConstraint]]                |       |
-| [[Comparison Constraints]]         |       |
-| [[Path Constraints]]               |       |
-| [[File and Directory Constraints]] |       |
-| [[Serialization Constraints]]      |       |
-| [[Type Constraints]]               |       |
-| [[Attribute Constraints]]          |       |
-| [[String Constraints]]             |       |
-| [[Collection Constraints]]         |       |
-| [[Property Constraints]]           |       |
+| [[Comparison Constraints]]         |  Split     |
+| [[Path Constraints]]               |  Split     |
+| [[File and Directory Constraints]] |  Split     |
+| [[Serialization Constraints]]      |  Split     |
+| [[Type Constraints]]               |  Split     |
+| [[Attribute Constraints]]          |  Split     |
+| [[String Constraints]]             |  Split     |
+| [[Collection Constraints]]         |  Split     |
+| [[Property Constraints]]           |  Split     |
 | [[Throws Constraint]]              |       |
-| [[Compound Constraints]]           |       |
-| [[Delayed Constraint]]             |       |
+| [[Compound Constraints]]           |  Split     |
+| [[DelayedConstraint]]             |       |
 | [[List Mapper]]                    |       |
 
 ######Miscellaneous

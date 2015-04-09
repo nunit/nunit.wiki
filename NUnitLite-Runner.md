@@ -24,9 +24,14 @@ To run tests under NUnitLite, proceed as follows:
 
 4. Execute your test application in order to run the tests.
 
-If you install the NUnitLite runner via the NuGet package, steps 2 and 3 are handled
-automatically. Both assemblies are installed and referenced and a file, Program.cs, is added 
-to your project with a Main() like that above.
+If you install the NUnitLite runner via the NuGet package, steps 2 is handled
+automatically. Both assemblies are installed and referenced for you.
+
+In addition, if you are using C#, step 3 is handled as well. A file, Program.cs, 
+is added to your project with a Main() like that above. 
+
+**Note:** If you are not working in C#, you should delete the Program.cs file
+that the NuGet package added to your test project.
 
 <h4>NUnitLite Output</h4>
 

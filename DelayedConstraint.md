@@ -1,5 +1,3 @@
-<h2>Delayed Constraint (NUnit 2.5)</h2>
-
 <p><b>DelayedConstraint</b> delays the application of another constraint until a certain
    amount of time has passed. In it's simplest form, it replaces use of a Sleep 
    in the code but it also supports polling, which may allow use of a longer 

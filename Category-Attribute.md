@@ -1,6 +1,3 @@
-<script language="JavaScript" src="codeFuncs.js" ></script> <!-- Do it this way for IE -->
-
-<h3>CategoryAttribute (NUnit 2.2)</h3>
 <p>The Category attribute provides an alternative to suites for dealing with groups 
 	of tests. Either individual test cases or fixtures may be identified as 
 	belonging to a particular category. Both the gui and console test runners allow 
@@ -13,19 +10,8 @@
 
 <h4>Test Fixture Syntax</h4>
 
-<div class="code">
-
-<div class="langFilter">
-	<a href="javascript:Show('DD1')" onmouseover="Show('DD1')"><img src="img/langFilter.gif" width="14" height="14" alt="Language Filter"></a>
-	<div id="DD1" class="dropdown" style="display: none;" onclick="Hide('DD1')">
-		<a href="javascript:ShowCS()">C#</a><br>
-		<a href="javascript:ShowVB()">VB</a><br>
-		<a href="javascript:ShowMC()">C++</a><br>
-		<a href="javascript:ShowJS()">J#</a><br>
-	</div>
-</div>
-
-<pre class="prettyprint cs">namespace NUnit.Tests
+```C#
+namespace NUnit.Tests
 {
   using System;
   using NUnit.Framework;
@@ -37,69 +23,13 @@
     // ...
   }
 }
-</pre>
-
-<pre class="prettyprint vb">Imports System
-Imports Nunit.Framework
-
-Namespace Nunit.Tests
-
-  &lt;TestFixture(), Category(&quot;LongRunning&quot;)&gt;
-  Public Class LongRunningTests
-    &#39; ...
-  End Class
-End Namespace
-</pre>
-
-<pre class="prettyprint mc">#using &lt;Nunit.Framework.dll&gt;
-using namespace System;
-using namespace NUnit::Framework;
-
-namespace NUnitTests
-{
-  [TestFixture]
-  [Category(&quot;LongRunning&quot;)]
-  public __gc class LongRunningTests
-  {
-    // ...
-  };
-}
-
-#include &quot;cppsample.h&quot;
-
-namespace NUnitTests {
-  // ...
-}
-</pre>
-
-<pre class="prettyprint js">package NUnit.Tests;
-
-import System.*;
-import NUnit.Framework.TestFixture;
+```
 
 
-/** @attribute NUnit.Framework.TestFixture() */
-/** @attribute NUnit.Framework.Category(&quot;LongRunning&quot;) */
-public class LongRunningTests
-{
-  // ...
-}
-</pre>
-</div>
 <h4>Test Syntax</h4>
-<div class="code">
-	
-<div class="langFilter">
-	<a href="javascript:Show('DD2')" onmouseover="Show('DD2')"><img src="img/langFilter.gif" width="14" height="14" alt="Language Filter"></a>
-	<div id="DD2" class="dropdown" style="display: none;" onclick="Hide('DD2')">
-		<a href="javascript:ShowCS()">C#</a><br>
-		<a href="javascript:ShowVB()">VB</a><br>
-		<a href="javascript:ShowMC()">C++</a><br>
-		<a href="javascript:ShowJS()">J#</a><br>
-	</div>
-</div>
 
-<pre class="prettyprint cs">namespace NUnit.Tests
+```C#
+namespace NUnit.Tests
 {
   using System;
   using NUnit.Framework;
@@ -112,72 +42,19 @@ public class LongRunningTests
     public void VeryLongTest()
     { /* ... */ }
 }
-</pre>
-
-<pre class="prettyprint vb">Imports System
-Imports Nunit.Framework
-
-Namespace Nunit.Tests
-
-  &lt;TestFixture()&gt;
-  Public Class SuccessTests
-    &lt;Test(), Category(&quot;Long&quot;)&gt; Public Sub VeryLongTest()
-      &#39; ...
-    End Sub
-  End Class
-End Namespace
-</pre>
-
-<pre class="prettyprint mc">#using &lt;Nunit.Framework.dll&gt;
-using namespace System;
-using namespace NUnit::Framework;
-
-namespace NUnitTests
-{
-  [TestFixture]
-  public __gc class SuccessTests
-  {
-    [Test][Category(&quot;Long&quot;)] void VeryLongTest();
-  };
-}
-
-#include &quot;cppsample.h&quot;
-
-namespace NUnitTests {
-  // ...
-}
-</pre>
-
-<pre class="prettyprint js">package NUnit.Tests;
-
-import System.*;
-import NUnit.Framework.TestFixture;
-
-
-/** @attribute NUnit.Framework.TestFixture() */
-public class SuccessTests
-{
-  /** @attribute NUnit.Framework.Test() */
-  /** @attribute NUnit.Framework.Category(&quot;Long&quot;) */
-  public void VeryLongTest()
-  { /* ... */ }
-}
-</pre>
-
-</div>
+```
 
 <h3>Custom Category Attributes</h3>
 
-<p>Beginning with <b>NUnit 2.4</b>, it is possible to define custom
-attributes that derive from <b>CategoryAttribute</b> and have them
-recognized by NUnit. The default protected constructor of CategoryAttribute 
+Custom attributes that derive from <b>CategoryAttribute</b> will be recognized
+by NUnit. The default protected constructor of CategoryAttribute 
 sets the category name to the name of your class.
 
-<p>Here's an example that creates a category of Critical tests. It works
+Here's an example that creates a category of Critical tests. It works
 just like any other category, but has a simpler syntax. A test reporting
 system might make use of the attribute to provide special reports.
 
-<div class=code><pre class="prettyprint">
+```C#
 [AttributeUsage(AttributeTargets.Method, AllowMultiple=false)]
 public class CriticalAttribute : CategoryAttribute { }
 
@@ -186,4 +63,4 @@ public class CriticalAttribute : CategoryAttribute { }
 [Test, Critical]
 public void MyTest()
 { /*...*/ }
-</pre></div>
+```

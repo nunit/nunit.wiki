@@ -44,9 +44,9 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[String Constraints]]             |  Split     |
 | [[Collection Constraints]]         |  Split     |
 | [[Property Constraints]]           |  Split     |
-| [[Throws Constraint]]              |       |
+| [[ThrowsConstraint]]               |       |
 | [[Compound Constraints]]           |  Split     |
-| [[DelayedConstraint]]             |       |
+| [[DelayedConstraint]]              |       |
 | [[List Mapper]]                    |       |
 
 ######Miscellaneous

@@ -1,5 +1,3 @@
-<h1>NUnit Console Command Line</h1>
-
 <p>The console interface runner is invoked by a command in the form</p>
 
 <pre>    NUNIT-CONSOLE [inputfiles] [options]</pre>

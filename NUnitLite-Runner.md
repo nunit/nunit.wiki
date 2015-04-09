@@ -15,12 +15,12 @@ To run tests under NUnitLite, proceed as follows:
 2. Make sure your test assembly references both <b>nunit.framework</b> and <b>nunitlite</b>.
 
 3. The Main() for your console application should look something like this...
-```C#
+   ```C#
     public static void Main(string[] args)
     {
       new Autorun().Execute(args);
     }
-```
+   ```
 
 4. Execute your test application in order to run the tests.
 

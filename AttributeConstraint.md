@@ -13,19 +13,15 @@ Has.Attribute( typeof(TestFixtureAttribute) )...
 Has.Attribute<TestFixtureAttribute>()...
 ```
 
-####Example
-
-```C#
-Assert.That( anObject, Has.Attribute<DescriptionAttribute>().Property("Property").Property("Keys").Contains("Description"));
-```
-
-####See also...
- * [[AttributeExistsConstraint]]
-
 ####Examples of Use
 
 
 ```C#
-Assert.That( someObject, Has.Attribute( typeof(TestFixtureAttribute) ));
-Assert.That( someObject, Has.Attribute<TestFixtureAttribute>() );
+Assert.That( someObject, 
+    Has.Attribute( typeof(TestFixtureAttribute) ).Property("Description").EqualTo("My description") );
+Assert.That( someObject, 
+    Has.Attribute<TestFixtureAttribute>().Property("Description").EqualTo("My description") );
 ```
+
+####See also...
+ * [[AttributeExistsConstraint]]

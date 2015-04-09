@@ -10,21 +10,18 @@ If you finish a page, please remove it. If you find a page not here that needs w
 ######Attributes
 | Page                               | Notes |
 |------------------------------------|-------|
-| [[Combinatorial Attribute]]        |       |
 | [[Culture Attribute]]              |       |
 | [[Description Attribute]]          |       |
 | [[Ignore Attribute]]               |       |
 | [[Maxtime Attribute]]              |       |
 | [[OneTimeSetUp Attribute]]         |       |
 | [[OneTimeTearDown Attribute]]      |       |
-| [[Pairwise Attribute]]             |       |
 | [[Platform Attribute]]             |       |
 | [[Property Attribute]]             |       |
 | [[Random Attribute]]               |       |
 | [[Range Attribute]]                |       |
 | [[Repeat Attribute]]               |       |
 | [[RequiresThread Attribute]]       |       |
-| [[Sequential Attribute]]           |       |
 | [[SetCulture Attribute]]           |       |
 | [[SetUICulture Attribute]]         |       |
 | [[Setup Attribute]]                |       |

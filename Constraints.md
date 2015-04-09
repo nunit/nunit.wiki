@@ -20,5 +20,5 @@ This page lists all the constraints available in NUnit
 
    
 **See also:**
- * [[ClassicModel]]
+ * [[Constraint Model]]
    

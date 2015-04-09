@@ -36,7 +36,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 |------------------------------------|-------|
 | [[Equal Constraint]]               |       |
 | [[SameAs Constraint]]              |       |
-| [[Condition Constraints]]          |       |
 | [[Comparison Constraints]]         |       |
 | [[Path Constraints]]               |       |
 | [[File and Directory Constraints]] |       |

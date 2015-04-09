@@ -1,5 +1,3 @@
-<h2>Throws Constraint (NUnit 2.5)</h2>
-
 <p>
     <b>ThrowsConstraint</b> is used to test that some code, represented as a delegate,
     throws a particular exception. It may be used alone, to merely test the type

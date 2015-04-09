@@ -75,7 +75,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Internal Trace]]                 |       |
 | [[XML Formats]]                    |       |
 | [[NUnit Settings]]                 |       |
-| [[Runtime Selection]]              |       |
 | [[Framework Distributions]]        |       |
 | [[Attribute Hierarchy]]            |       |
 | [[Attribute Interfaces]]           |       |

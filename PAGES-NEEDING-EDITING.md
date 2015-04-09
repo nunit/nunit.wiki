@@ -50,8 +50,8 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Console Runner]]                 |       |
 | [[Test Engine]]                    |       |
 | [[Runtime Selection]]              |  Combine     |
-| [[Platform Selection]]             |   these?    |
-| [[Assembly Isolation]]             |       |
+| [[Platform Selection]]             |   these    |
+| [[Assembly Isolation]]             |   three?    |
 | [[Configuration Files]]            |       |
 | [[Multiple Assemblies]]            |       |
 | [[Visual Studio Support]]          |       |

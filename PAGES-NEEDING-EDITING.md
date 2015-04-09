@@ -5,9 +5,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 ######Assertions
 | Page                               | Notes |
 |------------------------------------|-------|
-| [[Assertions]]                     | Figure out whether these   |
-| [[Classic Model]]                  | three pages ought to be    |
-| [[Constraint Model]]               | combined or linked.        |
 | [[Assert.Inconclusive]]            | Needs more explanation about what Inconclusive means      |
 
 ######Attributes

@@ -1,35 +1,31 @@
-﻿<h2>Attribute Constraints (NUnit 3.0)</h2>
+Attribute constraints are used to test for the existence of attributes on
+classes, methods, properties, etc.
 
-<p>
-    Attribute constraints are used to test for the existence of attributes on
-    classes, methods, properties, etc.
-</p>
+###AttributeConstraint &amp; AttributeExistsConstraint</h3>
 
-<h3>AttributeConstraint &amp; AttributeExistsConstraint</h3>
+####Action
 
-<h4>Action</h4>
+Tests for the existence of an attribute. The differences between the two constraints are in their position in the syntax.
 
-<p>Tests for the existence of an attribute. The differences between the two constraints are in their position in the syntax.</p>
+####Constructor
 
-<h4>Constructor</h4>
-
-<pre class="prettyprint">
+```C#
 AttributeConstraint(Type type, IConstraint baseConstraint)
 AttributeExistsConstraint(Type type)
-</pre>
+```
 
-<h4>Syntax</h4>
+####Syntax
 
-<pre class="prettyprint">
+```C#
 Has.Attribute( typeof(TestFixtureAttribute) )
 Has.Attribute&lt;TestFixtureAttribute&gt;()
-</pre>
+```
 
 
-<h4>Examples of Use</h4>
+####Examples of Use
 
 
-<pre class="prettyprint">
+```C#
 Assert.That( someObject, Has.Attribute( typeof(TestFixtureAttribute) ));
 Assert.That( someObject, Has.Attribute&lt;TestFixtureAttribute&gt;() ));
-</pre>
+```

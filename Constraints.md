@@ -32,7 +32,7 @@ This page lists all the constraints available in NUnit
 * [[OrConstraint]]
 * [[DelayedConstraint]]
 * [[List Mapper]]
-* [[Reusable Constraint]]
+* [[ReusableConstraint]]
 
    
 **See also:**

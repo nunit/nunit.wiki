@@ -36,4 +36,4 @@ MyTest is called six times, as follows:
     
 <h4>See also...</h4>
  * [[Sequential Attribute]]
- * [[PairwiseAttribute]]
+ * [[Pairwise Attribute]]

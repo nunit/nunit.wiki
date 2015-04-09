@@ -1,5 +1,3 @@
-<h3>RandomAttribute (NUnit 2.5)</h3>
-
 <p>The <b>RandomAttribute</b> is used to specify a set of random values to be provided
    for an individual parameter of a parameterized test method. Since
    NUnit combines the data provided for each parameter into a set of
@@ -13,18 +11,18 @@
    
 <p>RandomAttribute supports the following constructors:
 
-<div class="code"><pre class="prettyprint">
+```C#
 public Random( int count );
 public Random( double min, double max, int count );
 public Random( int min, int max, int count );
-</pre></div>
+```
    
 <h4>Example</h4>
 
 <p>The following test will be executed fifteen times, three times
 for each value of x, each combined with 5 random doubles from -1.0 to +1.0.
 
-<div class="code"><pre class="prettyprint">
+```C#
 [Test]
 public void MyTest(
     [Values(1,2,3)] int x,
@@ -32,13 +30,11 @@ public void MyTest(
 {
     ...
 }
-</pre></div>
+```
 
 <h4>See also...</h4>
-<ul>
-<li><?php echo nunit_doc_link("values", "ValuesAttribute") ?>
-<li><?php echo nunit_doc_link("range", "RangeAttribute") ?>
-<li><?php echo nunit_doc_link("sequential", "SequentialAttribute") ?>
-<li><?php echo nunit_doc_link("combinatorial", "CombinatorialAttribute") ?>
-<li><?php echo nunit_doc_link("pairwise", "PairwiseAttribute") ?>
-</ul>
+ * [[Values Attribute]]
+ * [[Range Attribute]]
+ * [[Sequential Attribute]]
+ * [[Combinatorial Attribute]]
+ * [[Pairwise Attribute]]

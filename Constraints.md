@@ -1,5 +1,8 @@
-This page lists all the constraints available in NUnit
+This page lists all the constraints available in NUnit.
+* [Alphabetical List](#Alphabetical-List-of-Constraints)
+* [List by Category](#Constraints-by-Category)
 
+####Alphabetical List of Constraints
 * [[TrueConstraint]]
 * [[FalseConstraint]]
 * [[NullConstraint]]
@@ -34,6 +37,7 @@ This page lists all the constraints available in NUnit
 * [[List Mapper]]
 * [[ReusableConstraint]]
 
+####Constraints by Category
    
 **See also:**
  * [[Constraint Model]]

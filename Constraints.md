@@ -13,7 +13,7 @@ This page lists all the constraints available in NUnit
 * [[SameAsConstraint]]
 * [[Comparison Constraints]]
 * [[Path Constraints]]
-* [[File and Directory Constraints]]
+* [[FileOrDirectoryExistsConstraint]]
 * [[Serialization Constraints]]
 * [[Type Constraints]]
 * [[Attribute Constraints]]

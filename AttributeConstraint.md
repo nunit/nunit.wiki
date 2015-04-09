@@ -17,10 +17,10 @@ Has.Attribute<TestFixtureAttribute>()...
 
 
 ```C#
-Assert.That( someObject, 
-    Has.Attribute( typeof(TestFixtureAttribute) ).Property("Description").EqualTo("My description") );
-Assert.That( someObject, 
-    Has.Attribute<TestFixtureAttribute>().Property("Description").EqualTo("My description") );
+Assert.That( someObject, Has.Attribute( typeof(TestFixtureAttribute) )
+    .Property("Description").EqualTo("My description") );
+Assert.That( someObject, Has.Attribute<TestFixtureAttribute>()
+    .Property("Description").EqualTo("My description") );
 ```
 
 ####See also...

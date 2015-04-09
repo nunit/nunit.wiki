@@ -57,4 +57,4 @@ namespace NUnit.Tests
  * [[TearDown Attribute]]
  * [[OneTimeSetUp Attribute]]
  * [[TestFixture Attribute]]
- * [SetUpFixture Attribute]]
+ * [[SetUpFixture Attribute]]

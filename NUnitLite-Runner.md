@@ -32,5 +32,5 @@ to your project with a Main() like that above.
 
 As seen in the following screen shot, the output from an NUnitLite run is quite similar to that from the console runner.
 	
-![images/nunitlite-mock.png]
+![Screenshot of NUnitLite](images/nunitlite-mock.png)
 

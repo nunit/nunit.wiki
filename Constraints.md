@@ -22,7 +22,7 @@ This page lists all the constraints available in NUnit
 * [[Property Constraints]]
 * [[Throws Constraint]]
 * [[Compound Constraints]]
-* [[Delayed Constraint]]
+* [[DelayedConstraint]]
 * [[List Mapper]]
 * [[Reusable Constraint]]
 

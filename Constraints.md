@@ -37,7 +37,6 @@ This page lists all the constraints available in NUnit.
 * [[TrueConstraint]]
 * [[UniqueItemsConstraint]]
 * [[XmlSerializableConstraint]]
-* [[List Mapper]]
 
 ####Constraints by Category
    

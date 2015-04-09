@@ -1,5 +1,3 @@
-<h3>SequentialAttribute (NUnit 2.5)</h3>
-
 <p>The <b>SequentialAttribute</b> is used on a test to specify that NUnit should
    generate test cases by selecting individual data items provided
    for the parameters of the test, without generating additional
@@ -15,7 +13,7 @@ data attribute on each parameter.
 
 <p>The following test will be executed three times.
 
-<div class="code"><pre class="prettyprint">
+```C#
 [Test, Sequential]
 public void MyTest(
     [Values(1,2,3)] int x,
@@ -23,18 +21,16 @@ public void MyTest(
 {
     ...
 }
-</pre></div>
+```
 
 <p>MyTest is called three times, as follows:
 
-<pre>
+```
 	MyTest(1, "A")
 	MyTest(2, "B")
 	MyTest(3, null)
-</pre>
+```
 
 <h4>See also...</h4>
-<ul>
-<li><?php echo nunit_doc_link("combinatorial", "CombinatorialAttribute") ?>
-<li><?php echo nunit_doc_link("pairwise", "PairwiseAttribute") ?>
-</ul>
+ * [[Combinatorial Attribute]]
+ * [[Pairwise Attribute]]

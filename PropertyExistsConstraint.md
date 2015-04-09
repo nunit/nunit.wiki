@@ -1,4 +1,4 @@
-The **PropertyExistsConstraint** tests for the existence of a named property on an object.
+The `PropertyExistsConstraint` tests for the existence of a named property on an object.
 
 <h4>Constructor</h4>
 

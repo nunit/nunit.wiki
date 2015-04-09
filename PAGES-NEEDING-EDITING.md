@@ -48,7 +48,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 |------------------------------------|-------|
 | [[TestContext]]                    |       |
 | [[Console Runner]]                 |       |
-| [[NUnit Agent]]                    |       |
 | [[Test Engine]]                    |       |
 | [[Runtime Selection]]              |  Combine     |
 | [[Platform Selection]]             |   these?    |

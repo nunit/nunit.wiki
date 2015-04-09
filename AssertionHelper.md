@@ -17,7 +17,7 @@ Expect<TActual>( TActual actual, IResolveConstraint constraint,
 Expect( TestDelegate del, IResolveConstraint constraint );
 ```
 
-In addition, **AssertionHelper* allows the derived class to make direct use of many of the syntactic elements that would normally require you to specify the **Is**, **Has** or **Does** class in order to use them. For example, you can write...
+In addition, **AssertionHelper** allows the derived class to make direct use of many of the syntactic elements that would normally require you to specify the **Is**, **Has** or **Does** class in order to use them. For example, you can write...
 
 ```C#
 Expect(actual, EqualTo("Hello"));

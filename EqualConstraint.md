@@ -3,16 +3,19 @@
    optionally within a specified tolerance.
 
 <h4>Constructor</h4>
+
 ```C#
 EqualConstraint(object expected )
 ```
 
 <h4>Syntax</h4>
+
 ```C#
 Is.EqualTo( object expected )
 ```
 
 <h4>Modifiers</h4>
+
 ```C#
 ...IgnoreCase
 ...AsCollection
@@ -40,7 +43,6 @@ Is.EqualTo( object expected )
 <p>Using the <b>Within</b> modifier, numerics may be tested
 for equality within a fixed or percent tolerance.
 
-####Examples
 ```C#
 Assert.That(2 + 2, Is.EqualTo(4.0));
 Assert.That(2 + 2 == 4);

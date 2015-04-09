@@ -42,7 +42,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[ThrowsConstraint]]               |       |
 | [[Compound Constraints]]           |  Split     |
 | [[DelayedConstraint]]              |       |
-| [[List Mapper]]                    |       |
 
 ######Miscellaneous
 | Page                               | Notes |

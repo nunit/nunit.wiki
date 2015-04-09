@@ -26,13 +26,15 @@ Assert.That( bool condition, string message, params object[] parms );
 Assert.That( Func<bool> condition );
 Assert.That( Func<bool> condition, string message, params object[] parms );              
 			 
-Assert.That<TActual>( ActualValueDelegate<TActual> del, IResolveConstraint constraint )
-Assert.That<TActual>( ActualValueDelegate<TActual> del, IResolveConstraint constraint,
-             string message, object[] parms )
+Assert.That<TActual>( 
+    ActualValueDelegate<TActual> del, IResolveConstraint constraint )
+Assert.That<TActual>( 
+    ActualValueDelegate<TActual> del, IResolveConstraint constraint,
+    string message, object[] parms )
              
 Assert.That<TActual>( TActual actual, IResolveConstraint constraint )
 Assert.That<TActual>( TActual actual, IResolveConstraint constraint,
-             string message, params object[] parms )
+    string message, params object[] parms )
 			 
 Assert.That( TestDelegate del, IResolveConstraint constraint );
 ```

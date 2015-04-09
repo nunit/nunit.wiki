@@ -10,7 +10,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 ######Attributes
 | Page                               | Notes |
 |------------------------------------|-------|
-| [[Culture Attribute]]              |       |
 | [[Description Attribute]]          |       |
 | [[Ignore Attribute]]               |       |
 | [[Maxtime Attribute]]              |       |

@@ -37,7 +37,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[EqualConstraint]]                |       |
 | [[Comparison Constraints]]         |  Split     |
 | [[Path Constraints]]               |  Split     |
-| [[File and Directory Constraints]] |  Split     |
 | [[Serialization Constraints]]      |  Split     |
 | [[Type Constraints]]               |  Split     |
 | [[Attribute Constraints]]          |  Split     |

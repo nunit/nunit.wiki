@@ -47,7 +47,6 @@ Extending NUnit
   * [[Platform Selection]]
   * [[Assembly Isolation]]
   * [[Configuration Files]]
-  * [[Multiple Assemblies]]
 
 Drafts
   * [[Architectural Overview]]
@@ -59,4 +58,5 @@ Drafts
   * [[Framework Distributions]]
   * [[Attribute Hierarchy]]
   * [[Attribute Interfaces]]
+  * [[Multiple Assemblies]]
   * [[Visual Studio Support]]

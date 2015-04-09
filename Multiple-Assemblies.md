@@ -1,4 +1,4 @@
-<h2>Multiple-Assembly Support</h2>
+<h2>DRAFT</h2>
 
 <p>Since version 2.1, NUnit has allowed loading suites of tests from multiple assemblies in both
 the console and GUI runners. This may be done on an adhoc basis or by creating NUnit test projects

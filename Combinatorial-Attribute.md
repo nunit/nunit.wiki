@@ -1,5 +1,3 @@
-<h3>CombinatorialAttribute (NUnit 2.5)</h3>
-
 <p>The <b>CombinatorialAttribute</b> is used on a test to specify that NUnit should
    generate test cases for all possible combinations of the individual
    data items provided for the parameters of a test. Since this is the
@@ -9,7 +7,7 @@
 
 <p>The following test will be executed six times:
 
-<div class="code"><pre class="prettyprint">
+```C#
 [Test, Combinatorial]
 public void MyTest(
     [Values(1,2,3)] int x,
@@ -17,17 +15,17 @@ public void MyTest(
 {
     ...
 }
-</pre></div>
+```
 
 MyTest is called six times, as follows:
-<pre>
+```
 	MyTest(1, "A")
 	MyTest(1, "B")
 	MyTest(2, "A")
 	MyTest(2, "B")
 	MyTest(3, "A")
 	MyTest(3, "B")
-</pre>
+```
 
 <h4>Limitations</h4>
 
@@ -37,7 +35,5 @@ MyTest is called six times, as follows:
    attribute may generate invalid test cases.
     
 <h4>See also...</h4>
-<ul>
-<li><?php echo nunit_doc_link("sequential", "SequentialAttribute") ?>
-<li><?php echo nunit_doc_link("pairwise", "PairwiseAttribute") ?>
-</ul>
+ * [[Sequential Attribute]]
+ * [[PairwiseAttribute]]

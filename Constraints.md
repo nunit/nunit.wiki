@@ -1,6 +1,6 @@
 This page lists all the constraints available in NUnit.
-* [Alphabetical List](#Alphabetical-List-of-Constraints)
-* [List by Category](#Constraints-by-Category)
+* [Alphabetical List](#alphabetical-list-of-constraints)
+* [List by Category](#constraints-by-category)
 
 ####Alphabetical List of Constraints
 * [[TrueConstraint]]

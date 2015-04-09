@@ -1,21 +1,19 @@
-<h2>Equal Constraint (NUnit 2.4 / 2.5)</h2>
-
 <p>An EqualConstraint is used to test whether an actual value
    is equal to the expected value supplied in its constructor,
    optionally within a specified tolerance.
 
 <h4>Constructor</h4>
-<pre class="prettyprint">
+```C#
 EqualConstraint(object expected )
-</pre>
+```
 
 <h4>Syntax</h4>
-<pre class="prettyprint">
+```C#
 Is.EqualTo( object expected )
-</pre>
+```
 
 <h4>Modifiers</h4>
-<pre class="prettyprint">
+```C#
 ...IgnoreCase
 ...AsCollection
 ...NoClip
@@ -33,7 +31,7 @@ Is.EqualTo( object expected )
 ...Using(IComparer comparer)
 ...Using<T>(IComparer&lt;T&gt; comparer)
 ...Using<T>(Comparison&lt;T&gt; comparer)
-</pre>
+```
 
 <h4>Comparing Numerics</h4>
 <p>Numerics are compared based on their values. Different types
@@ -42,7 +40,8 @@ Is.EqualTo( object expected )
 <p>Using the <b>Within</b> modifier, numerics may be tested
 for equality within a fixed or percent tolerance.
 
-<pre class="prettyprint">
+####Examples
+```C#
 Assert.That(2 + 2, Is.EqualTo(4.0));
 Assert.That(2 + 2 == 4);
 Assert.That(2 + 2, Is.Not.EqualTo(5));
@@ -50,7 +49,7 @@ Assert.That(2 + 2 != 5);
 Assert.That( 5.0, Is.EqualTo( 5 );
 Assert.That( 5.5, Is.EqualTo( 5 ).Within(0.075);
 Assert.That( 5.5, Is.EqualTo( 5 ).Within(1.5).Percent;
-</pre>
+```
 
 <h4>Comparing Floating Point Values</h4>
 <p>Values of type float and double are normally compared using a tolerance
@@ -58,18 +57,18 @@ specified by the <b>Within</b> modifier. The special values PositiveInfinity,
 NegativeInfinity and NaN compare
 as equal to themselves.
 
-<p>With version 2.5, floating-point values may be compared using a tolerance
+<p>Floating-point values may be compared using a tolerance
 in "Units in the Last Place" or ULPs. For certain types of numerical work,
 this is safer than a fixed tolerance because it automatically compensates
 for the added inaccuracy of larger numbers.
 
-<pre class="prettyprint">
+```C#
 Assert.That( 2.1 + 1.2, Is.EqualTo( 3.3 ).Within( .0005 );
 Assert.That( double.PositiveInfinity, Is.EqualTo( double.PositiveInfinity ) );
 Assert.That( double.NegativeInfinity, Is.EqualTo( double.NegativeInfinity ) );
 Assert.That( double.NaN, Is.EqualTo( double.NaN ) );
 Assert.That( 20000000000000004.0, Is.EqualTo(20000000000000000.0).Within(1).Ulps);
-</pre>
+```
 
 <h4>Comparing Strings</h4>
 
@@ -77,14 +76,14 @@ Assert.That( 20000000000000004.0, Is.EqualTo(20000000000000000.0).Within(1).Ulps
    causes the comparison to be case-insensitive. It may also be used when 
    comparing arrays or collections of strings.
 
-<pre class="prettyprint">
+```C#
 Assert.That( "Hello!", Is.Not.EqualTo( "HELLO!" ) );
 Assert.That( "Hello!", Is.EqualTo( "HELLO!" ).IgnoreCase );
 
 string[] expected = new string[] { "Hello", World" };
 string[] actual = new string[] { "HELLO", "world" };
 Assert.That( actual, Is.EqualTo( expected ).IgnoreCase;
-</pre>
+```
 
 <h4>Comparing DateTimes and TimeSpans</h4>
 
@@ -94,14 +93,14 @@ Assert.That( actual, Is.EqualTo( expected ).IgnoreCase;
    the time conversion modifiers: <b>Days</b>, <b>Hours</b>, <b>Minutes</b>,
    <b>Seconds</b>, <b>Milliseconds</b> or <b>Ticks</b>.
 
-<pre class="prettyprint">
+```C#
 DateTime now = DateTime.Now;
 DateTime later = now + TimeSpan.FromHours(1.0);
 
 Assert.That( now, Is.EqualTo(now) );
 Assert.That( later. Is.EqualTo(now).Within(TimeSpan.FromHours(3.0);
 Assert.That( later, Is.EqualTo(now).Within(3).Hours;
-</pre>
+```
 
 <h4>Comparing Arrays and Collections</h4>
 
@@ -118,7 +117,7 @@ Assert.That( later, Is.EqualTo(now).Within(3).Hours;
    have a single underlying collection. The modifier would be applied
    to each array separately, which has no effect in most cases. 
 
-<pre class="prettyprint">
+```C#
 int[] i3 = new int[] { 1, 2, 3 };
 double[] d3 = new double[] { 1.0, 2.0, 3.0 };
 int[] iunequal = new int[] { 1, 3, 2 };
@@ -129,18 +128,11 @@ int array2x2 = new int[,] { { 1, 2 } { 3, 4 } };
 int array4 = new int[] { 1, 2, 3, 4 };		
 Assert.That( array2x2, Is.Not.EqualTo( array4 ) );
 Assert.That( array2x2, Is.EqualTo( array4 ).AsCollection );
-</pre>
+```
 
 <h4>Comparing Dictionaries</h4>
 
-<p>Dictionaries implement <b>ICollection</b>, and NUnit has treated
-them as collections since version 2.4. However, this did not
-give useful results, since the dictionary entries had to be
-in the same order for the comparison to succeed and the 
-underlying implementation had to be the same.
-
-<p>Beginning with NUnit 2.5.6, NUnit has specific code for
-comparing dictionaries. Two dictionaries are considered equal if
+<p>Two dictionaries are considered equal if
 
 <ol>
 <li>The list of keys is the same - without regard to ordering.
@@ -153,12 +145,12 @@ may be successfully compared.
 
 <h4>Comparing DirectoryInfo</h4>
 
-<p>Since NUnit 3.0, Comparing DirectoryInfo objects checks to ensure that
+<p>Two DirectoryInfo objects are considered equal if
 both have the same path, creation time and last access time.
 
-<pre class="prettyprint">
+```C#
 Assert.That(new DirectoryInfo(actual), Is.EqualTo(expected));
-</pre>
+```
 
 <h4>User-Specified Comparers</h4>
 

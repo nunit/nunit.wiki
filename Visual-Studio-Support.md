@@ -1,8 +1,7 @@
-<h2>Visual Studio Support</h2>
+<h2>DRAFT</h2>
 
-<p>NUnit supports the Visual Studio project and solution format, which are also 
-   used by a number of other IDEs. Visual Studio support is enabled/disabled
-   by use of the <?php echo nunit_doc_link("settingsDialog", "Settings Dialog"); ?>
+NUnit supports the Visual Studio project and solution format, which are also 
+used by a number of other IDEs.
 
 <h3>Running From Within Visual Studio</h3>
 
@@ -23,9 +22,9 @@ work in both versions:
     Note that this requires hard-coding part of the path, including the configuration.
 </ul>
 
-<p>If you would like to debug your tests, use the Visual Studio
-Debug | Processes… menu item to attach to NUnit after starting it and set breakpoints in
-your test code as desired before running the tests.</p>
+If you would like to debug your tests, use the Visual Studio
+Debug | Processesâ€¦ menu item to attach to NUnit after starting it and set breakpoints in
+your test code as desired before running the tests.
 
 <h3>Opening Visual Studio Projects</h3>
 

@@ -13,7 +13,6 @@ ThrowsConstraint(Type expectedType)
 ThrowsConstraint<T>()
 ThrowsConstraint(Type expectedType, Constraint constraint)
 ThrowsConstraint<T>(Constraint constraint)
-ThrowsNothingConstraint()
 ```
 
 ####Syntax
@@ -27,7 +26,6 @@ Throws.TypeOf(Type expectedType)
 Throws.TypeOf<T>()
 Throws.InstanceOf(Type expectedType)
 Throws.InstanceOf<T>()
-Throws.Nothing
 Throws.InnerException
 ```
 

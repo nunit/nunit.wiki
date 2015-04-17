@@ -1,39 +1,29 @@
-<h3>RangeAttribute (NUnit 2.5)</h3>
+The <b>RangeAttribute</b> is used to specify a range of values to be provided
+for an individual parameter of a parameterized test method. Since
+NUnit combines the data provided for each parameter into a set of
+test cases, data must be provided for all parameters if it is
+provided for any of them.
 
-<p>
-    The <b>RangeAttribute</b> is used to specify a range of values to be provided
-    for an individual parameter of a parameterized test method. Since
-    NUnit combines the data provided for each parameter into a set of
-    test cases, data must be provided for all parameters if it is
-    provided for any of them.
-</p>
+By default, NUnit creates test cases from all possible combinations
+of the datapoints provided on parameters - the combinatorial approach.
+This default may be modified by use of specific attributes on the
+test method itself.
 
-<p>
-    By default, NUnit creates test cases from all possible combinations
-    of the datapoints provided on parameters - the combinatorial approach.
-    This default may be modified by use of specific attributes on the
-    test method itself.
-</p>
+RangeAttribute supports the following constructors:
 
-<p>
-    RangeAttribute supports the following constructors:
-</p>
-
-<pre class="prettyprint">
+```C#
 public RangeAttribute( int from, int to );
 public RangeAttribute( int from, int to, int step );
 public RangeAttribute( long from, long to, long step );
 public RangeAttribute( float from, float to, float step );
 public RangeAttribute( double from, double to, double step );
-</pre>
+```
 
-<h4>Example</h4>
+####Example
 
-<p>
-    The following test will be executed nine times.
-</p>
+The following test will be executed nine times.
 
-<pre class="prettyprint">
+```C#
 [Test]
 public void MyTest(
     [Values(1,2,3) int x,
@@ -41,11 +31,11 @@ public void MyTest(
 {
     ...
 }
-</pre>
+```
 
-<p>The MyTest method is called nine times, as follows:
+The MyTest method is called nine times, as follows:
 
-<pre>
+```
     MyTest(1, 0.2)
     MyTest(1, 0.4)
     MyTest(1, 0.6)
@@ -55,13 +45,11 @@ public void MyTest(
     MyTest(3, 0.2)
     MyTest(3, 0.4)
     MyTest(3, 0.6)
-</pre>
+```
 
-<h4>See also...</h4>
-<ul>
-    <li><?php echo nunit_doc_link("values", "ValuesAttribute") ?>
-    <li><?php echo nunit_doc_link("random", "RandomAttribute") ?>
-    <li><?php echo nunit_doc_link("sequential", "SequentialAttribute") ?>
-    <li><?php echo nunit_doc_link("combinatorial", "CombinatorialAttribute") ?>
-    <li><?php echo nunit_doc_link("pairwise", "PairwiseAttribute") ?>
-</ul>
+####See also...
+ * [[Values Attribute]]
+ * [[Random Attribute]]
+ * [[Sequential Attribute]]
+ * [[Combinatorial Attribute]]
+ * [[Pairwise Attribute]]

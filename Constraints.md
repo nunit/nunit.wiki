@@ -34,6 +34,7 @@ This page lists all the constraints available in NUnit.
 * [[SamePathOrUnderConstraint]]
 * [[SubPathConstraint]]
 * [[ThrowsConstraint]]
+* [[ThrowsNothingConstraint]]
 * [[TrueConstraint]]
 * [[UniqueItemsConstraint]]
 * [[XmlSerializableConstraint]]

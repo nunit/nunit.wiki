@@ -30,10 +30,10 @@ Is.EqualTo( object expected )
       .Milliseconds
       .Ticks
 ...Using(IEqualityComparer comparer)
-...Using(IEqualityComparer&lt;T&gt; comparer)
+...Using(IEqualityComparer<T> comparer)
 ...Using(IComparer comparer)
-...Using<T>(IComparer&lt;T&gt; comparer)
-...Using<T>(Comparison&lt;T&gt; comparer)
+...Using<T>(IComparer<T> comparer)
+...Using<T>(Comparison<T> comparer)
 ```
 
 <h4>Comparing Numerics</h4>
@@ -176,13 +176,13 @@ a dictionary. The user-provided comparer will be used directly, bypassing the
 default NUnit logic for array, collection or dictionary equality.
 
 ```C#
-class ListOfIntComparer : IEqualityComparer&lt;List&lt;int&gt;&gt;
+class ListOfIntComparer : IEqualityComparer<List<int>>
 {
 	...
 }
 
-var list1 = new List&lt;int&gt;();
-var list2 = new List&lt;int&gt;();
+var list1 = new List<int>();
+var list2 = new List<int>();
 var myComparer = new ListOfIntComparer();
 ...
 Assert.That( list1, Is.EqualTo(list2).Using( myComparer ) );

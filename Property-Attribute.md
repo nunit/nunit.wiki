@@ -1,29 +1,13 @@
-<script language="JavaScript" src="codeFuncs.js" ></script> <!-- Do it this way for IE -->
+**PropertyAttribute** provides a generalized approach to setting named
+properties on any test case or fixture, using a name/value pair.
+In the example below, the fixture class MathTests is given a Location
+value of 723 while the test case AdditionTest is given a Severity
+of "Critical"
 
-<h3>PropertyAttribute (NUnit 2.4)</h3>
+####Example:
 
-<p>The Property attribute provides a generalized approach to setting named
-   properties on any test case or fixture, using a name/value pair.</p>
-   
-<p>In the example below, the fixture class MathTests is given a Location
-   value of 723 while the test case AdditionTest is given a Severity
-   of "Critical"</p>
-
-<h4>Example:</h4>
-
-<div class="code">
-
-<div class="langFilter">
-	<a href="javascript:Show('DD1')" onmouseover="Show('DD1')"><img src="img/langFilter.gif" width="14" height="14" alt="Language Filter"></a>
-	<div id="DD1" class="dropdown" style="display: none" onclick="Hide('DD1')">
-		<a href="javascript:ShowCS()">C#</a><br>
-		<a href="javascript:ShowVB()">VB</a><br>
-		<a href="javascript:ShowMC()">C++</a><br>
-		<a href="javascript:ShowJS()">J#</a><br>
-	</div>
-</div>
-
-<pre class="prettyprint cs">namespace NUnit.Tests
+```C#
+namespace NUnit.Tests
 {
   using System;
   using NUnit.Framework;
@@ -36,90 +20,29 @@
     { /* ... */ }
   }
 }
-</pre>
+```
 
-<pre class="prettyprint vb">Imports System
-Imports Nunit.Framework
+####Usage Note
 
-Namespace Nunit.Tests
+The PropertyAttribute is not currently used for any purpose by NUnit itself, other
+than to display them in the XML output file and in the Test Properties
+dialog of the gui. In a future release, you will be able to select tests to run
+based on the values of Properties.
 
-  &lt;TestFixture(), Property("Location",723)&gt;
-    Public Class MathTests
-	
-    &lt;Test(), Property("Severity","Critical")&gt;
-	  Public Sub AdditionTest()
-    ' ...
-    End Sub
-	
-  End Class
-  
-End Namespace
-</pre>
-
-<pre class="prettyprint mc">#using &lt;Nunit.Framework.dll&gt;
-using namespace System;
-using namespace NUnit::Framework;
-
-namespace NUnitTests
-{
-  [TestFixture, Property("Location",723)]
-  public __gc class MathTests
-  {
-    [Test, Property("Severity","Critical")] void AdditionTest();
-  };
-}
-
-#include "cppsample.h"
-
-namespace NUnitTests {
-  // ...
-}
-</pre>
-
-<pre class="prettyprint js">package NUnit.Tests;
-
-import System.*;
-import NUnit.Framework.TestFixture;
-
-
-/** @attribute NUnit.Framework.TestFixture() */
-/** @attribute NUnit.Framework.Property("Location",723) */
-public class MathTests
-{
-  /** @attribute NUnit.Framework.Test() */
-  /** @attribute NUnit.Framework.Property("Severity","Critical") */
-  public void AdditionTest()
-  { /* ... */ }
-}
-</pre>
-
-</div>
-
-<h4>Usage Note</h4>
-
-<p>The PropertyAttribute is not used for any purpose by NUnit itself, but
-it does display them in the XML output file and in the Test Properties
-dialog of the gui.</p>
-
-<p>It is
-   possible to write extensions that access the value of specific properties.
-   It is also possible to access the value of properties from within a test
-   using reflection.</p>
+User tests may access properties through the [[TestContext]] or by reflection.
    
-<h3>Custom Property Attributes</h3>
+####Custom Property Attributes
 
-<p>Users can define custom
-attributes that derive from <b>PropertyAttribute</b> and have them
-recognized by NUnit. PropertyAttribute provides a protected constructor
+Users can define custom attributes that derive from **PropertyAttribute**
+and have them recognized by NUnit. PropertyAttribute provides a protected constructor
 that takes the value of the property and sets the property name to the
-name of the derived class. NUnit itself uses this facility: some of
-it's specialized attributes are actually specializations of <b>PropertyAttribute</b>.
+name of the derived class with the 'Attribute' suffix removed. 
 
-<p>Here's an example that creates a Severity property. It works
+Here's an example that creates a Severity property. It works
 just like any other property, but has a simpler syntax and is type-safe.
-A test reporting system might make use of the property to provide special reports.
+A custom test reporting system might make use of the property to provide special reports.
 
-<div class=code><pre class="prettyprint">
+```C#
 public enum SeverityLevel
 {
     Critical,
@@ -140,10 +63,8 @@ public class SeverityAttribute : PropertyAttribute
 [Test, Severity( SeverityLevel.Critical)]
 public void MyTest()
 { /*...*/ }
-</pre></div>
+```
 
-<p>Beginning with NUnit 2.5, a property attribute is able to contain
+A PropertyAttribute may contain
 multiple name/value pairs. This capability is not exposed publicly
-but may be used by derived property classes. NUnit uses this
-feature itself for certain attributes. See, for example, 
-<?php echo nunit_doc_link("requiresThread", "RequiresThreadAttribute") ?>.
+but may be used by derived property classes. 

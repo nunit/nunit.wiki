@@ -38,7 +38,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Type Constraints]]               |  Split     |
 | [[String Constraints]]             |  Split     |
 | [[Collection Constraints]]         |  Split     |
-| [[ThrowsConstraint]]               |       |
 | [[Compound Constraints]]           |  Split     |
 
 ######Miscellaneous

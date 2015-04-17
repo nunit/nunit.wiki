@@ -1,115 +1,37 @@
-<script language="JavaScript" src="codeFuncs.js" ></script> <!-- Do it this way for IE -->
+The Platform attribute is used to specify platforms for which a test or fixture
+should be run. Platforms are specified using case-insensitive string values
+and may be either included or excluded from the run by use of the Include or 
+Exclude properties respectively. Platforms to be included may alternatively
+be specified as an argument to the PlatformAttribute constructor. In either
+case, multiple comma-separated values may be specified.
 
-<style><!--
-div.code { width: 34em }
---></style>
+If a test or fixture with the Platform attribute does not satisfy the specified
+platform requirements it is skipped. The test does not affect the outcome of 
+the run at all: it is not considered as ignored and is not even counted in 
+the total number of tests. _[Ed.: Check this.]_ In the gui, the tree node for the test remains 
+gray and the status bar color is not affected.
 
-<h3>PlatformAttribute (NUnit 2.2.2)</h3> 
-<p>The Platform attribute is used to specify platforms for which a test or fixture
-	should be run. Platforms are specified using case-insensitive string values
-	and may be either included or excluded from the run by use of the Include or 
-	Exclude properties respectively. Platforms to be included may alternatively
-	be specified as an argument to the PlatformAttribute constructor. In either
-	case, multiple comma-separated values may be specified.
+####Test Fixture Syntax
 
-<p>If a test or fixture with the Platform attribute does not satisfy the specified
-   platform requirements it is skipped. The test does not affect the outcome of 
-   the run at all: it is not considered as ignored and is not even counted in 
-   the total number of tests. In the gui, the tree node for the test remains 
-   gray and the	status bar color is not affected.</p>
-
-<blockquote><i><b>Note:</b> In versions of NUnit prior to 2.4, these tests were
-    shown as ignored.</i></blockquote>
-
-<h4>Test Fixture Syntax</h4>
-
-<div class="code">
-
-<div class="langFilter">
-	<a href="javascript:Show('DD1')" onmouseover="Show('DD1')"><img src="img/langFilter.gif" width="14" height="14" alt="Language Filter"></a>
-	<div id="DD1" class="dropdown" style="display: none;" onclick="Hide('DD1')">
-		<a href="javascript:ShowCS()">C#</a><br>
-		<a href="javascript:ShowVB()">VB</a><br>
-		<a href="javascript:ShowMC()">C++</a><br>
-		<a href="javascript:ShowJS()">J#</a><br>
-	</div>
-</div>
-
-<pre class="prettyprint cs">namespace NUnit.Tests
+```C#
+namespace NUnit.Tests
 {
   using System;
   using NUnit.Framework;
 
   [TestFixture]
-  [Platform(&quot;NET-2.0&quot;)]
+  [Platform("NET-2.0")]
   public class DotNetTwoTests
   {
     // ...
   }
 }
-</pre>
+```
 
-<pre class="prettyprint vb">Imports System
-Imports Nunit.Framework
+####Test Syntax
 
-Namespace Nunit.Tests
-
-  &lt;TestFixture(), Platform(&quot;NET-2.0&quot;)&gt;
-  Public Class DotNetTwoTests
-    &#39; ...
-  End Class
-End Namespace
-</pre>
-
-<pre class="prettyprint mc">#using &lt;Nunit.Framework.dll&gt;
-using namespace System;
-using namespace NUnit::Framework;
-
-namespace NUnitTests
-{
-  [TestFixture]
-  [Platform(&quot;NET-2.0&quot;)]
-  public __gc class DotNetTwoTests
-  {
-    // ...
-  };
-}
-
-#include &quot;cppsample.h&quot;
-
-namespace NUnitTests {
-  // ...
-}
-</pre>
-
-<pre class="pretttyprint js">package NUnit.Tests;
-
-import System.*;
-import NUnit.Framework.TestFixture;
-
-
-/** @attribute NUnit.Framework.TestFixture() */
-/** @attribute NUnit.Framework.Platform(&quot;NET-2.0&quot;) */
-public class DotNetTwoTests
-{
-  // ...
-}
-</pre>
-</div>
-<h4>Test Syntax</h4>
-<div class="code">
-	
-<div class="langFilter">
-	<a href="javascript:Show('DD2')" onmouseover="Show('DD2')"><img src="img/langFilter.gif" width="14" height="14" alt="Language Filter"></a>
-	<div id="DD2" class="dropdown" style="display: none;" onclick="Hide('DD2')">
-		<a href="javascript:ShowCS()">C#</a><br>
-		<a href="javascript:ShowVB()">VB</a><br>
-		<a href="javascript:ShowMC()">C++</a><br>
-		<a href="javascript:ShowJS()">J#</a><br>
-	</div>
-</div>
-
-<pre class="prettyprint cs">namespace NUnit.Tests
+```C#
+namespace NUnit.Tests
 {
   using System;
   using NUnit.Framework;
@@ -122,63 +44,12 @@ public class DotNetTwoTests
     public void SomeTest()
     { /* ... */ }
 }
-</pre>
+```
 
-<pre class="prettyprint vb">Imports System
-Imports Nunit.Framework
+####Platform Specifiers
 
-Namespace Nunit.Tests
-
-  &lt;TestFixture()&gt;
-  Public Class SuccessTests
-    &lt;Test(), Platform(Exclude=&quot;Win98,WinME&quot;)&gt; Public Sub SomeTest()
-      &#39; ...
-    End Sub
-  End Class
-End Namespace
-</pre>
-
-<pre class="prettyprint mc">#using &lt;Nunit.Framework.dll&gt;
-using namespace System;
-using namespace NUnit::Framework;
-
-namespace NUnitTests
-{
-  [TestFixture]
-  public __gc class SuccessTests
-  {
-    [Test][Platform(Exclude=&quot;Win98,WinME&quot;)] void SomeTest();
-  };
-}
-
-#include &quot;cppsample.h&quot;
-
-namespace NUnitTests {
-  // ...
-}
-</pre>
-
-<pre class="prettyprint js">package NUnit.Tests;
-
-import System.*;
-import NUnit.Framework.TestFixture;
-
-
-/** @attribute NUnit.Framework.TestFixture() */
-public class SuccessTests
-{
-  /** @attribute NUnit.Framework.Test() */
-  /** @attribute NUnit.Framework.Platform(Exclude=&quot;Win98,WinME&quot;) */
-  public void SomeTest()
-  { /* ... */ }
-}
-</pre>
-
-</div>
-
-<h3>Platform Specifiers</h3>
-<p>The following values are recognized as platform specifiers.
-   They may be expressed in upper, lower or mixed case.</p>
+The following values are recognized as platform specifiers.
+They may be expressed in upper, lower or mixed case.
 
 <ul class="across">
 <li>Win</li>
@@ -226,14 +97,11 @@ public class SuccessTests
 <li>Mono-4.0</li>
 </ul>
 
-<p style="clear: both"/>
-<p><b>Notes:</b></p>
+####Notes:
 
-<ol>
-<li>Includes Net-2.0
-<li>Includes Net-2.0 and Net-3.0
-<li>Includes Net-4.0
-<li>Includes Mono-2.0
-<li>Includes Mono-2.0 and Mono-3.0
-</ol>
+1. Includes Net-2.0
+2. Includes Net-2.0 and Net-3.0
+3. Includes Net-4.0
+4. Includes Mono-2.0
+5. Includes Mono-2.0 and Mono-3.0
 

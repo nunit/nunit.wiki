@@ -26,56 +26,6 @@ namespace NUnit.Tests
 }
 ```
 
-<pre class="prettyprint vb">Imports System
-Imports Nunit.Framework
-
-Namespace Nunit.Tests
-
-  &lt;TestFixture(), SetUICulture(&quot;fr-FR&quot;)&gt;
-  Public Class FrenchCultureTests
-    &#39; ...
-  End Class
-End Namespace
-</pre>
-
-<pre class="prettyprint mc">#using &lt;Nunit.Framework.dll&gt;
-using namespace System;
-using namespace NUnit::Framework;
-
-namespace NUnitTests
-{
-  [TestFixture]
-  [SetUICulture(&quot;fr-FR&quot;)]
-  public __gc class FrenchCultureTests
-  {
-    // ...
-  };
-}
-
-#include &quot;cppsample.h&quot;
-
-namespace NUnitTests {
-  // ...
-}
-</pre>
-
-<pre class="prettyprint js">package NUnit.Tests;
-
-import System.*;
-import NUnit.Framework.TestFixture;
-
-
-/** @attribute NUnit.Framework.TestFixture() */
-/** @attribute NUnit.Framework.SetUICulture(&quot;fr-FR&quot;) */
-public class FrenchCultureTests
-{
-  // ...
-}
-</pre>
-</div>
-
 <h4>See also...</h4>
-<ul>
-<li><?php echo nunit_doc_link("culture", "CultureAttribute") ?>
-<li><?php echo nunit_doc_link("setCulture", "SetCultureAttribute") ?>
-</ul>
+ * [[Culture Attribute]]]
+ * [[SetCulture Attribute") ?>

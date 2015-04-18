@@ -28,4 +28,4 @@ namespace NUnit.Tests
 
 <h4>See also...</h4>
  * [[Culture Attribute]]]
- * [[SetCulture Attribute") ?>
+ * [[SetCulture Attribute]]

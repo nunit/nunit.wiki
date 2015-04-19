@@ -1,6 +1,4 @@
-<h2>Compound Constraints (NUnit 2.4)</h2>
-
-<p>Compound constraints are used to combine other constraints in various ways.
+Compound constraints are used to combine other constraints in various ways.
 
 <table class="constraints">
 <tr><th>Syntax Helper</th><th>Constructor</th><th>Operation</th></tr>
@@ -12,7 +10,7 @@
 
 <h4>Examples of Use</h4>
 
-<div class="code"><pre class="prettyprint">
+```C#
 Assert.That( 2 + 2, Is.Not.EqualTo( 5 );
 Assert.That( new int[] { 1, 2, 3 }, Is.All.GreaterThan( 0 ) );
 Assert.That( 2.3, Is.GreaterThan( 2.0 ) & Is.LessThan( 3.0 ) );
@@ -21,4 +19,4 @@ Assert.That( 3, Is.LessThan( 5 ) | Is.GreaterThan( 10 ) );
 // Using inheritance
 Expect( 2 + 2, Not.EqualTo( 5 ) );
 Expect( 2.3, GreaterThan( 2.0 ) & LessThan( 3.0 ) );
-</pre></div>
+```

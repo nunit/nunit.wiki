@@ -13,8 +13,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Runtime Selection]]              |  Combine     |
 | [[Platform Selection]]             |   these    |
 | [[Assembly Isolation]]             |   three?    |
-| [[Multiple Assemblies]]            |       |
-| [[Visual Studio Support]]          |       |
 
 ######Extensibility
 | Page                               | Notes |

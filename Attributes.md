@@ -4,7 +4,6 @@ This table lists all the attributes supported by NUnit.
 
 |   Attribute                       |    Usage    |
 |-----------------------------------|-------------|
-| [[Action Attributes]]             ||
 | [[Apartment Attribute]]           ||
 | [[Author Attribute]]              ||
 | [[Category Attribute]]            ||

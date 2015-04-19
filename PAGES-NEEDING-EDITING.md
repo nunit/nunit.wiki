@@ -17,7 +17,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 ######Technical Notes
 | Page                               | Notes |
 |------------------------------------|-------|
-| [[Internal Trace]]                 |       |
 | [[Framework Distributions]]        |       |
 | [[Attribute Hierarchy]]            |       |
 | [[Attribute Interfaces]]           |       |

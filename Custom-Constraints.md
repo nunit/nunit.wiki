@@ -1,13 +1,11 @@
-<h2>Custom Constraints (NUnit 2.4 / 2.5)</h2>
-
-<p>You can implement your own custom constraints by creating a class that 
+You can implement your own custom constraints by creating a class that 
 inherits from the <b>Constraint</b> abstract class, which supports performing a 
 test on an actual value and generating appropriate messages. The class includes
 two abstract methods, which you must override and four virtual methods with
 default implementation that may be overridden as needed:
    
-<div class="code" style="width: 36em">
-<pre class="prettyprint">public abstract class Constraint
+```C#
+public abstract class Constraint
 {
  	...
     public abstract bool Matches( object actual );
@@ -17,53 +15,54 @@ default implementation that may be overridden as needed:
     public virtual void WriteMessageTo( MessageWriter writer );
     public virtual void WriteActualValueTo( MessageWriter writer );
 	...
-}</pre>
-</div>   
+}
+```
 
-<p>Your derived class should save the actual argument to Matches in the protected
+Your derived class should save the actual argument to Matches in the protected
 field <b>actual</b> for later use.
 
-<p>The MessageWriter abstract class is implemented in the framework by
+The MessageWriter abstract class is implemented in the framework by
 TextMessageWriter. Examining the source for some of the builtin constraints
 should give you a good idea of how to use it if you have special formatting
 requirements for error messages.
 
-<h3>Custom Constraint Syntax</h3>
+####Custom Constraint Syntax
 
-<p>Having written a custom constraint class, you can use it directly through its constructor:
+Having written a custom constraint class, you can use it directly through its constructor:
 
-<div class="code"><pre class="prettyprint">Assert.That(myObject, new CustomConstraint());</pre>
-</div>
+```C#
+Assert.That(myObject, new CustomConstraint());
+```
 
-<p>You may also use it in expressions through NUnit's <b>Matches</b> syntax element:
-<div class="code"><pre class="prettyprint">Assert.That(myObject, Is.Not.Null.And.Matches(new CustomConstraint());</pre>
-</div>
+You may also use it in expressions through NUnit's <b>Matches</b> syntax element:
 
-<p>The direct construction approach is not very convenient or easy to read.
+```C#
+Assert.That(myObject, Is.Not.Null.And.Matches(new CustomConstraint());
+```
+
+The direct construction approach is not very convenient or easy to read.
 For its built-in constraints, NUnit includes classes that implement a special 
 constraint syntax, allowing you to write things like...
 
-<div class="code"><pre class="prettyprint">Assert.That( myArray, Is.All.InRange(1,100) );</pre>
-</div>
+```C#
+Assert.That( myArray, Is.All.InRange(1,100) );
+```
 
-<p>Ideally, that's what you would like to do with the custom constraint as well.
+Ideally, that's what you would like to do with the custom constraint as well.
 To accomplish this, two separate steps are required:
 
-<ol>
+1. Provide a static class patterned after NUnit's <b>Is</b> class, with properties
+   or methods that constuct your custom constructor. If you like, you can even call it
+   <b>Is</b>, provided you place it in your own namespace and avoid any conflicts. This
+   allows you to write things like:
 
-<li>Provide a static class patterned after NUnit's <b>Is</b> class, with properties
-or methods that constuct your custom constructor. If you like, you can even call it
-<b>Is</b>, provided you place it in your own namespace and avoid any conflicts. This
-allows you to write things like:
+   ```C#
+   Assert.That( myObject, Is.Custom(x,y) );
+   ```
 
-<div class="code"><pre class="prettyprint">Assert.That( myObject, Is.Custom(x,y) );</pre>
-</div>
+2. Provide an extension method for NUnit's <b>ConstraintExpression</b>, allowing
+   you to write things like:
 
-<li>Provide an extension method for NUnit's <b>ConstraintExpression</b>, allowing
-you to write things like:
-
-<div class="code"><pre class="prettyprint">Assert.That( myList, Is.Not.All.Custom(x,y) );</pre>
-</div>
-
-</ol>
-
+   ```C#
+   Assert.That( myList, Is.Not.All.Custom(x,y) );
+   ```

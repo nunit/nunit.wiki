@@ -1,8 +1,6 @@
 * [[Home]]
 * [[Release Notes]]
 * [[License]]
-* [[CONVERSION NOTES]]
-* [[PAGES NEEDING EDITING]]
 
 ***
 

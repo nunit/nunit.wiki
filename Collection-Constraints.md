@@ -1,204 +1,186 @@
-<h2>Collection Constraints (NUnit 2.4 / 2.5)</h2>
+Collection constraints perform tests that are specific to collections.
+Although they are called "Collection" constraints, they can work with 
+any object that implements IEnumerable.
 
-<p>
-    Collection constraints perform tests that are specific to collections.
-    The following collection constraints are provided. Before NUnit 2.4.6,
-    these constraints only operated on true Collections. Beginning with 2.4.6,
-    they can work with any object that implements IEnumerable.
-</p>
+Use of an improper argument type gives an error rather than a failure, 
+so that negated constraints will not appear to succeed. For example, 
+both of the following statements give an error result because '5'
+does not implement IEnumerable.
 
-<p>
-    Beginning with NUnit 2.4.2, use of an improper argument type caused tests
-    to fail. Later releases give an error rather than a failure, so that negated
-    constraints will not appear to succeed.
-</p>
-
-<p>
-    For example, both of the following statements give an error in later releases,
-    but the second would have succeeded in earlier versions of NUnit.
-</p>
-
-<pre class="prettyprint">
+```C#
 int[] iarray = new int[] { 1, 2, 3 };
-Assert.That( 5, Is.SubsetOf( iarray ) );  // Fails in early releases
-Assert.That( 5, Is.Not.SubsetOf( iarray ) ); /
-</pre>
+Assert.That( 5, Is.SubsetOf( iarray ) );
+Assert.That( 5, Is.Not.SubsetOf( iarray ) );
+```
 
 <h3>AllItemsConstraint</h3>
 
 <h4>Action</h4>
 
-<p>
-    Applies a constraint to each item in a collection, succeeding only if all of them succeed.
-</p>
+Applies a constraint to each item in a collection, succeeding only if all of them succeed.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 AllItemsConstraint(Constraint itemConstraint)
-</pre>
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">
+```C#
 Is.All...
 Has.All...
-</pre>
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">
+```C#
 int[] iarray = new int[] { 1, 2, 3 };
 string[] sarray = new string[] { "a", "b", "c" };
 Assert.That( iarray, Is.All.Not.Null );
 Assert.That( sarray, Is.All.InstanceOf<string>() );
 Assert.That( iarray, Is.All.GreaterThan(0) );
 Assert.That( iarray, Has.All.GreaterThan(0) );
-</pre>
+```
 
 <h3>SomeItemsConstraint</h3>
 
 <h4>Action</h4>
-<p>
-    Applies a constraint to each item in a collection, succeeding if at least one of them succeeds.
-</p>
+
+Applies a constraint to each item in a collection, succeeding if at least one of them succeeds.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 SomeItemsConstraint(Constraint itemConstraint)
-</pre>
+```
 
 <h4>Syntax</h4>
-<pre class="prettyprint">
+```C#
 Has.Some...
-</pre>
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">
+```C#
 int[] iarray = new int[] { 1, 2, 3 };
 string[] sarray = new string[] { "a", "b", "c" };
 Assert.That( iarray, Has.Some.GreaterThan(2) );
 Assert.That( sarray, Has.Some.Length(1) );
-</pre>
+```
 
 <h3>ExactCountConstraint</h3>
 
 <h4>Action</h4>
-<p>
-    Applies a constraint to each item in a collection, succeeding if the specified number of items succeed.
-</p>
+
+Applies a constraint to each item in a collection, succeeding if the specified number of items succeed.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 ExactCountConstraint(int expectedCount, Constraint itemConstraint)
-</pre>
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">
+```C#
 Has.Exactly(int expectedCount)...
-</pre>
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">
+```C#
 int[] array = new int[] { 1, 2, 3 };
 Assert.That( array, Has.Exactly(1).EqualTo(3) );
 Assert.That( array, Has.Exactly(2).GreaterThan(1) );
 Assert.That( array, Has.Exactly(3).LessThan(100) );
-</pre>
+```
 
 <h3>NoItemConstraint</h3>
 
 <h4>Action</h4>
-<p>
-    Applies a constraint to each item in a collection, succeeding only if all of them fail.
-</p>
+
+Applies a constraint to each item in a collection, succeeding only if all of them fail.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 NoItemConstraint(Constraint itemConstraint)
-</pre>
+```
 
 <h4>Syntax</h4>
-<pre class="prettyprint">
+```C#
 Has.None...
 Has.No...
-</pre>
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">
+```C#
 int[] iarray = new int[] { 1, 2, 3 };
 string[] sarray = new string[] { "a", "b", "c" };
 Assert.That( iarray, Has.None.Null );
 Assert.That( iarray, Has.No.Null );
 Assert.That( sarray, Has.None.EqualTo("d") );
 Assert.That( iarray, Has.None.LessThan(0) );
-</pre>
+```
 
 <h3>UniqueItemsConstraint</h3>
 
 <h4>Action</h4>
-<p>
-    Tests that a collection contains only unique items.
-</p>
+
+Tests that a collection contains only unique items.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 UniqueItemsConstraint()
-</pre>
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">
+```C#
 Is.Unique
-</pre>
+```
 
 <h4>Example of Use</h4>
 
-<pre class="prettyprint">
+```C#
 string[] sarray = new string[] { "a", "b", "c" };
 Assert.That( sarray, Is.Unique );
-</pre>
+```
 
 <h3>CollectionContainsConstraint</h3>
 
 <h4>Action</h4>
-<p>
-    Tests that a collection contains an object.
-</p>
+
+Tests that a collection contains an object.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 CollectionContainsConstraint( object )
-</pre>
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">
+```C#
 Has.Member( object )
 Contains.Item( object )
 Does.Contain( object )
-</pre>
+```
 
 <h4>Modifiers</h4>
 
-<pre class="prettyprint">
+```C#
 ...Using(IComparer comparer)
 ...Using&lt;t&gt;(IComparer&lt;T&gt; comparer)
 ...Using&lt;t&gt;(Comparison&lt;T&gt; comparer)
-</pre>
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">
+```C#
 int[] iarray = new int[] { 1, 2, 3 };
 string[] sarray = new string[] { "a", "b", "c" };
 Assert.That( iarray, Has.Member(3) );
@@ -206,122 +188,111 @@ Assert.That( sarray, Has.Member("b") );
 Assert.That( sarray, Contains.Item("c") );
 Assert.That( sarray, Has.No.Member("x") );    
 Assert.That( iarray, Does.Contain(3) );
-</pre>
+```
 
 <h4>Notes</h4>
-<ol>
-    <li>
-        For references, <b>Has.Member</b> uses object equality to find a member in a
-        collection. To check for an object equal to an item the collection, use
-        <b>Has.Some.EqualTo(...)</b>.
-    </li>
-    <li>Does.Contain was added in NUnit 3.0</li>
-</ol>
+
+1. For references, <b>Has.Member</b> uses object equality to find a member in a
+   collection. To check for an object equal to an item the collection, use
+   <b>Has.Some.EqualTo(...)</b>.
 
 <h3>CollectionEquivalentConstraint</h3>
 
 <h4>Action</h4>
-<p>
-    Tests that two collections are equivalent - that they contain
-    the same items, in any order.
-</p>
+
+Tests that two collections are equivalent - that they contain
+the same items, in any order.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 CollectionEquivalentConstraint( IEnumerable other )
-</pre>
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">
+```C#
 Is.EquivalentTo( IEnumerable other )
-</pre>
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">
+```C#
 int[] iarray = new int[] { 1, 2, 3 };
 string[] sarray = new string[] { "a", "b", "c" };
 Assert.That( new string[] { "c", "a", "b" }, Is.EquivalentTo( sarray ) );
 Assert.That( new int[] { 1, 2, 2 }, Is.Not.EquivalentTo( iarray ) );
-</pre>
+```
 
 <h4>Notes</h4>
-<ol>
-    <li>To compare collections for equality, use Is.EqualTo().</li>
-</ol>
+
+1. To compare collections for equality, use Is.EqualTo().
 
 <h3>CollectionSubsetConstraint</h3>
 
 <h4>Action</h4>
-<p>
-    Tests that one collection is a subset of another.
-</p>
+
+Tests that one collection is a subset of another.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 CollectionSubsetConstraint( ICollection )
-</pre>
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">
+```C#
 Is.SubsetOf( IEnumerable )
-</pre>
+```
 
 <h4>Example of Use</h4>
 
-<pre class="prettyprint">
+```C#
 int[] iarray = new int[] { 1, 2, 3 };
 Assert.That( new int[] { 1, 3 }, Is.SubsetOf( iarray ) );
-</pre>
+```
 
-<h3>CollectionOrderedConstraint (NUnit 2.5)</h3>
+<h3>CollectionOrderedConstraint</h3>
 
 <h4>Action</h4>
-<p>
-    Tests that a collection is ordered.
-</p>
+
+Tests that a collection is ordered.
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">
+```C#
 CollectionOrderedConstraint()
-</pre>
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">
+```C#
 Is.Ordered
-</pre>
+```
 
 <h4>Modifiers</h4>
 
-<pre class="prettyprint">
+```C#
 ...Descending
 ...By(string propertyName)
 ...Using(IComparer comparer)
 ...Using&lt;T&gt;(IComparer&lt;T&gt; comparer)
 ...Using&lt;T&gt;(Comparison&lt;T&gt; comparer)
-</pre>
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">
+```C#
 int[] iarray = new int[] { 1, 2, 3 };
 string[] sarray = new string[] { "c", "b", "a" };
 string[] sarray2 = new string[] ( "a", "aa", "aaa" );
 Assert.That( iarray, Is.Ordered );
 Assert.That( sarray, Is.Ordered.Descending );
 Assert.That( sarray2, Is.Ordered.By("Length");
-</pre>
+```
 
 <h4>Notes</h4>
-<ol>
-    <li>
-    Modifiers may be combined and may appear in any order. If the
-    same modifier is used more than once, the result is undefined.</li>
-    <li>The syntax of Is.Ordered has changed from earlier betas.</li>
-</ol>
+
+1. Modifiers may be combined and may appear in any order. If the
+   same modifier is used more than once, the result is undefined.

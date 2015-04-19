@@ -1,8 +1,0 @@
-This is a list of pages that need work. In some cases there is an indication of what is needed. If no indication is given, it simply needs to be examined and possibly converted from the older format as explained on the [[CONVERSION NOTES]] page.
-
-If you finish a page, please remove it. If you find a page not here that needs work, please add it.
-
-######Assertions
-| Page                               | Notes |
-|------------------------------------|-------|
-| [[Assert.Inconclusive]]            | Needs more explanation about what Inconclusive means      |

@@ -1,91 +1,109 @@
-<h2>Type Constraints (NUnit 2.4)</h2>
-
-<p>
-    Type constraints perform tests that are specific to Types. Generic type constraints were added in NUnit 3.0.
-</p>
+Type constraints perform tests that are specific to Types.
 
 <h3>ExactTypeConstraint</h3>
 
 <h4>Action</h4>
 
-<p>Tests that an object is an exact Type</p>
+Tests that an object is an exact Type
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">ExactTypeConstraint( Type )</pre>
+```C#
+ExactTypeConstraint( Type )
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">Is.TypeOf( Type )
-Is.TypeOf&lt;T&gt;()</pre>
+```C#
+Is.TypeOf( Type )
+Is.TypeOf<T>()
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">Assert.That("Hello", Is.TypeOf(typeof(string)));
+```C#
+Assert.That("Hello", Is.TypeOf(typeof(string)));
 Assert.That("Hello", Is.Not.TypeOf(typeof(int)));
 
-Assert.That("World", Is.TypeOf&lt;string&gt;();</pre>
+Assert.That("World", Is.TypeOf<string>();
+```
 
 <h3>InstanceOfTypeConstraint</h3>
 
 <h4>Action</h4>
 
-<p>Tests that an object is of the type supplied or a derived type</p>
+Tests that an object is of the type supplied or a derived type
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">InstanceOfTypeConstraint( Type )</pre>
+```C#
+InstanceOfTypeConstraint( Type )
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">Is.InstanceOf( Type )
-Is.InstanceOf&lt;T&gt;()</pre>
+```C#
+Is.InstanceOf( Type )
+Is.InstanceOf<T>()
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">Assert.That("Hello", Is.InstanceOf(typeof(string)));
+```C#
+Assert.That("Hello", Is.InstanceOf(typeof(string)));
 Assert.That(5, Is.Not.InstanceOf(typeof(string)));
 
-Assert.That(5, Is.Not.InstanceOf&lt;string&gt;(typeof(string)));</pre>
+Assert.That(5, Is.Not.InstanceOf<string>());
+```
 
 <h3>AssignableFromConstraint</h3>
 
 <h4>Action</h4>
 
-<p>Tests that one type is assignable from another</p>
+Tests that one type is assignable from another
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">AssignableFromConstraint( Type )</pre>
+```C#
+AssignableFromConstraint( Type )
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">Is.AssignableFrom( Type )
-Is.AssignableFrom&lt;T&gt;()</pre>
+```C#
+Is.AssignableFrom( Type )
+Is.AssignableFrom<T>()
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">    
+```C#
 Assert.That( "Hello", Is.AssignableFrom(typeof(string)));
-Assert.That( 5, Is.Not.AssignableFrom(typeof(string)));</pre>
+Assert.That( 5, Is.Not.AssignableFrom(typeof(string)));
+```
 
 <h3>AssignableToConstraint</h3>
 
 <h4>Action</h4>
 
-<p>Tests that one type is assignable to another</p>
+Tests that one type is assignable to another
 
 <h4>Constructor</h4>
 
-<pre class="prettyprint">AssignableToConstraint( Type )</pre>
+```C#
+AssignableToConstraint( Type )
+```
 
 <h4>Syntax</h4>
 
-<pre class="prettyprint">Is.AssignableTo( Type )
-Is.AssignableTo&lt;T&gt;()</pre>
+```C#
+Is.AssignableTo( Type )
+Is.AssignableTo<T>()
+```
 
 <h4>Examples of Use</h4>
 
-<pre class="prettyprint">    
+```C#
 Assert.That( "Hello", Is.AssignableTo(typeof(object)));
-Assert.That( 5, Is.Not.AssignableTo(typeof(string)));</pre>
+Assert.That( 5, Is.Not.AssignableTo(typeof(string)));
+```

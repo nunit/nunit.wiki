@@ -34,6 +34,7 @@ Running Tests
 ***
 
 Extending NUnit
+  * [[Action Attributes]]
   * [[Custom Attributes]]
   * [[Custom Asserts]]
   * [[Custom Constraints]]

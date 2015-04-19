@@ -1,44 +1,26 @@
 **TestCaseSourceAttribute** is used on a parameterized test method to
-identify the property, method or field that will provide the required 
-arguments. The attribute has three public constructors, only one of which is
-recommended for use in new code:
-
-<div class="code"><pre class="prettyprint">
-TestCaseSourceAttribute(Type sourceType);
-</pre>
-</div>
-
-The <b>sourceType</b> argument represents the class that provides test cases.
-It must implement <b>IEnumerable</b> and return test case data appropriate for
-the test method on which the attribute appears.
-
-This is a new form of the attribute in NUnit 2.6.2 and is recommended for
-use in preference to other forms because it doesn't use a string to specify
-the data source and is therefore more easily refactored.
+identify the source from which the required arguments will be provided.
+It is used as follows:
 
 ```C#
-TestCaseSourceAttribute(Type sourceType, string sourceName);
-TestCaseSourceAttribute(string sourceName);
+[TestCaseSourceAttribute(typeof(SourceType))]
+public void TestMethodWithArguments(...) { }
+
+...
+
+class SourceType : IEnumerable
+{
+    public IEnumerator GetEnumerator()
+    {
+        ... // See note
+    }
+}
 ```
 
-These older constructors are no longer recommended. If a **sourceType**
-is specified, it represents the class that provides
-the test cases. It must have a default constructor.
-
-If <b>sourceType</b> is not specified, the class containing the test
-method is used. NUnit will construct it using either the default constructor
-or - if arguments are provided - the appropriate constructor for those 
-arguments.
-
-The <b>sourceName</b> argument represents the name of the source used
-to provide test cases. It has the following characteristics:
-
- * It may be a field, property or method.
- * It may be either an instance or a static member.
- * It must return an IEnumerable or a type that implements IEnumerable.
- * The individual items returned by the enumerator must be compatible
-   with the signature of the method on which the attribute appears.
-   The rules for this are described in the next section.
+The Type argument to TestCaseSource represents the class that provides test cases.
+It must have a default constructor and implement <b>IEnumerable</b>. The enumerator
+should return test case data appropriate for
+the test method on which the attribute appears.
 
 TestCaseSourceAttribute supports one named parameter:
 
@@ -96,6 +78,41 @@ the enumerator as follows:
        Assert.IsTrue( num % 2 == 0 );
    }
    ```
+
+####Notes:
+
+1. It is recommended that the SourceType not be the same as the test fixture class. It may be a nested class, however, and probably should be if the data is only used within that fixture.
+
+2. A generic IEnumerable and IEnumerator may be used but NUnit will actually deal with the underlying IEnumerator.
+
+3. The GetEnumerator method may use yield statements or simply return the enumerator for an array or other collection held by the class.
+
+####Deprecated Forms
+
+In addition to the form used above, two additional forms are supported. They are marked as Obsolete and shouldn't be used in new work since they won't be supported in the future.
+
+```C#
+TestCaseSourceAttribute(Type sourceType, string sourceName);
+TestCaseSourceAttribute(string sourceName);
+```
+
+If a **sourceType** is specified, it represents the class that provides
+the test cases. It must have a default constructor.
+
+If <b>sourceType</b> is not specified, the class containing the test
+method is used. NUnit will construct it using either the default constructor
+or - if arguments are provided - the appropriate constructor for those 
+arguments.
+
+The <b>sourceName</b> argument represents the name of the source used
+to provide test cases. It has the following characteristics:
+
+ * It may be a field, property or method.
+ * It may be either an instance or a static member.
+ * It must return an IEnumerable or a type that implements IEnumerable.
+ * The individual items returned by the enumerator must be compatible
+   with the signature of the method on which the attribute appears,
+   as described above.
 
 ####TestCaseData Class
 

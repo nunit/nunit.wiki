@@ -31,7 +31,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Active Attributes]]              |       |
 | [[Internal Trace]]                 |       |
 | [[XML Formats]]                    |       |
-| [[NUnit Settings]]                 |       |
 | [[Framework Distributions]]        |       |
 | [[Attribute Hierarchy]]            |       |
 | [[Attribute Interfaces]]           |       |

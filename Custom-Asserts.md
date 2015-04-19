@@ -1,16 +1,12 @@
-<h2>Custom Asserts</h2>
+<h4>Preliminary documentation, subject to change.</h4>
 
-<div style="text-align: center; margin: 2em 10%; padding: 4px 0; border: 2px solid black">
-  <h4>Preliminary documentation, subject to change.</h4>
-</div>
-
-<p>Experienced developers using NUnit generally end up with a library of custom
+Experienced developers using NUnit generally end up with a library of custom
 setup, teardown, test and support methods. Custom Asserts provide one way to
 re-package such methods, allowing the normal NUnit syntax to be used to
 invoke them and providing error messages that match the style and layout
-of standard NUnit messages.</p>
+of standard NUnit messages.
 
-<p>The standard NUnit Asserts create an object known as an <b>asserter</b> and
+The standard NUnit Asserts create an object known as an <b>asserter</b> and
 pass it to the <b>DoAssert</b> method, which includes code similar to this...
 
 <pre class="prettyprint">

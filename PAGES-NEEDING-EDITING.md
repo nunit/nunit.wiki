@@ -30,7 +30,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Framework Design]]               |       |
 | [[Active Attributes]]              |       |
 | [[Internal Trace]]                 |       |
-| [[XML Formats]]                    |       |
 | [[Framework Distributions]]        |       |
 | [[Attribute Hierarchy]]            |       |
 | [[Attribute Interfaces]]           |       |

@@ -6,10 +6,3 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | Page                               | Notes |
 |------------------------------------|-------|
 | [[Assert.Inconclusive]]            | Needs more explanation about what Inconclusive means      |
-
-######Miscellaneous
-| Page                               | Notes |
-|------------------------------------|-------|
-| [[Runtime Selection]]              |  Combine     |
-| [[Platform Selection]]             |   these    |
-| [[Assembly Isolation]]             |   three?    |

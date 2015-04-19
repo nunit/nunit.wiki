@@ -13,9 +13,3 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Runtime Selection]]              |  Combine     |
 | [[Platform Selection]]             |   these    |
 | [[Assembly Isolation]]             |   three?    |
-
-######Technical Notes
-| Page                               | Notes |
-|------------------------------------|-------|
-| [[SetUp and TearDown]]             |       |
-| [[Addin Replacement in the Framework]] |   |

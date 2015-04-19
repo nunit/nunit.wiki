@@ -1,11 +1,9 @@
-<h2>TestOf Attribute (NUnit 3.0)</h2>
+The TestOf attribute adds information about the class that is being tested. It can be applied to test fixtures and to tests.
 
-<p>The TestOf attribute adds information about the class that is being tested. It can be applied to test fixtures and to tests.
-
-<p>The constructor takes the string name or the type of the class being tested. TestOf can also be specified on
+The constructor takes the string name or the type of the class being tested. TestOf can also be specified on
 a TestFixture or Test attribute.
 
-<pre class="prettyprint">
+```C#
 [TestFixture]
 [TestOf(typeof(MyClass)]
 public class MyTests
@@ -27,6 +25,6 @@ public class MyOtherTests
  [Test(TestOf = typeof(MySubClass))]
  public void Test2() { /* ... */ }
 }
-</pre>
+```
 
-<p><strong>Note:</strong> you can currently only have one TestOf attribute per fixture or test.
+**Note:** you can currently only have one TestOf attribute per fixture or test.

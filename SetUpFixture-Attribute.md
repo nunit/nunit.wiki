@@ -21,20 +21,10 @@ of such fixtures is indeterminate.
 
 A SetUpFixture outside of any namespace provides SetUp and TearDown for the entire assembly.
 
-<h4>Example:</h4>
+####Example:
 
-<div class="code">
-
-<div class="langFilter">
-	<a href="javascript:Show('DD1')" onmouseover="Show('DD1')"><img src="img/langFilter.gif" width="14" height="14" alt="Language Filter"></a>
-	<div id="DD1" class="dropdown" style="display: none;" onclick="Hide('DD1')">
-		<a href="javascript:ShowCS()">C#</a><br>
-		<a href="javascript:ShowVB()">VB</a><br>
-		<a href="javascript:ShowMC()">C++</a><br>
-	</div>
-</div>
-
-<pre class="prettyprint cs">namespace NUnit.Tests
+```C#
+namespace NUnit.Tests
 {
   using System;
   using NUnit.Framework;
@@ -55,64 +45,18 @@ A SetUpFixture outside of any namespace provides SetUp and TearDown for the enti
 	}
   }
 }
-</pre>
+```
 
-<pre class="prettyprint vb">Imports System
-Imports Nunit.Framework
-
-Namespace Nunit.Tests
-
-  &lt;TestFixture()&gt; Public Class MySetUpClass
-    &lt;OneTimeSetUp()&gt; Public Sub RunBeforeAnyTests()
-      '...
-    End Sub
-	
-    &lt;OneTimeTearDown()&gt; Public Sub RunAfterAnyTests()
-      '...
-    End Sub
-  End Class
-End Namespace
-</pre>
-
-<pre class="prettyprint mc">using namespace System;
-using namespace NUnit::Framework;
-
-namespace NUnitTests
-{
-  [TestFixture]
-  public ref class MySetUpClass
-  {
-    [OneTimeSetUp] public void RunBeforeAnyTests()
-    {
-      // ...
-    }
-    
-    [OneTimeTearDown] public void RunAfterAnyTests()
-    {
-      // ...
-    }
-  };
-}
-
-#include "cppsample.h"
-
-namespace NUnitTests {
-  // ...
-}
-</pre>
-
-</div>
-
-<p><b>Note:</b> Prior to NUnit 3.0, SetUpFixture used the SetUp and 
+<b>Note:</b> Prior to NUnit 3.0, SetUpFixture used the SetUp and 
 TearDown attributes rather than OneTimeSetUp and OneTimeTearDown.
-The older attributes are no longer allowed in NUnit 3.0 and later.</p>
+The older attributes are no longer supported in SetUpFixutres
+in NUnit 3.0 and later.
 
 
-<h4>See also...</h4>
-<ul>
-<li><?php echo nunit_doc_link("setup", "SetUpAttribute") ?>
-<li><?php echo nunit_doc_link("teardown", "TearDownAttribute") ?>
-<li><?php echo nunit_doc_link("onetimeSetup", "OneTimeSetUpAttribute") ?>
-<li><?php echo nunit_doc_link("onetimeTeardown", "OneTimeTearDownAttribute") ?>
-</ul>
+####See also...
+
+ * [[SetUp Attribute]]
+ * [[TearDown Attribute]]
+ * [[OneTimeSetUp Attribute]]
+ * [[OneTimeTearDown Attribute]]
 

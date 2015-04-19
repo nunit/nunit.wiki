@@ -14,14 +14,6 @@ If you finish a page, please remove it. If you find a page not here that needs w
 | [[Platform Selection]]             |   these    |
 | [[Assembly Isolation]]             |   three?    |
 
-######Extensibility
-| Page                               | Notes |
-|------------------------------------|-------|
-| [[Action Attributes]]              |       |
-| [[Custom Attributes]]              |       |
-| [[Custom Asserts]]                 |       |
-| [[Custom Constraints]]             |       |
-
 ######Technical Notes
 | Page                               | Notes |
 |------------------------------------|-------|

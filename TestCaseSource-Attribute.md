@@ -3,16 +3,19 @@ identify the source from which the required arguments will be provided.
 It is used as follows:
 
 ```C#
-[TestCaseSourceAttribute(typeof(SourceType))]
-public void TestMethodWithArguments(...) { }
+[TestCaseSource(typeof(DivideCases))]
+public void DivideTest(int n, int d, int q)
+{
+    Assert.AreEqual( q, n / d );
+}
 
-...
-
-class SourceType : IEnumerable
+class DivideCases : IEnumerable
 {
     public IEnumerator GetEnumerator()
     {
-        ... // See note
+        yield return new object[] { 12, 3, 4 };
+        yield return new object[] { 12, 2, 6 };
+        yield return new object[] { 12, 4, 3 };
     }
 }
 ```
@@ -118,7 +121,7 @@ to provide test cases. It has the following characteristics:
 
 Although any object implementing <b>ITestCaseData</b> may be used to
 provide extended test case information, NUnit provides the <b>TestCaseData</b> 
-class for this purpose. The following    example returns <b>TestCaseData</b> 
+class for this purpose. The following example returns <b>TestCaseData</b> 
 instances from a data source in a separately defined class.
 
 ```C#

@@ -7,8 +7,8 @@ code of the test or - in the case of [[Parameterized Tests]]
 makes a general statement that all of its assertions will pass
 for all arguments satisfying certain assumptions.
    
-Theories are implemented in NUnit
-as methods within a <b>TestFixture</b>, which are annotated
+Theories are implemented in NUnit as non-generic
+methods within a <b>TestFixture</b>, which are annotated
 with the <b>TheoryAttribute</b>. Theory methods must always have 
 arguments and therefore appears quite similar to [[Parameterized Tests]]
 at first glance. However, a Theory incorporates additional data sources 
@@ -37,6 +37,10 @@ For <b>boolean</b> and <b>enum</b> arguments, NUnit can supply the
 data without any action by the user. All possible values are supplied
 to the argument. This feature is disabled if the user supplies any 
 values for the argument.
+
+> **Note:** Because NUnit searches for datapoints based on the type of
+> the argument, generic methods may not currently be used as theories.
+> This limitation may be removed in a future release.
    
 ####Assumptions
 

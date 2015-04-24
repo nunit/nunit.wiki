@@ -51,7 +51,9 @@ namespace NUnit.Tests
 The following values are recognized as platform specifiers.
 They may be expressed in upper, lower or mixed case.
 
-<ul class="across">
+######Operating System
+
+<ul>
 <li>Win</li>
 <li>Win32</li>
 <li>Win32S</li>
@@ -78,6 +80,20 @@ They may be expressed in upper, lower or mixed case.
 <li>Linux</li>
 <li>MacOsX</li>
 <li>XBox</li>
+</ul>
+
+######Architecture
+
+* 32-Bit
+* 32-Bit-Process
+* 32-Bit-OS (.NET 4.0 and higher only)
+* 64-Bit
+* 64-Bit-Process
+* 64-Bit-OS (.NET 4.0 and higher only)
+
+######Runtime
+
+<ul>
 <li>Net</li>
 <li>Net-1.0</li>
 <li>Net-1.1</li>

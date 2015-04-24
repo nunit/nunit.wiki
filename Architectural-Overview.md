@@ -70,3 +70,6 @@ NUnit will also provide or re-package some framework extensions for specific typ
 The NUnitLite framework will be supported running on devices and reporting results back to the Test Engine through a communications channel.
 
 Various popular mock frameworks will be supported. NUnit's own self-tests now use the NSubstitute framework, which is packaged with NUnit, but users may make use of whatever mocking framework they prefer.
+
+####See also...
+> You can also view the [[Original Architectural Overview Document | NUnit-3.0-Architecture-(2009)]] created for NUnit 3.0 in 2009.

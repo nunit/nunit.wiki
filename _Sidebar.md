@@ -40,22 +40,3 @@ Extending NUnit
 ***
 
 [[Technical Notes]]
-  * [[NUnit Agent]]
-  * [[Test Engine]]
-  * [[Runtime Selection]]
-  * [[Platform Selection]]
-  * [[Assembly Isolation]]
-  * [[Configuration Files]]
-
-Drafts
-  * [[Architectural Overview]]
-  * [[Framework Design]]
-  * [[Active Attributes]]
-  * [[Internal Trace]]
-  * [[XML Formats]]
-  * [[NUnit Settings]]
-  * [[Framework Distributions]]
-  * [[Attribute Hierarchy]]
-  * [[Attribute Interfaces]]
-  * [[Multiple Assemblies]]
-  * [[Visual Studio Support]]

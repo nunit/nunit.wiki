@@ -27,8 +27,6 @@
 | [[NUnitLite Portable]]                || Review       |
 | [[Include and Exclude Attributes]]    || Review       |
 | [[SetUp and TearDown]]                || Review       |
-| [[Warning Level Assert]]              || Review       |
-| [[Multiple Asserts]]                  || Review       |
 | [[File Directory and Path Assertions]]|| Ongoing      |
 | [[Extended Constraint Syntax]]        || Revise       |
 | [[Parameterized Tests]]               || Revise       |
@@ -41,6 +39,5 @@
 | [[Test Engine Api]]                   |||
 | [[Engine Driver Api]]                 |||
 | [[Engine Parallel Test Execution]]    || Complete     |
-| [[Mini-Engine]]                       |||
 | [[Console Runner]]                    || Update       |
 | [[Command Line Options]]              || Review       |

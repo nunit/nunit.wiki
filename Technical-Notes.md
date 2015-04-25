@@ -17,4 +17,4 @@
 | [[Attribute Interfaces]] || Draft |
 | [[Multiple Assemblies]] || Draft |
 | [[Visual Studio Support]] || Draft |
-| [[Test Discovery And Execution || Draft |
+| [[Test Discovery And Execution]] || Draft |

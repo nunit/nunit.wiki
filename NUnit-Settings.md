@@ -1,4 +1,4 @@
-###DRAFT
+###DRAFT SPECIFICATION
 NUnit makes use of various settings, some built in and others set
 by the user. Those set by the user may be set for a single run, for 
 a single project or as defaults for all projects.

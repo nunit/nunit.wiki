@@ -39,4 +39,6 @@ Extending NUnit
 
 ***
 
-[[Technical Notes]]
+Technical Notes
+  * [[Usage Notes]]
+  * [[NUnit Internals]]

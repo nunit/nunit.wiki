@@ -7,7 +7,3 @@
  * [[Attribute Hierarchy]]
  * [[Attribute Interfaces]]
  * [[Test Discovery And Execution]]
-
-####Specifications
- * [[NUnit Settings]]
- * [[Framework Distributions]]

@@ -20,6 +20,7 @@ Is.EqualTo( object expected )
 ...IgnoreCase
 ...AsCollection
 ...NoClip
+...WithSameOffset
 ...Within(object tolerance)
       .Ulps
       .Percent
@@ -94,6 +95,9 @@ a tolerance. A tolerance is specified using <b>Within</b> with either a
 <b>TimeSpan</b> as an argument or with a numeric value followed by a one of 
 the time conversion modifiers: <b>Days</b>, <b>Hours</b>, <b>Minutes</b>,
 <b>Seconds</b>, <b>Milliseconds</b> or <b>Ticks</b>.
+
+When comparing <b>DateTimeOffsets</b> you can use the optional <b>WithSameOffset</b>
+modifier to check the offset along with the date and time.
 
 ```C#
 DateTime now = DateTime.Now;

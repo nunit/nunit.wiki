@@ -21,6 +21,7 @@ ThrowsConstraint<T>(Constraint constraint)
 Throws.Exception
 Throws.TargetInvocationException
 Throws.ArgumentException
+Throws.ArgumentNullException
 Throws.InvalidOperationException
 Throws.TypeOf(Type expectedType)
 Throws.TypeOf<T>()

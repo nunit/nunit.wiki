@@ -86,7 +86,7 @@ the enumerator as follows:
 
 1. It is recommended that the SourceType not be the same as the test fixture class. It may be a nested class, however, and probably should be if the data is only used within that fixture.
 
-2. A generic IEnumerable and IEnumerator may be used but NUnit will actually deal with the underlying IEnumerator.
+2. A generic IEnumerable and IEnumerator may be used but NUnit will actually deal with the underlying IEnumerator in the current release.
 
 3. The GetEnumerator method may use yield statements or simply return the enumerator for an array or other collection held by the class.
 
@@ -103,9 +103,8 @@ If a **sourceType** is specified, it represents the class that provides
 the test cases. It must have a default constructor.
 
 If <b>sourceType</b> is not specified, the class containing the test
-method is used. NUnit will construct it using either the default constructor
-or - if arguments are provided - the appropriate constructor for those 
-arguments.
+method is used. NUnit will construct it using its default constructor,
+which must be present.
 
 The <b>sourceName</b> argument represents the name of the source used
 to provide test cases. It has the following characteristics:
@@ -201,11 +200,11 @@ are returned from the source.
 NUnit locates the test cases at the time the tests are loaded, creates
 instances of each class with non-static sources and builds a list of 
 tests to be executed. Each source object is only created once at this
-time and is destroyed after all tests are loaded. 
+time and is destroyed after all tests are loaded. No communication is
+possible between these two phases.
 
-If the data source is in the test fixture itself, the object is created
-using the appropriate constructor for the fixture parameters provided on
-the <b>TestFixtureAttribute</b> or the default constructor if no parameters were 
-specified. Since this object is destroyed before the tests are run, no communication
-is possible between these two phases - or between different runs - except through 
-the parameters themselves.
+For parameterized fixtures using one of the deprecated forms, the default 
+constructor must be specified explicitly in addition to the parameterized 
+constructor. The default constructor is used at the time tests are loaded 
+and the parameterized constructor at the time the test is run.
+

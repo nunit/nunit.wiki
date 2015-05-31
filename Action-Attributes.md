@@ -357,14 +357,14 @@ public class InterfaceAwareActionAttribute : TestActionAttribute
 
     public InterfaceAwareActionAttribute(string message) { _Message = message; }
 
-    public override void BeforeTest(TestDetails details)
+    public override void BeforeTest(ITest details)
     {
         IHaveAnAction obj = details.Fixture as IHaveAnAction;
         if(obj != null)
             obj.Message = _Message;
     }
 
-    public override ActionTargets Target
+    public override ActionTargets Targets
     {
         get { return ActionTargets.Test; }
     }

@@ -179,14 +179,14 @@ public class ConsoleActionAttribute : Attribute, ITestAction
         get { return ActionTargets.Test | ActionTargets.Suite; }
     }
 
-    private void WriteToConsole(string eventMessage, TestDetails details)
+    private void WriteToConsole(string eventMessage, ITest details)
     {
         Console.WriteLine("{0} {1}: {2}, from {3}.{4}.",
             eventMessage,
-            test.IsSuite ? "Suite" : "Case",
+            details.IsSuite ? "Suite" : "Case",
             _Message,
-            test.FixtureType != null ? test.FixtureType.Name : "{no fixture}",
-            test.Method != null ? test.Method.Name : "{no method}");
+            details.FixtureType != null ? details.FixtureType.Name : "{no fixture}",
+            details.Method != null ? details.Method.Name : "{no method}");
     }
 }
 ```

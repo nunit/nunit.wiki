@@ -9,3 +9,4 @@
  * [[SetUp and TearDown]]
  * [[Parameterized Tests]]
  * [[Addin Replacement in the Framework]]
+ * [[Counting Tests]]

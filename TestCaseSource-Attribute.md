@@ -1,12 +1,60 @@
 **TestCaseSourceAttribute** is used on a parameterized test method to
 identify the source from which the required arguments will be provided.
-It is used as follows:
+The attribute constructor takes three different forms and each is used slightly differently.
+
+Consider a test of the divide operation, taking three arguments: the numerator, the denominator and the expected result. We can specify the test and it's data using one of the forms of **TestCaseSourceAttribute**:
+
+######Form 1 - [TestCaseSource(string sourceName)]
 
 ```C#
-[TestCaseSource(typeof(DivideCases))]
-public void DivideTest(int n, int d, int q)
+public class MyTestClass
 {
-    Assert.AreEqual( q, n / d );
+    [TestCaseSource("DivideCases)]
+    public void DivideTest(int n, int d, int q)
+    {
+        Assert.AreEqual( q, n / d );
+    }
+
+    static object [] DivideCases {
+        new object[] { 12, 3, 4 },
+        new object[] { 12, 2, 6 },
+        new object[] { 12, 4, 3 }
+    };
+}
+```
+
+######Form 2 - [TestCaseSource(Type sourceType, string sourceName)]
+
+```C#
+public class MyTestClass
+{
+    [TestCaseSource(typeof(AnotherClass), "DivideCases)]
+    public void DivideTest(int n, int d, int q)
+    {
+        Assert.AreEqual( q, n / d );
+    }
+}
+
+class AnotherClass
+{
+    static object [] DivideCases {
+        new object[] { 12, 3, 4 },
+        new object[] { 12, 2, 6 },
+        new object[] { 12, 4, 3 }
+    };
+}
+```
+
+######Form 3 - [TestCaseSource(Type sourceType)]
+
+```C#
+public class MyTestClass
+{
+    [TestCaseSource(typeof(DivideCases))]
+    public void DivideTest(int n, int d, int q)
+    {
+        Assert.AreEqual( q, n / d );
+    }
 }
 
 class DivideCases : IEnumerable
@@ -20,10 +68,9 @@ class DivideCases : IEnumerable
 }
 ```
 
-The Type argument to TestCaseSource represents the class that provides test cases.
+The Type argument in this form represents the class that provides test cases.
 It must have a default constructor and implement <b>IEnumerable</b>. The enumerator
-should return test case data appropriate for
-the test method on which the attribute appears.
+should return test case data appropriate for the test method on which the attribute appears.
 
 TestCaseSourceAttribute supports one named parameter:
 
@@ -94,10 +141,6 @@ the enumerator as follows:
 
 In addition to the form used above, two additional forms are supported. They are marked as Obsolete and shouldn't be used in new work since they won't be supported in the future.
 
-```C#
-TestCaseSourceAttribute(Type sourceType, string sourceName);
-TestCaseSourceAttribute(string sourceName);
-```
 
 If a **sourceType** is specified, it represents the class that provides
 the test cases. It must have a default constructor.

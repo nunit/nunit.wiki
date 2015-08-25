@@ -1,6 +1,6 @@
-[[Home]]
-[[Release Notes]]
-[[License]]
+**[[Home]]**<br/>
+**[[Release Notes]]**<br/>
+**[[License]]**<br/>
 
 **Getting Started**
   * [[Installation]]

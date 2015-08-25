@@ -1,7 +1,6 @@
 * [[Home]]
 * [[Release Notes]]
 * [[License]]
-
 **Getting Started**
   * [[Installation]]
   * [[Upgrading]]

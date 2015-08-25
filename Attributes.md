@@ -26,6 +26,7 @@ This table lists all the attributes supported by NUnit.
 | [[Range Attribute]]               ||
 | [[Repeat Attribute]]              ||
 | [[RequiresThread Attribute]]      ||
+| [[Retry Attribute]]               ||
 | [[Sequential Attribute]]          ||
 | [[SetCulture Attribute]]          ||
 | [[SetUICulture Attribute]]        ||

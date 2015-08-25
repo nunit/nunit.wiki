@@ -25,10 +25,6 @@
 
 **Extending NUnit**
   * [[Framework Extensibility]]
-    * [[Action Attributes]]
-    * [[Custom Attributes]]
-    * [[Custom Asserts]]
-    * [[Custom Constraints]]
   * [[Engine Extensibility]]
 
 **Technical Notes**

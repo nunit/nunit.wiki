@@ -51,8 +51,26 @@ The Path may be omitted provided that no other extension point is able to accept
 
 Assemblies containing Addins and Extensions are stored in one or more locations indicated in files of type `.addins`. Each line of the file contains the path of an addin assembly or a directory containing assemblies. Wildcards may be used for assembly entries and relative paths are interpreted based on the location of the `.addins` file. The default `nunit.engine.addins` is located in the engine directory and lists addins we build with NUnit, which are contained in the addins directory.
 
+The following is an example of a possible `.addins` file, with comments indicating what each line does:
+```
+# This line is a comment and is ignored. The next (blank) line is ignored as well.
+
+*.dll                   # include all dlls in the same directory
+addins/*.dll            # include all dlls in the addins directory too
+special/myassembly.dll  # include a specific dll in a special directory
+/some/other/directory/  # process another directory, which may contain its own addins file
+                        # note that an absolute path is allowed, but is probably not a good idea
+                        # in most cases 
+```
+
 Any assemblies specified in a `.addins` file will be scanned fully, looking for addins and extensions. Any directories specified will be browsed, first looking for any `.addins` files. If one or more files are found, the content of the files will direct all further browsing. If no such file is found, then all `.dll` files in the directory will be scanned, just as if a `.addins` file contained "*.dll."
 
 Assemblies are examined using Cecil, without actually loading them. Info is saved for actual instantiation of extensions on a just-in-time basis.
 
+####Supported Extension Points
 
+As of NUnit 3.0 beta 4, the following extension types are supported:
+
+* [[Project Loaders]]
+* [[Result Writers]]
+* [[Framework Drivers]]

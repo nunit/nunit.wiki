@@ -2,16 +2,12 @@
 * [[Release Notes]]
 * [[License]]
 
-***
-
 **Getting Started**
   * [[Installation]]
   * [[Upgrading]]
   * [[Breaking Changes]]
 
-***
-
-Writing Tests
+**Writing Tests**
   * [[Attributes]]
   * [[Assertions]]
     * [[Constraint Model]]
@@ -22,16 +18,12 @@ Writing Tests
   * [[Constraints]]
   * [[TestContext]]
 
-***
-
-Running Tests
+**Running Tests**
   * [[Console Runner]]
   * [[NUnitLite Runner]]
   * [Visual Studio Test Adapter](https://github.com/nunit/nunit3-vs-adapter/wiki) (Separate site)
 
-***
-
-Extending NUnit
+**Extending NUnit**
   * [[Framework Extensibility]]
     * [[Action Attributes]]
     * [[Custom Attributes]]
@@ -39,8 +31,6 @@ Extending NUnit
     * [[Custom Constraints]]
   * [[Engine Extensibility]]
 
-***
-
-Technical Notes
+**Technical Notes**
   * [[Usage Notes]]
   * [[NUnit Internals]]

@@ -1,5 +1,11 @@
-NUnit 2.4 introduced `addins`, which allowed a knowledgeable user to extend the framework by adding new test types, handling events, etc. This approach to extending the framework continued in use through NUnit 2.6.4, the final release of NUnit V2.
+The NUnit Framework is the part of NUnit that is referenced by user tests. It contains the definition of all of NUnit's Attributes, Constraints and Asserts as well as the code that discovers and executes tests. Most extensions to exactly how tests are recognized and how they execute are Framework extensions.
 
-In NUnit 3.0, the functions provided by these `addins` are being taken over by the use of [[Custom Attributes]]. This approach is much simpler than the original approach and we think it will promote a great deal of user innovation in extending NUnit. NUnit 3.0 attributes are generally active. That is, they contain code to perform the function they call for rather than simply serving as markers to be interpreted by the runner.
+In this documentation, we refer to four different types of Framework extension:
 
-Other approaches to extending the framework in NUnit V2 continue to be available. [[Custom Constraints]] associated fluent syntax may be created by users.  [[Custom Asserts]] are, for the most part, no longer needed, but may be created if desired.
+[[Action Attributes]] are designed to better enable composability of test logic by creating attributes that encapsulate specific actions to be taken before or after a test is run.
+
+[[Custom Attributes]] go beyond simple before/after logic and allow creation of new types of tests and suites, new sources of data and modification of the environment in which a test runs as well as its final result.
+
+[[Custom Constraints]] allow the user to define new constraints for use in tests along with the associated fluent syntax that allows them to be used with `Assert.That`.
+
+[[Custom Asserts]] are, for the most part, no longer needed as a result the constraint-based assertion model. However, it is still possible to create them and custom asserts created for NUnit V2 are still useable.

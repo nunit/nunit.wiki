@@ -2,9 +2,6 @@ This page lists all the constraints available in NUnit.
 * [Alphabetical List of Constraints](#alphabetical-list-of-constraints)
 * [Constraints by Category](#constraints-by-category)
 
-####To be Split
-* [[Type Constraints]]
-
 ####Alphabetical List of Constraints
 * [[AllItemsConstraint]]
 * [[AndConstraint]]

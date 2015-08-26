@@ -3,7 +3,6 @@ This page lists all the constraints available in NUnit.
 * [Constraints by Category](#constraints-by-category)
 
 ####To be Split
-* [[Collection Constraints]]
 * [[Comparison Constraints]]
 * [[Compound Constraints]]
 * [[String Constraints]]
@@ -29,6 +28,10 @@ This page lists all the constraints available in NUnit.
 * [[ExactCountConstraint]]
 * [[FalseConstraint]]
 * [[FileOrDirectoryExistsConstraint]]
+* [[GreaterThanConstraint]]
+* [[GreaterThanOrEqualConstraint]]
+* [[LessThanConstraint]]
+* [[LessThanOrEqualConstraint]]
 * [[NaNConstraint]]
 * [[NoItemConstraint]]
 * [[NotConstraint]]
@@ -36,6 +39,7 @@ This page lists all the constraints available in NUnit.
 * [[OrConstraint]]
 * [[PropertyConstraint]]
 * [[PropertyExistsConstraint]]
+* [[RangeConstraint]]
 * [[ReusableConstraint]]
 * [[SameAsConstraint]]
 * [[SamePathConstraint]]
@@ -62,6 +66,18 @@ This page lists all the constraints available in NUnit.
 * [[NoItemConstraint]]
 * [[SomeItemsConstraint]]
 * [[UniqueItemsConstraint]]
+
+#####Comparison Constraints
+* [[GreaterThanConstraint]]
+* [[GreaterThanOrEqualConstraint]]
+* [[LessThanConstraint]]
+* [[LessThanOrEqualConstraint]]
+* [[RangeConstraint]]
+
+#####Compound Constraints
+* [[AndConstraint]]
+* [[NotConstraint]]
+* [[OrConstraint]]
 
 **See also:**
  * [[Constraint Model]]

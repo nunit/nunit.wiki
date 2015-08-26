@@ -4,7 +4,6 @@ This page lists all the constraints available in NUnit.
 
 ####To be Split
 * [[Comparison Constraints]]
-* [[Compound Constraints]]
 * [[String Constraints]]
 * [[Type Constraints]]
 

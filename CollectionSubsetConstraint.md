@@ -3,7 +3,7 @@
 <h4>Constructor</h4>
 
 ```C#
-CollectionSubsetConstraint( ICollection )
+CollectionSubsetConstraint( IEnumerable )
 ```
 
 <h4>Syntax</h4>

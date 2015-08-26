@@ -3,7 +3,6 @@ This page lists all the constraints available in NUnit.
 * [Constraints by Category](#constraints-by-category)
 
 ####To be Split
-* [[String Constraints]]
 * [[Type Constraints]]
 
 ####Alphabetical List of Constraints

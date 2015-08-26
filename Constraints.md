@@ -25,6 +25,7 @@ This page lists all the constraints available in NUnit.
 * [[FalseConstraint]]
 * [[FileOrDirectoryExistsConstraint]]
 * [[NaNConstraint]]
+* [[NoItemConstraint]]
 * [[NotConstraint]]
 * [[NullConstraint]]
 * [[OrConstraint]]
@@ -43,7 +44,14 @@ This page lists all the constraints available in NUnit.
 * [[XmlSerializableConstraint]]
 
 ####Constraints by Category
-   
+
+#####Collection Constraints
+
+* [[AllItemsConstraint]]
+* [[ExactCountConstraint]]
+* [[NoItemConstraint]]
+* [[SomeItemsConstraint]]
+
 **See also:**
  * [[Constraint Model]]
    

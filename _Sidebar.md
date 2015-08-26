@@ -10,13 +10,11 @@
 **Writing Tests**
   * [[Attributes]]
   * [[Assertions]]
-    * [[Constraint Model]]
-    * [[Classic Model]]
-    * [[Assumptions]]
-    * [[AssertionHelper]]
-    * [[ListMapper]]
+  * [[Assumptions]]
   * [[Constraints]]
   * [[TestContext]]
+  * [[AssertionHelper]
+  * [[ListMapper]]
 
 **Running Tests**
   * [[Console Runner]]

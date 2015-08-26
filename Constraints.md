@@ -15,6 +15,11 @@ This page lists all the constraints available in NUnit.
 * [[AttributeConstraint]]
 * [[AttributeExistsConstraint]]
 * [[BinarySerializableConstraint]]
+* [[CollectionContainsConstraint]]
+* [[CollectionEquivalentConstraint]]
+* [[CollectionOrderedConstraint]]
+* [[CollectionSubsetConstraint]]
+* [[CollectionSupersetConstraint]]
 * [[DelayedConstraint]]
 * [[EmptyCollectionConstraint]]
 * [[EmptyConstraint]]
@@ -48,9 +53,15 @@ This page lists all the constraints available in NUnit.
 #####Collection Constraints
 
 * [[AllItemsConstraint]]
+* [[CollectionContainsConstraint]]
+* [[CollectionEquivalentConstraint]]
+* [[CollectionOrderedConstraint]]
+* [[CollectionSubsetConstraint]]
+* [[CollectionSupersetConstraint]]
 * [[ExactCountConstraint]]
 * [[NoItemConstraint]]
 * [[SomeItemsConstraint]]
+* [[UniqueItemsConstraint]]
 
 **See also:**
  * [[Constraint Model]]

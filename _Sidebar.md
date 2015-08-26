@@ -13,7 +13,7 @@
   * [[Assumptions]]
   * [[Constraints]]
   * [[TestContext]]
-  * [[AssertionHelper]
+  * [[AssertionHelper]]
   * [[ListMapper]]
 
 **Running Tests**

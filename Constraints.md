@@ -10,6 +10,7 @@ This page lists all the constraints available in NUnit.
 * [[Type Constraints]]
 
 ####Alphabetical List of Constraints
+* [[AllItemsConstraint]]
 * [[AndConstraint]]
 * [[AttributeConstraint]]
 * [[AttributeExistsConstraint]]
@@ -20,6 +21,7 @@ This page lists all the constraints available in NUnit.
 * [[EmptyDirectoryConstraint]]
 * [[EmptyStringConstraint]]
 * [[EqualConstraint]]
+* [[ExactCountConstraint]]
 * [[FalseConstraint]]
 * [[FileOrDirectoryExistsConstraint]]
 * [[NaNConstraint]]
@@ -32,6 +34,7 @@ This page lists all the constraints available in NUnit.
 * [[SameAsConstraint]]
 * [[SamePathConstraint]]
 * [[SamePathOrUnderConstraint]]
+* [[SomeItemsConstraint]]
 * [[SubPathConstraint]]
 * [[ThrowsConstraint]]
 * [[ThrowsNothingConstraint]]

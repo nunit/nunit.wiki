@@ -1,66 +1,46 @@
-<h2>DRAFT</h2>
+###DRAFT
 
-<p>Since version 2.1, NUnit has allowed loading suites of tests from multiple assemblies in both
+Since version 2.1, NUnit has allowed loading suites of tests from multiple assemblies in both
 the console and GUI runners. This may be done on an adhoc basis or by creating NUnit test projects
 saved as files of type '.nunit'. In either case, a top-level suite is constructed, which contains
-the root suite for each assembly. Tests are run and reported just as for a single assembly.</p>
+the root suite for each assembly. Tests are run and reported just as for a single assembly.
 
-<h3>Adhoc Usage</h3>
+####Adhoc Usage
 
-<p>Using the console runner, multiple assemblies may be run simply by specifying their names on the 
-command line. See <?php echo nunit_doc_link( "consoleCommandLine", "NUnit-Console Command Line Options" ) ?> for
-an example of this usage.</p>
+Using the console runner, multiple assemblies may be run simply by specifying their names on the 
+command line. See [[Console Command Line]] for details.
 
-<p>The gui runner does not support specifying multiple assemblies on the command-line.
-However, you can load a single assembly and then use the Project menu to add additional 
-assemblies. Additionally, you can drag multiple assemblies to the tree view pane, in which 
-case they will replace any assemblies already loaded.</p>
+####NUnit Test Projects
 
-<h3>NUnit Test Projects</h3>
-
-<p>Running tests from multiple assemblies is facilitated by the use of NUnit test projects. These are
+Running tests from multiple assemblies is facilitated by the use of NUnit test projects. These are
 files with the extension .nunit containing information about the assemblies to be loaded. The
-following is an example of a hypothetical test project file:</p>
+following is an example of a hypothetical test project file:
 
-<div class="code"><pre class="prettyprint">&lt;NUnitProject&gt;
-  &lt;Settings activeconfig="Debug"/&gt;
-  &lt;Config name="Debug"&gt;
-    &lt;assembly path="LibraryCore\bin\Debug\Library.dll"/&gt;
-    &lt;assembly path="LibraryUI\bin\Debug\LibraryUI.dll"/&gt;
-  &lt;/Config&gt;
-  &lt;Config name="Release"&gt;
-    &lt;assembly path="LibraryCore\bin\Release\Library.dll"/&gt;
-    &lt;assembly path="LibraryUI\bin\Release\LibraryUI.dll"/&gt;
-  &lt;/Config&gt;
-&lt;/NUnitProject&gt;</pre>
-</div>
+```
+<NUnitProject>
+  <Settings activeconfig="Debug"/>
+  <Config name="Debug">
+    <assembly path="LibraryCore\bin\Debug\Library.dll"/>
+    <assembly path="LibraryUI\bin\Debug\LibraryUI.dll"/>
+  </Config>
+  <Config name="Release">
+    <assembly path="LibraryCore\bin\Release\Library.dll"/>
+    <assembly path="LibraryUI\bin\Release\LibraryUI.dll"/>
+  </Config>
+</NUnitProject>
+```
 
-<p>This project contains two configurations, each of which contains two assemblies. The Debug
+This project contains two configurations, each of which contains two assemblies. The Debug
 configuration is currently active. By default, the assemblies will be loaded using the directory
 containing this file as the ApplicationBase. The PrivateBinPath will be set automatically to
-<code>LibraryCore\bin\Debug;LibraryUI\bin\Debug</code> or to the corresonding release path.
+`LibraryCore\bin\Debug;LibraryUI\bin\Debug` or to the corresonding release path.
 XML attributes are used to specify non-default values for the ApplicationBase, Configuration
-File and PrivateBinPath. The <?php echo nunit_doc_link( "projectEditor", "Project Editor" ) ?> may
-be used to create or modify NUnit projects.</p>
+File and PrivateBinPath. Since the format of NUnit projects has not changed from that of NUnit V2, the [[NUnit V2 Project Editor|http://nunit.org/index.php?p=projectEditor&r=2.6.4]] may
+be used to create or modify NUnit projects. If you edit the XML manually, you should make sure to
+use a path relative to the directory containing the project file as the location of any assemblies.
 
-<p>Even when you are running a single test assembly, NUnit creates an internal project
-to contain that assembly. If you are using the gui, you can save this project, edit it,
+Even when you are running a single test assembly, NUnit creates an internal project
+to contain that assembly. If you are using the Project Editor, you can save this project, edit it,
 add additional assemblies, etc. Note that the gui does not display the internal project
 unless you add assemblies or modify it in some other way.
 
-<p>If you use <?php echo nunit_doc_link( "vsSupport", "Visual Studio Support" ) ?> to load Visual
-Studio .Net project or solution files, NUnit converts them to Test projects internally.
-As with other internal projects, these test projects are not saved automatically but may
-be saved by use of the File menu.</p>
-
-<h3>Loading and Running</h3>
-
-<p>In the past, test writers have been able to rely on the current directory being set to the 
-directory containing the single loaded assembly. For the purpose of compatibility, NUnit continues
-to set the current directory to the directory containing each assembly whenever any test from that 
-assembly is run.</p>
-
-<p>Additionally, because some assemblies may rely on unmanaged dlls in the same directory, the 
-current directory is also set to that of the assembly at the time the assembly is loaded. However, 
-in cases where multiple assemblies reference the same unmanaged assembly, this may not be sufficient 
-and the user may need to place the directory containing the unmanaged dll on the path.</p>

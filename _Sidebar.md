@@ -18,6 +18,7 @@
 
 **Running Tests**
   * [[Console Runner]]
+  * [[NUnit Test Projects]]
   * [[NUnitLite Runner]]
   * [Visual Studio Test Adapter](https://github.com/nunit/nunit3-vs-adapter/wiki) (Separate site)
 

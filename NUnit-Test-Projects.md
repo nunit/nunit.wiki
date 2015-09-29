@@ -68,7 +68,6 @@ Specifies a single assembly containing tests.
 
 The following command-line options override what is specified in the NUnit project file:
 
-* --appbase
 * --config
 * --domain
 * --process

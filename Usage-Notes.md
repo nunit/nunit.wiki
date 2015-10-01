@@ -4,6 +4,7 @@
  * [[Assembly Isolation]]
  * [[Configuration Files]]
  * [[XML Formats]]
+  * [[Test Result File]]
  * [[Visual Studio Support]]
  * [[SetUp and TearDown]]
  * [[Parameterized Tests]]

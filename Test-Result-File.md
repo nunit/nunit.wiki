@@ -36,7 +36,7 @@ Describes the environment in which the test is being run
     * **os-architecture**
 
 ##&lt;command-line&gt;
-Holds a csection containing the text of the command used to run the tests.
+Holds a CDATA section containing the text of the command used to run the tests.
  * **Containing Elements:** [&lt;test-run&gt;](#test-run)
  * **Contained Elements:** None
  * **Attributes:** None

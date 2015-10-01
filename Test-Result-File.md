@@ -55,5 +55,62 @@ Holds a csection containing the text of the command used to run the tests.
 
 ####&lt;test-suite&gt;
  * **Containing Elements:** &lt;test-run&gt;, &lt;test-suite&gt;
+ * **Contained Elements:** &lt;properties&gt;, &lt;reason&gt;, &lt;failure&gt;, &lt;test-suite&gt;, &lt;test-case&gt;
+ * **Attributes**
+    * **type**
+    * **id**
+    * **name**
+    * **fullname**
+    * **testcasecount**
+    * **runstate**
+    * **result**
+    * **label**
+    * **start-time**
+    * **end-time**
+    * **duration**
+    * **total**
+    * **passed**
+    * **failed**
+    * **inconclusive**
+    * **skipped**
+    * **asserts**
+
+####&lt;test-case&gt;
+ * **Containing Elements:** &lt;test-suite&gt;
+ * **Contained Elements:** &lt;properties&gt;, &lt;reason&gt;, &lt;failure&gt;
+ * **Attributes**
+    * **id**
+    * **name**
+    * **fullname**
+    * **methodname**
+    * **classname**
+    * **runstate**
+    * **seed**
+    * **result**
+    * **label**
+    * **start-time**
+    * **end-time**
+    * **duration**
+    * **asserts**
+
+####&lt;properties&gt;
+ * **Containing Elements:** &lt;test-suite&gt;, &lt;test-case&gt;
+ * **Contained Elements:** &lt;property&gt;
+ * **Attributes** None
+
+####&lt;property&gt;
+ * **Containing Elements:** &lt;properties&gt;
  * **Contained Elements:** None
  * **Attributes**
+    * **name**
+    * **value**
+
+####&lt;reason&gt;
+ * **Containing Elements:** &lt;test-suite&gt;, &lt;test-case&gt;
+ * **Contained Elements:** &lt;message&gt;
+ * **Attributes** None
+
+####&lt;failure&gt;
+ * **Containing Elements:** &lt;test-suite&gt;, &lt;test-case&gt;
+ * **Contained Elements:** &lt;message&gt;, &lt;stack-trace&gt;
+ * **Attributes** None

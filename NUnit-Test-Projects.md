@@ -25,7 +25,7 @@ File and PrivateBinPath. Since the format of NUnit projects has not changed from
 be used to create or modify NUnit projects. If you edit the XML manually, you should make sure to
 use a path relative to the directory containing the project file as the location of any assemblies.
 
-For details, see [[NUnit Project Format]]
+For details, see [[NUnit Project XML Format]]
 
 ####Command-line Overrides
 

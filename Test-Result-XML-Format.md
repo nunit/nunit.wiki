@@ -1,5 +1,3 @@
-NUnit Test Results are saved in a test result file in XML format. This page describes the elements of that file.
-
 ##&lt;test-run&gt;
 The required root element for any NUnit 3.0 test result file.
  * **Containing Elements:** None
@@ -8,11 +6,11 @@ The required root element for any NUnit 3.0 test result file.
     * **id** The unique ID of this test. For the test-run, it is hard-coded as "2".
     * **testcasecount** The number of test cases contained in this test run.
     * **result** The basic result of the test. May be Passed, Failed, Inconclusive or Skipped.
-    * **total**
-    * **passed**
-    * **failed**
-    * **inconclusive**
-    * **skipped**
+    * **total** The total number of test cases executed in the run.
+    * **passed** The number of test cases that passed.
+    * **failed** The number of test cases that failed.
+    * **inconclusive** The number of test cases that were inconclusive.
+    * **skipped** The number of test cases that were skipped.
     * **asserts** The number of asserts executed in the test run.
     * **start-time** The UTC time that the test run started.
     * **end-time** The UTC time that the test run ended.
@@ -23,17 +21,17 @@ Describes the environment in which the test is being run
  * **Containing Elements:** [&lt;test-run&gt;](#test-run)
  * **Contained Elements:** None
  * **Attributes:**
-    * **nunit-version**
-    * **clr-version**
-    * **os-version**
-    * **platform**
-    * **cwd**
-    * **machine-name**
-    * **user**
-    * **user-domain**
-    * **culture**
-    * **uiculture**
-    * **os-architecture**
+    * **nunit-version** The version of the NUnit test engine in use.
+    * **clr-version** The runtime version, taken from Environment.Version.
+    * **os-version** A text string describing the operating system, taken from Environment.OsVersion.
+    * **platform** The platform id, taken from Environment.OsVersion.Platform.
+    * **cwd** The current working directory path, taken from Environment.CurrentDirectory.
+    * **machine-name** The machine name, taken from Environment.MachineName.
+    * **user** The user id, taken from Environment.UserName.
+    * **user-domain** The user domain, taken from Environment.UserDomainName.
+    * **culture** The current culture, taken from CultureInfo.CurrentCulture.
+    * **uiculture** The current UI culture, taken from CultureInfo.CurrentUICulture.
+    * **os-architecture** The architecture, taken from GetProcessorArchitecture().
 
 ##&lt;command-line&gt;
 Holds a CDATA section containing the text of the command used to run the tests.

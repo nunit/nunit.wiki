@@ -11,6 +11,8 @@ An NUnit project is stored as a file with the extension .nunit and describes one
 
 Currently, the format is the same as for NUnit 2.x but it is likely to change as the project proceeds. Note that NUnitLite does not use or recognize NUnit projects, but only assemblies.
 
+For details of the file contents, see [[NUnit Project XML Format]]
+
 #### NUnit Settings
 
 The NUnitSettings30.xml file holds default settings for NUnit 3.0. No schema is used for this file. The format is the same as for 2.x but new settings may be added and the names of certain keys are likely to change.

@@ -27,7 +27,11 @@ The results of an test run are saved in a file with the default name of TestResu
   * [[Sample|http://nunit.org/files/testresult_30.txt]]
   * Schema not yet available
 
-Optionally, results may be saved in the NUnit 2.x format for use with CI servers that do not yet understand the new format.
+For details of the file layout see [[Test Result XML Format]].
+
+####V2 Test Results
+
+Optionally, NUnit 3.0 is able to save results in the NUnit 2.x format for use with CI servers that do not yet understand the new format.
 
   * [[Sample|http://nunit.org/files/testresult_25.txt]]
   * [[Schema|http://nunit.org/files/testresult_schema_25.txt]]
@@ -35,6 +39,8 @@ Optionally, results may be saved in the NUnit 2.x format for use with CI servers
 #### Test Representation
 
 When using the -explore option, a list of tests without results is returned. The format used is simply a subset of the test result format, without the result information.
+
+See [[Test Result XML Format]] for details.
 
 #### Test Filters
 

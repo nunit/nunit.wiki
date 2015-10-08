@@ -1,4 +1,6 @@
-Existing attributes used for SetUp and TearDown are
+This page describes significant changes in SetUp and TearDown in NUnit 3.0
+
+Existing NUnit 2.6.4 attributes used for SetUp and TearDown were
 
   * SetUpAttribute
   * TearDownAttribute
@@ -6,27 +8,27 @@ Existing attributes used for SetUp and TearDown are
   * TestFixtureTearDownAttribute
   * SetUpFixtureAttribute
 
-Taken together, these attributes provide per-test setup and teardown at the fixture level and one-time setup and teardown at the fixture, namespace and assembly levels. 
+Taken together, these attributes provided per-test setup and teardown at the fixture level and one-time setup and teardown at the fixture, namespace and assembly levels. 
 
-The current set of features is somewhat confusing:
+These features were somewhat confusing:
 
   * SetUpFixture seems not very well understood by users in general. 
   * TestFixtureSetUp and TestFixtureTearDown could do with better names.
   * SetUp and TearDown designate per-test setup/teardown within a test fixture, one-time setup/teardown within a setup fixture
 
-For NUnit 3.0 we will standardize the use of attributes for setup and teardown and rename some of them to make their function clearer.
+For NUnit 3.0 we standardized the use of attributes for setup and teardown and renamed some of them to make their function clearer.
 
 #### Attribute Usage
 
-  * **SetUpAttribute** will be used exclusively for per-test setup as currently used within a test fixture. 
+  * **SetUpAttribute** is now used exclusively for per-test setup.
 
-  * **TearDownAttribute** will be used exclusively for per-test teardown as currently used within a test fixture. 
+  * **TearDownAttribute** is now used exclusively for per-test teardown. 
 
-  * **OneTimeSetUpAttribute** will be used for one-time setup.
+  * **OneTimeSetUpAttribute** is used for one-time setup.
 
-  * **OneTimeTearDownAttribute** will be used for one-time teardown.
+  * **OneTimeTearDownAttribute** is used for one-time teardown.
 
-  * **SetUpFixtureAttribute** will continue to be used as at present, but with changed method attributes.
+  * **SetUpFixtureAttribute** continues to be used as at before, but with changed method attributes.
 
 #### Attribute Usage by Fixture Type
 
@@ -41,17 +43,17 @@ For NUnit 3.0 we will standardize the use of attributes for setup and teardown a
 
 #### Backward Compatibility
 
-**TestFixtureSetUpAttribute** and **TestFixtureTearDownAttribute** will continue to be supported as synonyms for **OneTimeSetUpAttribute** and **OneTimeTearDownAttribute** in test fixtures, but will be deprecated.
+**TestFixtureSetUpAttribute** and **TestFixtureTearDownAttribute** continue to be supported as synonyms for **OneTimeSetUpAttribute** and **OneTimeTearDownAttribute** in test fixtures, but are deprecated.
 
-Since **SetUpAttribute** and **TearDownAttribute** are used in two different ways, it's not possible to simply deprecate their usage in SetUpFixture. They will be disallowed in that context, which is a [[breaking change|breaking-changes]].
+Since **SetUpAttribute** and **TearDownAttribute** are used in two different ways, it's not possible to simply deprecate their usage in SetUpFixture. They have been disallowed in that context, which is a [[breaking change|breaking-changes]].
 
 #### How Setup and TearDown Methods Are Called
 
 Multiple SetUp, OneTimeSetUp, TearDown and OneTimeTearDown methods may exist within a class. The rules for how the setup methods are called will be the same in NUnit 3.0 as in NUnit 2.6. However, there is a change in the calling of the teardown methods.
 
-Setup methods (both types) are called on base classes first, then on derived classes. If any setup method throws an exception, no further setups are called. This strategy will continue in effect for NUnit 3.0.
+Setup methods (both types) are called on base classes first, then on derived classes. If any setup method throws an exception, no further setups are called. This is the same as in NUnit 2.6.
 
-Teardown methods (again, both types) are called on derived classes first, then on the base class. In NUnit 2.6, all teardown methods are called so long as **any** setup method was called. It is entirely up to the teardown method to determine how much of the initialization took place.
+Teardown methods (again, both types) are called on derived classes first, then on the base class. In NUnit 2.6, all teardown methods were called so long as **any** setup method was called. It was entirely up to the teardown method to determine how much of the initialization took place.
 
 In NUnit 3.0, the teardown methods at any level in the inheritance hierarchy will be called only if a setup method **at the same level** was called. The following example is illustrates the difference.
 

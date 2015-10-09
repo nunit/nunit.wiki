@@ -6,7 +6,7 @@ The required root element for any NUnit 3.0 test result file.
     * **id** The unique ID of this test. For the test-run, it is hard-coded as "2".
     * **testcasecount** The number of test cases contained in this test run.
     * **result** The basic result of the test. May be Passed, Failed, Inconclusive or Skipped.
-    * **total** The total number of test cases executed in the run.
+    * **total** The total number of test cases executed in the run. This may be less than the testcasecont due to filtering of tests.
     * **passed** The number of test cases that passed.
     * **failed** The number of test cases that failed.
     * **inconclusive** The number of test cases that were inconclusive.
@@ -74,12 +74,12 @@ A single setting
     * **start-time** The UTC time that the suite started.
     * **end-time** The UTC time that the suite ended.
     * **duration** The duration of the suite in seconds, expressed as a real number.
-    * **total** The total number of test cases executed.
+    * **total** The total number of test cases executed under this suite.
     * **passed** The number of test cases that passed.
     * **failed** The number of test cases that failed.
     * **inconclusive** The number of test cases that were inconclusive.
     * **skipped** The number of test cases that were skipped.
-    * **asserts** The number of asserts executed by the suite, including any nested suites or test cases.
+    * **asserts** The number of asserts executed by the suite, including any nested suites or test cases. Since asserts may be executed in OneTimeSetUp and in ActionAttributes, this number can be greater than the total of the asserts for the test cases.
 
 ##&lt;test-case&gt;
  * **Containing Elements:** [&lt;test-suite&gt;](#test-suite)

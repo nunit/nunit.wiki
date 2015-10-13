@@ -21,6 +21,7 @@
   * [[NUnit Test Projects]]
   * [[NUnitLite Runner]]
   * [Visual Studio Test Adapter](https://github.com/nunit/nunit3-vs-adapter/wiki) (Separate site)
+  * [[Console Command Line]]
 
 **Extending NUnit**
   * [[Framework Extensibility]]

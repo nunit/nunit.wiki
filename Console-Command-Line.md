@@ -39,6 +39,9 @@ Without the V2 driver, only version 3.0 and higher tests may be run.
 <tr><th>--process=PROCESS</th>
     <td>PROCESS isolation for test assemblies. Values: Single, Separate, Multiple. If not specified, defaults to Separate for a single assembly or Multiple for more than one. By default, processes are run in parallel.</td></tr>
 
+<tr><th>--inprocess</th>
+    <td>This option is a synonym for --process=Single</td></tr>
+
 <tr><th>--maxagents=NUMBER</th>
     <td>NUMBER of agents that may be allowed to run simultaneously. If not specified, all agent processes run tests at the same time, whatever the number of assemblies.</td></tr>
     
@@ -66,6 +69,12 @@ Without the V2 driver, only version 3.0 and higher tests may be run.
 <tr><th>--stoponerror</th>
     <td>Stop run immediately upon any test failure or error.</td></tr>
     
+<tr><th>--debug</th>
+    <td>Causes NUnit to break into the debugger immediately before it executes your tests. This is particularly useful when the tests are running in a separate process to which you would otherwise have to attach.</td></tr>
+
+<tr><th>--debug-agent</th>
+    <td></td></tr>
+
 <tr><th>--wait</th>
     <td>Wait for input before closing console window.</td></tr>
     

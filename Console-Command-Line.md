@@ -25,19 +25,22 @@ Without the V2 driver, only version 3.0 and higher tests may be run.
 <table class="nunit" style="margin-left:0; max-width:700px">
 
 <tr><th>--test=NAMES</th>
-    <td>Comma-separated list of NAMES of tests to run or explore. This option may be repeated.</td></tr>
+    <td>Comma-separated list of NAMES of tests to run or explore. This option may be repeated. Note that this option is retained for backward compatibility. The --where option can now be used instead.</td></tr>
     
-<tr><th>--include=CATEGORIES</th>
-    <td>Test CATEGORIES to be included. May be a single category, a comma-separated list of categories or a category expression.</td></tr>
-    
-<tr><th>--exclude=CATEGORIES</th>
-    <td>Test CATEGORIES to be excluded. May be a single category, a comma-separated list of categories or a category expression.</td></tr>
+<tr><th>--testlist=FILE</th>
+    <td>The name (or path) of a FILE containing a list of tests to run or explore, one per line.</td></tr>
+
+<tr><th>--where=EXPRESSION</th>
+    <td>An expression indicating which tests to run. It may specify test names, classes, methods, catgories or properties comparing them to actual values with the operators ==, !=, =~ and !~. See [[NUnit Test Selection Language]] for a full description of the syntax.</td></tr>
     
 <tr><th>--config=NAME</th>
     <td>NAME of a project configuration to load (e.g.: Debug).</td></tr>
     
 <tr><th>--process=PROCESS</th>
-    <td>PROCESS isolation for test assemblies. Values: Single, Separate, Multiple. If not specified, defaults to Separate for a single assembly or Multiple for more than one.</td></tr>
+    <td>PROCESS isolation for test assemblies. Values: Single, Separate, Multiple. If not specified, defaults to Separate for a single assembly or Multiple for more than one. By default, processes are run in parallel.</td></tr>
+
+<tr><th>--maxagents=NUMBER</th>
+    <td>NUMBER of agents that may be allowed to run simultaneously. If not specified, all agent processes run tests at the same time, whatever the number of assemblies.</td></tr>
     
 <tr><th>--domain=DOMAIN</th>
     <td>DOMAIN isolation for test assemblies.  Values: None, Single, Multiple. If not specified, defaults to Separate for a single assembly or Multiple for more than one.</td></tr>

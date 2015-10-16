@@ -58,7 +58,9 @@ This page lists features present in NUnit 2.6, which are either removed in NUnit
 | --fixture=STR     | Test fixture or namespace to be loaded  | No longer supported. Use --test instead. |
 | --run=STR         | List of tests to run                    | No longer supported. Replaced by --test. |
 | --runlist=PATH    | File containing list of tests to run    | No longer supported. Replaced by --testlist. |
-| --process=PROCESS | ProcessModel for test assemblies        | Default value is now Separate for a single assembly, Multiple for more than one. |
+| --include=LIST    | List of categories to include           | No longer supported. Use --where instead. |
+| --exclude=LIST    | List of categories to exclude           | No longer supported. Use --where instead. |
+| --process=PROCESS | ProcessModel for test assemblies        | Default value is now Separate for a single assembly, Multiple for more than one. Multiple assemblies run in parallel by default. |
 | --domain=DOMAIN   | DomainUsage for test assemblies         | Default value is now Separate for a single assembly, Multiple for more than one. |
 | --apartment=APT   | Apartment in which to run tests         | No longer supported. Use ApartmentAttribute. |
 | --xmlconsole      | Display XML to the console              | No longer supported.     |

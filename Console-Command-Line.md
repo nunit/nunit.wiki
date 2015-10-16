@@ -73,7 +73,7 @@ Without the V2 driver, only version 3.0 and higher tests may be run.
     <td>Causes NUnit to break into the debugger immediately before it executes your tests. This is particularly useful when the tests are running in a separate process to which you would otherwise have to attach.</td></tr>
 
 <tr><th>--debug-agent</th>
-    <td></td></tr>
+    <td>Available only in debug builds of NUnit, this option is for use by developers in debugging the nunit-agent itself. It breaks in the agent code immediately upon entry of the process.</td></tr>
 
 <tr><th>--wait</th>
     <td>Wait for input before closing console window.</td></tr>

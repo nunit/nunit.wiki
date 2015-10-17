@@ -1,4 +1,4 @@
-###NUnit 3.0.0 Beta 5 - October 16, 2015 (Pending)
+###NUnit 3.0.0 Beta 5 - October 16, 2015
 
 ####Framework
 

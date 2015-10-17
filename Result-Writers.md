@@ -2,39 +2,50 @@
 
 ```C#
 [Extension]
-public class CustomResultWriterFactory : IResultWriterFactory
+[ExtensionProperty("Format", "custom")]
+public class CustomResultWriterFactory : IResultWriter
 {
     ...
 }
 ```
 
-The `IResultWriterFactory` interface is defined as follows:
+You must provide an `ExtensionPropertyAttribute` giving the name of the format you support. Users would access your format from the nunit-console command-line by using that name in a result specification, like
 
-```C#
-public interface IResultWriterFactory
-{
-    // Get the name of the supported format
-    string Format { get; }
-
-    // Get a result writer using the args provided.
-    IResultWriter GetResultWriter(object[] args);
-}
+```
+   nunit-console test.dll --result=CustomResult.xml;format=custom
 ```
 
-In the current release (beta 4) the argument list to GetResultWriter is only provided for factories that are defined internally by the engine. Any user extensions should simply ignore the arguments.
+The `IResultWriter` interface, which you must implement, is defined as follows:
 
-The `IResultWriter` interface is defined as follows:
 ```C#
+/// <summary>
+/// Common interface for objects that process and write out test results
+/// </summary>
+[TypeExtensionPoint(
+    Description = "Supplies a writer to write the result of a test to a file using a specific format.")]
 public interface IResultWriter
 {
-    // Check that the output path provided is writable,
-    // throwing an exception if it is not.
+    /// <summary>
+    /// Checks if the output path is writable. If the output is not
+    /// writable, this method should throw an exception.
+    /// </summary>
+    /// <param name="outputPath"></param>
     void CheckWritability(string outputPath);
 
-    // Write result to the specified output path
-    void WriteResultFile(XmlNode result, string outputPath);
+    /// <summary>
+    /// Writes result to the specified output path.
+    /// </summary>
+    /// <param name="resultNode">XmlNode for the result</param>
+    /// <param name="outputPath">Path to which it should be written</param>
+    void WriteResultFile(XmlNode resultNode, string outputPath);
 
-    // Write result to a TextWriter
-    void WriteResultFile(XmlNode result, string outputPath);
+    /// <summary>
+    /// Writes result to a TextWriter.
+    /// </summary>
+    /// <param name="resultNode">XmlNode for the result</param>
+    /// <param name="writer">TextWriter to which it should be written</param>
+    void WriteResultFile(XmlNode resultNode, TextWriter writer);
 }
 ```
+
+The engine calls the `CheckWritability` method at the start of the run, before executing any tests. The `WriteResultFile` method is called after the run is complete. The writer may check writability in any way desired, including writing an abbreviated output file, which it will later overwrite.

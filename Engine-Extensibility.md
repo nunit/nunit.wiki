@@ -2,50 +2,105 @@ The NUnit Test Engine uses a plugin architecture to allow new functionality to b
 
 The NUnit 3.0 Engine Extensibility model is essentially based on the NUnit V2 addin design with a number of improvements, primarily inspired by `Mono.Addins`.
 
-###Extension Points
+##Extension Points
 
-NUnit 3.0 Extensibility centers around `ExtensionPoints`. An `ExtensionPoint` is a place in the application where add-ins can register themselves in order to provide added functionality.
+NUnit 3.0 Extensibility centers around `ExtensionPoints`. An `ExtensionPoint` is a place in the application where add-ins can register themselves in order to provide added functionality. Each extension point is identified by a string, called the `Path`, is associated with a particular `Type` to be used by extensions and may also have an optional `Description`.
+
+How an extension is used depends on the particular extension point. For example, some extension points may only allow one extension to be registered while others may support multiple extensions. Where multiple extensions are supported, they may be used as alternatives or they may all operate, depending on the precise purpose of the extension point. In other words, read the docs and understand the exact semantics of an extension point before trying to create an extension for it.
 
 In our initial implementation, all extension points are contained in the engine. In a future release, we will allow addins to define extension points and host extensions as well.
 
-`ExtensionPoints` are identified by use of `ExtensionPointAttribute` at the assembly level. Each attribute identifies one extension point supported by that assembly, specifying an identifying string (the Path) and the required Type of any extension objects to be registered with it.
+`ExtensionPoints` are identified by use of either the `TypeExtensionPointAttribute` or the `ExtensionPointAttribute`.
 
-######Example:
+####TypeExtensionPointAttribute
+
+This is the most common way we identify `ExtensionPoints` in NUnit. The `TypeExtensionPointAttribute` is applied to an interface or class, exposed to the user in the nunit.engine.api assembly. This indicates that extensions must implement the specified interface or derive from the class.
+
+For example, here is the code used to define the extension point for driver factories - classes that know how to create an appropriate driver for a test assembly.
+
 ```C#
-[assembly: ExtensionPoint("/NUnit/Engine/DriverService"
-                          "NUnit.Engine.Extensibility.IDriverFactory"
-                          Description="Provide drivers for alternative frameworks.")]
-```
-
-In this example, the first argument is the Path identifying the extension point as "/NUnit/Engine/DriverService." Any type to be plugged into this extension point must implement `IDriverFactory`. Note that even though each extension point is typically implemented by some class in the system, the identity of that class is an implementation detail, which is not revealed in the `ExtensionPoint`.
-
-###Extensions
-
-An `Extension` is a single object of the required type, which is registered with an `ExtensionPoint`. Extensions are identified by the `ExtensionAttribute` which is applied to the class. Extensions identified in this way must have a default constructor. See the `Addins` section below for dealing with more complex situations.
-
-######Example:
-```C#
-    [Extension(Path = "/NUnit/Engine/DriverService")]
-    public class NUnit2DriverFactory : IDriverFactory
+    /// <summary>
+    /// Interface implemented by a Type that knows how to create a driver for a test assembly.
+    /// </summary>
+    [TypeExtensionPoint(
+        Description = "Supplies a driver to run tests that use a specific test framework.")]
+    public interface IDriverFactory
     {
-        ...
+        /// <summary>
+        /// Gets a flag indicating whether a given assembly name and version
+        /// represent a test framework supported by this factory.
+        /// </summary>
+        bool IsSupportedTestFramework(string assemblyName, Version version);
+
+        /// <summary>
+        /// Gets a driver for a given test assembly and a framework
+        /// which the assembly is already known to reference.
+        /// </summary>
+        /// <param name="domain">The domain in which the assembly will be loaded</param>
+        /// <param name="assemblyName">The Name of the test framework reference</param>
+        /// <param name="version">The version of the test framework reference</param>
+        /// <returns></returns>
+        IFrameworkDriver GetDriver(AppDomain domain, string assemblyName, Version version);
     }
 ```
 
-The example above shows an extension Type being used with the `ExtensionPoint` defined in the previous example. An instance of NUnit2DriverFactory will be supplied to the DriverService when needed. The Path property must match the Path for the intended `ExtensionPoint`.
+In this case, we used the default constructor. An alternate constructor allows specifying the `Path` but is usually not needed. In this case, NUnit will assign a default `Path` of "/NUnit/Engine/TypeExtensions/IDriverFactory". Extensions that implement `IDriverFactory` will be automatically associated with this extension point.
 
-The Path is actually optional so long as NUnit is able to deduce the correct ExtensionPoint based on the Type.
-In fact, that's the case in this example, which can be rewritten more simply as...
+`Description` is the only named property for this attribute.
+
+####ExtensionPointAttribute
+
+Extensions may also defined by use of the `ExtensionPointAttribute` at the assembly level. The `Path` and the `Type` must be specified in the attribute constructor. Each attribute identifies one extension point supported by that assembly, specifying an identifying string (the Path) and the required Type of any extension objects to be registered with it.
+
+The following example shows an alternative way we might have identified the same driver factory extension point shown above. _This is not actual NUnit code, but only a hypothetical example._
 
 ```C#
+[assembly: ExtensionPoint(
+               "/NUnit/Engine/TypeExtensions/IDriverFactory",
+               typeof(IDriverFactory),
+               Description="Supplies a driver to run tests that use a specific test framework.")]
+```
+
+This example defines **exactly** the same extension point as in the `TypeExtensionPointAttribute` example, albeit in a more roundabout way.
+
+Again, `Description` is the only named property for this attribute.
+
+####Supported Extension Points
+
+As of NUnit 3.0 beta 5, the following extension types are supported:
+
+* [[Project Loaders]]
+* [[Result Writers]]
+* [[Framework Drivers]]
+
+##Extensions
+
+An `Extension` is a single object of the required `Type`, which is registered with an `ExtensionPoint`. Extensions are identified by the `ExtensionAttribute` and additional information may be provided by use of the `ExtensionPropertyAttribute`, both of which are applied to the class that implements the extension.
+
+All `Extensions` must have a default constructor, which is used by NUnit to create the object when it is needed.
+
+####ExtensionAttribute
+
+The `ExtensionAttribute` has only a default constructor, as well as two named properties, `Path` and `Description`. If the path is not provided, NUnit will try to find the appropriate extension point based on what Types are inherited or implemented by the class on which the attribute is placed.
+
+Assuming the extension point definition used above, any of the following would identify the classes as driver factories.
+
+######Example:
+```C#
+    [Extension(Path = "/NUnit/Engine/TypeExtensions/IDriverFactory")]
+    public class DriverFactory1 : IDriverFactory
+    {
+        ...
+    }
+
     [Extension]
-    public class NUnit2DriverFactory : IDriverFactory
+    public class DriverFactory2 : IDriverFactory
     {
         ...
     }
 ```
 
-The Path may be omitted provided that no other extension point is able to accept an object of the same class as the extension.
+Generally, the `Path` will be omitted and the default value used. It may be needed in some cases, where classes implement multiple interfaces or inherit other classes that do so. Usually, this is not necessary if you follow the Single Responsibility principle.
 
 ####Locating Addins
 
@@ -66,11 +121,3 @@ special/myassembly.dll  # include a specific dll in a special directory
 Any assemblies specified in a `.addins` file will be scanned fully, looking for addins and extensions. Any directories specified will be browsed, first looking for any `.addins` files. If one or more files are found, the content of the files will direct all further browsing. If no such file is found, then all `.dll` files in the directory will be scanned, just as if a `.addins` file contained "*.dll."
 
 Assemblies are examined using Cecil, without actually loading them. Info is saved for actual instantiation of extensions on a just-in-time basis.
-
-####Supported Extension Points
-
-As of NUnit 3.0 beta 4, the following extension types are supported:
-
-* [[Project Loaders]]
-* [[Result Writers]]
-* [[Framework Drivers]]

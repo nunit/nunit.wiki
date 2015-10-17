@@ -85,7 +85,6 @@ The `ExtensionAttribute` has only a default constructor, as well as two named pr
 
 Assuming the extension point definition used above, any of the following would identify the classes as driver factories.
 
-######Example:
 ```C#
     [Extension(Path = "/NUnit/Engine/TypeExtensions/IDriverFactory")]
     public class DriverFactory1 : IDriverFactory
@@ -101,6 +100,28 @@ Assuming the extension point definition used above, any of the following would i
 ```
 
 Generally, the `Path` will be omitted and the default value used. It may be needed in some cases, where classes implement multiple interfaces or inherit other classes that do so. Usually, this is not necessary if you follow the Single Responsibility principle.
+
+####ExtensionPropertyAttribute
+
+Using only the `ExtensionAttribute`, NUnit would have to create instances of every extension in order to query it (for example) about its capabilities. Since extensions are generally in separate assemblies, this means that many potentially unneeded assemblies would be loaded.
+
+The `ExtensionPropertyAttribute` avoids this problem by allowing the extension to specify information about what it is able to do. NUnit scans the attributes using `Mono.Cecil` without actually loading the assembly, so that resources are not taken up by unused assemblies.
+
+To illustrate this, we will use the example of the engine's project loader `ExtensionPoint`. You can read about this extension point in detail at [[Project-Loaders]] but the essential thing for this example is that the extension point is passed a file path and must determine whether that file is in a format that it can interpret and load. We do that by loading the extension and calling its `CanLoadFrom(string path)` method.
+
+If we only knew what file extensions were used by the particular format, we could avoid loading the extension unnecessarily. That's where `ExtensionPropertyAttribute` comes in. The following is an example taken from NUnit's own extension for loading NUnit projects.
+
+```C#
+    [Extension]
+    [ExtensionProperty("FileExtension", ".nunit")]
+    public class NUnitProjectLoader : IProjectLoader
+    {
+        ...
+    }
+```
+By use of the `ExtensionPropertyAttribute` the assembly containing this extension will never be loaded unless the user asks NUnit to run tests in a file of type `.nunit`. If this attribute were not present, then the engine would have to load the assembly, construct the object and call its `CanLoadFrom` method.
+
+Of course, this means that the extension author must know a great deal about how each extension point works. That's why we provide a page for each supported extension points with details of how to use it.
 
 ####Locating Addins
 

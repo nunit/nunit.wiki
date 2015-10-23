@@ -20,7 +20,7 @@ The following key words are recognized on the left-hand side of the comparison:
   * `id` - The id NUnit assigned to the test, e.g. 1-1014
   * `cat` - A category assigned to the test, e.g. SmokeTests
 
-If the left-hand side of the comparison does not consist of a key word, it is treated as the name of a property on the test whose value is to be checked.
+If the left-hand side of the comparison does not consist of a key word, it is treated as the name of a property on the test whose value is to be checked. See below for restrictions on use of properties.
 
 The following operators are supported
  * `==` to test for equality - a single equal sign (`=`) may be used as well and has the same meaning
@@ -37,6 +37,22 @@ The right-hand side of the comparison may be a sequence of non-blank, non-specia
   test =~ TestCaseAttributeTest
   test=~TestCaseAttributeTest
 ```
+
+####Filtering Based on Properties
+
+Although the syntax will accept any property name - including names that don't actually exist - filtering is only useful for existing, string-valued properties.  The following properties are created by NUnit and have string values:
+
+* Author
+* Category
+* Description
+* SetCulture
+* SetUICulture
+* TestOf
+* IgnoreUntilDate
+
+In general, these properties were not created with filtering in mind, but you can use them if it suits your needs. Using the Category property currently accomplishes the same thing as the cat keyword. You should be aware that the use of these properties by NUnit is considered an implementation detail and they may change in the future.
+
+We envision that most filtering by property will be based on user-defined properties, created for this purpose by inheriting from [[Property Attribute]]. When defining a property, you should keep the limitation to string values in mind. For example, a PriorityAttribute taking values of "High", "Medium" and "Low" could be used for filtering, while one that took the integers 1, 2 and 3 could not.
 
 ####Compound Expressions
 

@@ -11,13 +11,13 @@
 
 <p>Download the latest binary zip from our <a href="http://nunit.org/index.php?p=download">Download</a> page ot from <a href="https://github.com/nunit/nunit/releases">GitHub</a>. Unzip the file into any convenient directory.</p>
 
-<p>If you would like be able to run nunit-console from the commandline, put the bin directory, containing nunit-console.exe on your path. If you also need to run an older version of nunit-console from the commandline on the same machine, rename the new nunit-console.exe to something like nunit3-console.exe.</p>
+<p>If you would like be able to run nunit3-console from the commandline, put the bin directory, containing nunit3-console.exe on your path.</p>
 
 <p>In your test assemblies, add a reference to nunit.framework.dll, using the copy in the subdirectory for the appropriate runtime version. For example, if you are targeting .NET 4.0, you should reference the framework assembly in the net-4.0 subdirectory.</p>
 
-<p>Run nunit-console from the  command line, giving it the path to your test assembly. To run NUnit's own framework tests from within the NUnit bin directory, enter</p>
+<p>Run nunit3-console from the  command line, giving it the path to your test assembly. To run NUnit's own framework tests from within the NUnit bin directory, enter</p>
 <pre>
-     nunit-console net-2.0/nunit.framework.tests.dll
+     nunit3-console net-2.0/nunit.framework.tests.dll
 </pre>
 
 <h3>Using NuGet Packages</h3>
@@ -26,7 +26,7 @@
 
 <p>Since NUnit 3.0 Alpha is a prerelease, ensure that the lefthand combobox at the top of the Manage NuGet Packages dialog indicates "Include Prerelease." Scroll or use search to locate the <b>NUnit Version 3</b> and <b>NUnit.Console</b> packages. Install both packages. The <b>NUnit Version 3</b> package should be referenced by each of your test assemblies, but not by any others.</p>
 
-<p>Locate nunit-console in the <b>packages\NUnit.3.0.0-alpha\tools</b> directory under your solution. This is the location from which you must run nunit-console when using this approach. We recommend you only use this approach when running under the control of a script on your build server.</p>
+<p>Locate nunit3-console in the <b>packages\NUnit.3.0.0-alpha\tools</b> directory under your solution. This is the location from which you must run nunit3-console when using this approach. We recommend you only use this approach when running under the control of a script on your build server.</p>
 
 <h3>Using NuGet NUnitLite Package</h3>
 
@@ -42,6 +42,6 @@
 
 <h3>Combined Approach</h3>
 
-<p>This approach is useful if you would like to use a single copy of nunit-console with individual copies of the framework in each project.</p>
+<p>This approach is useful if you would like to use a single copy of nunit3-console with individual copies of the framework in each project.</p>
 
 <p>Simply follow the zip file procedure to get a central copy of NUnit on your system. Then install the <b>NUnit Version 3</b> NuGet package in each of your test assemblies. For desktop use by developers, this approach may give you the best of both worlds.</p>

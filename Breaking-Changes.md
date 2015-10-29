@@ -18,6 +18,7 @@ This page lists features present in NUnit 2.6, which are either removed in NUnit
 | TestFixtureAttribute         | Named parameter Ignore= now takes a string, giving the reason for ignoring the test. |
 | TestFixtureSetUpAttribute    | Deprecated. Use `OneTimeSetUpAttribute'.  |
 | TestFixtureTearDownAttribute | Deprecated. Use `OneTimeTearDownAttribute'.  |
+| ValueSourceAttribute         | The source name of the data source must now use only static methods. |
 
 ######Assertions and Constraints
 

@@ -52,7 +52,9 @@ This page lists features present in NUnit 2.6, which are either removed in NUnit
 | NUnitLite          | NUnitLite executable tests must now reference nunit.framework in addition to nunitlite. |
 | SetUpFixture       | Now uses `OneTimeSetUpAttribute` and `OneTimeTearDownAttribute` to designate higher-level setup and teardown methods. `SetUpAttribute` and `TearDownAttribute` are no longer allowed. |
 
-######Console Command-line Options
+######Console Features
+
+The console runner is now called `nunit3-console`. The following breaking changes apply to the options that  the new runner supports.
 
 |      Option       |     Function                            |     Notes                |
 |-------------------|-----------------------------------------|--------------------------|

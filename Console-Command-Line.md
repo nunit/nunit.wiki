@@ -1,6 +1,6 @@
 <p>The console interface runner is invoked by a command in the form</p>
 
-<pre>    NUNIT-CONSOLE [inputfiles] [options]</pre>
+<pre>    NUNIT3-CONSOLE [inputfiles] [options]</pre>
 
 <p>where <b>inputfiles</b> is one or more assemblies or test projects of 
 a type that NUnit can process and <b>options</b> is zero or more options.

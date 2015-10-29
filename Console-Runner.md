@@ -9,7 +9,7 @@ program output.
 
 ![Screen shot of nunit-console](images/console-mock.png)
 
-In this example, nunit-console has just run selected tests in the mock-nunit-assembly.exe 
+In this example, nunit3-console has just run selected tests in the mock-nunit-assembly.exe 
 assembly that is part of the NUnit distribution. This assembly contains a number of tests, some
 of which are either ignored or marked explicit. The summary line shows the
 result of the test run.

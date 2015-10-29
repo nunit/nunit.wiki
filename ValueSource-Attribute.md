@@ -11,14 +11,12 @@ If <b>sourceType</b> is specified, it represents the class that provides
 the data. It must have a default constructor.
 
 If <b>sourceType</b> is not specified, the class containing the test
-method is used. NUnit will construct it using either the default constructor
-or - if arguments are provided - the appropriate constructor for those 
-arguments.
+method is used.
 
 The <b>sourceName</b>, represents the name of the source that will 
 provide the arguments. It should have the following characteristics:
  * It may be a field, a non-indexed property or a method taking no arguments.
- * It may be either an instance or a static member.
+ * It must be a static member.
  * It must return an IEnumerable or a type that implements IEnumerable.
  * The individual items returned from the enumerator must be compatible
    with the type of the parameter on which the attribute appears.

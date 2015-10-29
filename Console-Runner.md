@@ -1,4 +1,4 @@
-The nunit-console.exe program is a text-based runner for listing and running
+The nunit3-console.exe program is a text-based runner for listing and running
 our tests from the command-line. It is able to run all NUnit 3.0 or higher tests 
 atively and can run NUnit 2.x tests if the v2 driver is installed.
   
@@ -9,8 +9,7 @@ program output.
 
 ![Screen shot of nunit-console](images/console-mock.png)
 
-In this example, nunit-console has just run the tests in the mock-assembly.dll 
-that is part of the NUnit distribution. This assembly contains a number of tests, some
+In this example, nunit-console has just run selected tests in the mock-nunit-assembly.exe 
+assembly that is part of the NUnit distribution. This assembly contains a number of tests, some
 of which are either ignored or marked explicit. The summary line shows the
-result of the test run. Click [here](files/TestResult.xml)
-to see the XML produced for this test run.
+result of the test run.

@@ -267,42 +267,55 @@
  * 534	Add classname and methodname to test result xml
  * 541	Console help doesn't indicate defaults
 
-<h4>General - Alpha 5</h4>
+####General - Alpha 5
 
-<ul>
-<li>A Windows installer is now included in the release packages.
-</ul>
+ * A Windows installer is now included in the release packages.
  
-<h4>Framework - Alpha 5</h4>
+####Framework - Alpha 5
 
-<ul>
-<li>TestCaseAttribute now allows arguments with default values to be omitted. Additionaly, it accepts IncludePlatform and ExcludePlatform properties to specify the platforms on which the test case should be run.
-<li>TestFixture and TestCase attributes now enforce the requirement that a reason needs to be provided when ignoring a test.
-<li>SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods may now be async.
-<li>String arguments over 20 characters in length are truncated when used as part of a test name.
-</ul>
+ * TestCaseAttribute now allows arguments with default values to be omitted. Additionaly, it accepts IncludePlatform and ExcludePlatform properties to specify the platforms on which the test case should be run.
+ * TestFixture and TestCase attributes now enforce the requirement that a reason needs to be provided when ignoring a test.
+ * SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods may now be async.
+ * String arguments over 20 characters in length are truncated when used as part of a test name.
 
-<h4>Engine - Alpha 5</h4>
+####Framework - Alpha 4
 
-<ul>
-<li>The engine is now extensible using Mono.Addins. In this release, extension points are provided for FrameworkDrivers, ProjectLoaders and OutputWriters. The following addins are bundled as a part of NUnit:
-  <ul>
-  <li>A FrameworkDriver that allows running NUnit V2 tests under NUnit 3.0.
-  <li>ProjectLoaders for NUnit and Visual Studio projects.
-  <li>An OutputWriter that creates XML output in NUnit V2 format.
-  </ul>
-<li>DomainUsage now defaults to Multiple if not specified by the runner
-</ul>
+ * ApartmentAttribute has been added, replacing STAAttribute and MTAAttribute.
+ * Unnecessary overloads of Assert.That and Assume.That have been removed.
+ * Multiple SetUpFixtures may be specified in a single namespace.
+ * The Pairwise strategy test case generation algorithm has been improved.
 
-<h4>Console - Alpha 5</h4>
+####Engine - Alpha 5
 
-<ul>
-<li>New options supported:
-  <ul>
-  <li>--testlist provides a list of tests to run in a file
-  <li>--stoponerror indicates that the run should terminate when any test fails.
-  </ul>
-</ul>
+ * The engine is now extensible using Mono.Addins. In this release, extension points are provided for FrameworkDrivers, ProjectLoaders and OutputWriters. The following addins are bundled as a part of NUnit:
+   * A FrameworkDriver that allows running NUnit V2 tests under NUnit 3.0.
+   * ProjectLoaders for NUnit and Visual Studio projects.
+   * An OutputWriter that creates XML output in NUnit V2 format.
+ * DomainUsage now defaults to Multiple if not specified by the runner
+
+####Engine - Alpha 4
+
+ * A driver is now included, which allows running NUnit 2.x tests under NUnit 3.0.
+ * The engine can now load and run tests specified in a number of project formats:
+    * NUnit (.nunit)
+    * Visual Studio C# projects (.csproj)
+    * Visual Studio F# projects (.vjsproj)
+    * Visual Studio Visual Basic projects (.vbproj)
+    * Visual Studio solutions (.sln)
+    * Legacy C++ and Visual JScript projects (.csproj and .vjsproj) are also supported
+    * Support for the current C++ format (.csxproj) is not yet available
+ * Creation of output files like TestResult.xml in various formats is now a
+   service of the engine, available to any runner.
+
+####Console - Alpha 5
+
+ * New options supported:
+   * --testlist provides a list of tests to run in a file
+   * --stoponerror indicates that the run should terminate when any test fails.
+
+####Console - Alpha 4
+
+ * The command-line may now include any number of assemblies and/or supported projects.
 
 <h4>Issues Resolved - Alpha 5</h4>
 
@@ -324,39 +337,6 @@
 <li>459  Remove the Mixed Platforms build configuration.
 <li>468  Change default domain usage to multiple.
 <li>469  Truncate string arguments in test names in order to limit the length.
-</ul>
-
-<h4>Framework - Alpha 4</h4>
-
-<ul>
-<li>ApartmentAttribute has been added, replacing STAAttribute and MTAAttribute.
-<li>Unnecessary overloads of Assert.That and Assume.That have been removed.
-<li>Multiple SetUpFixtures may be specified in a single namespace.
-<li>The Pairwise strategy test case generation algorithm has been improved.
-</ul>
-
-<h4>Engine - Alpha 4</h4>
-
-<ul>
-<li>A driver is now included, which allows running NUnit 2.x tests under NUnit 3.0.
-<li>The engine can now load and run tests specified in a number of project formats:
-  <ul>
-   <li>NUnit (.nunit)
-   <li>Visual Studio C# projects (.csproj)
-   <li>Visual Studio F# projects (.vjsproj)
-   <li>Visual Studio Visual Basic projects (.vbproj)
-   <li>Visual Studio solutions (.sln)
-   <li>Legacy C++ and Visual JScript projects (.csproj and .vjsproj) are also supported
-   <li>Support for the current C++ format (.csxproj) is not yet available
-  </ul>
-<li>Creation of output files like TestResult.xml in various formats is now a
-   service of the engine, available to any runner.
-</ul>
-
-<h4>Console - Alpha 4</h4>
-
-<ul>
-<li>The command-line may now include any number of assemblies and/or supported projects.
 </ul>
 
 <h4>Issues Resolved - Alpha 4</h4>

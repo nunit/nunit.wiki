@@ -1,25 +1,23 @@
-###NUnit 3.0.0 Beta 5 - October 16, 2015
-
-####Framework
+####Framework - Beta 5
 
  * Parameterized test cases now support nullable arguments.
  * The NUnit framework may now be built for the .NET Core framework. Note that this is only available through building the source code. A binary will be available in the next release.
 
-####Engine
+####Engine - Beta 5
 
  * The engine now runs multiple test assemblies in parallel by default
  * The output XML now includes more information about the test run, including the text of the command used, any engine settings and the filter used to select tests.
  * Extensions may now specify data in an identifying attribute, for use by the engine in deciding whether to load that extension.
 
 
-####Console Runner
+####Console Runner - Beta 5
 
  * The console now displays all settings used by the engine to run tests as well as the filter used to select tests.
  * The console runner accepts a new option --maxagents. If multiple assemblies are run in separate processes, this value may be used to limit the number that are executed simultaneously in parallel.
  * The console runner no longer accepts the --include and --exclude options. Instead, the new --where option provides a more general way to express which tests will be executed, such as --where "cat==Fast && Priority==High". See the docs for details of the syntax.
  * The new --debug option causes NUnit to break in the debugger immediately before tests are run. This simplifies debugging, especially when the test is run in a separate process.
 
-####Issues Resolved
+####Issues Resolved - Beta 5
 
  *  41	Check for zeroes in Assert messages
  * 254	Finalize XML format for test results
@@ -63,20 +61,18 @@
  * 894	Give nunit.engine and nunit.engine.api assemblies strong names
  * 896	NUnit 3.0 console runner not placing test result xml in --work directory
 
-###NUnit 3.0.0 Beta 4 - August 25, 2015
-
-####Framework
+####Framework - Beta 4
 
  * A new RetryAttribute allows retrying of failing tests.
  * New SupersetConstraint and Is.SupersetOf syntax complement SubsetConstraint.
  * Tests skipped due to ExplicitAttribute are now reported as skipped.
 
-####Engine
+####Engine - Beta 4
 
  * We now use Cecil to examine assemblies prior to loading them.
  * Extensions are no longer based on Mono.Addins but use our own extension framework.
 
-####Issues Resolved
+####Issues Resolved - Beta 4
 
  * 125 3rd-party dependencies should be downloaded on demand
  * 283 What should we do when a user extension does something bad?
@@ -101,9 +97,7 @@
  * 780 Teamcity fix
  * 782 No sources for 2.6.4
 
-###NUnit 3.0.0 Beta 3 - July 15, 2015
-
-####Framework
+####Framework - Beta 3
 
  * The RangeAttribute has been extended to support more data types including 
    uint, long and ulong
@@ -124,16 +118,16 @@
  * Significant improvements have been made in how NUnit deduces the type arguments of 
    generic methods based on the arguments provided.
  
-####Engine
+####Engine - Beta 3
 
  * If the target framework is not specified, test assemblies that are compiled
    to target .NET 4.5 will no longer run in .NET 4.0 compatibility mode 
    
-####Console
+####Console - Beta 3
  
  * If the console is run without arguments, it will now display help
 
-####Issues Resolved
+####Issues Resolved - Beta 3
 
  *  47 Extensions to RangeAttribute
  * 237 System.Uri .ctor works not properly under Nunit
@@ -163,9 +157,7 @@
  * 724 Adds support for Nullable<bool> to Assert.IsTrue and Assert.IsFalse
  * 734 Console without parameters doesn't show help
 
-###NUnit 3.0.0 Beta 2 - May 12, 2015
-
-####Framework
+####Framework - Beta 2
 
  * The Compact Framework version of the framework is now packaged separately
    and will be distributed as a ZIP file and as a NuGet package.
@@ -179,14 +171,14 @@
    have now been made internal. Additional classes will be made internal
    for the final 3.0 release.
 
-####Engine
+####Engine - Beta 2
 
  * Added a core engine which is a non-extensible, minimal engine for use by 
    devices and similar situations where reduced functionality is compensated 
    for by reduced size and simplicity of usage. See
    https://github.com/nunit/dev/wiki/Core-Engine for more information.
 
-####Issues Resolved
+####Issues Resolved - Beta 2
 
  *  22  Add OSArchitecture Attribute to Environment node in result xml
  *  24  Assert on Dictionary Content
@@ -227,13 +219,11 @@
  * 631  Separate packaging for the compact framework
  * 646  ConfigurationManager.AppSettings Params Return Null under Beta 1
 
-###NUnit 3.0.0 Beta 1 - March 25, 2015
-
-####General
+####General - Beta 1
 
  * There is now a master windows installer for the framework, engine and console runner.
 
-####Framework
+####Framework - Beta 1
 
  * We no longer create a separate framework build for .NET 3.5. The 2.0 and 3.5 builds were essentially the same, so the former should now be used under both runtimes.
  * A new Constraint, <b>DictionaryContainsKeyConstraint</b>, may be used to test that a specified key is present in a dictionary.
@@ -242,16 +232,16 @@
  * The class and method names of each test are included in the output xml where applicable.
  * String arguments used in test case names are now truncated to 40 rather than 20 characters.
 
-####Engine
+####Engine - Beta 1
 
  * The engine API has now been finalized. It permits specifying a minimum version of the engine that a runner is able to use. The best installed version of the engine will be loaded. Third-party runners may override the selection process by including a copy of the engine in their installation directory and specifying that it must be used.
  * The V2 framework driver now uses the event listener and test listener passed to it by the runner. This corrects several outstanding issues  caused by events not being received and allows selecting V2 tests to  be run from the command-line, in the same way that V3 tests are selected.
 
-####Console
+####Console - Beta 1
 
  * The console now defaults to not using shadowcopy. There is a new option **--shadowcopy** to turn it on if needed.
 
-####Issues Resolved
+####Issues Resolved - Beta 1
 
  * 224	Silverlight Support
  * 318	TestActionAttribute: Retrieving the TestFixture
@@ -278,15 +268,13 @@
  * 534	Add classname and methodname to test result xml
  * 541	Console help doesn't indicate defaults
 
-<h3>NUnit 3.0.0 Alpha 5 - January 30, 2015</h3>
-
-<h4>General</h4>
+<h4>General - Alpha 5</h4>
 
 <ul>
 <li>A Windows installer is now included in the release packages.
 </ul>
  
-<h4>Framework</h4>
+<h4>Framework - Alpha 5</h4>
 
 <ul>
 <li>TestCaseAttribute now allows arguments with default values to be omitted. Additionaly, it accepts IncludePlatform and ExcludePlatform properties to specify the platforms on which the test case should be run.
@@ -295,7 +283,7 @@
 <li>String arguments over 20 characters in length are truncated when used as part of a test name.
 </ul>
 
-<h4>Engine</h4>
+<h4>Engine - Alpha 5</h4>
 
 <ul>
 <li>The engine is now extensible using Mono.Addins. In this release, extension points are provided for FrameworkDrivers, ProjectLoaders and OutputWriters. The following addins are bundled as a part of NUnit:
@@ -307,7 +295,7 @@
 <li>DomainUsage now defaults to Multiple if not specified by the runner
 </ul>
 
-<h4>Console</h4>
+<h4>Console - Alpha 5</h4>
 
 <ul>
 <li>New options supported:
@@ -317,7 +305,7 @@
   </ul>
 </ul>
 
-<h4>Issues Resolved</h4>
+<h4>Issues Resolved - Alpha 5</h4>
 
 <ul>
 <li>20 TestCaseAttribute needs Platform property.
@@ -339,9 +327,7 @@
 <li>469  Truncate string arguments in test names in order to limit the length.
 </ul>
 
-<h3>NUnit 3.0.0 Alpha 4 - December 30, 2014</h3>
-
-<h4>Framework</h4>
+<h4>Framework - Alpha 4</h4>
 
 <ul>
 <li>ApartmentAttribute has been added, replacing STAAttribute and MTAAttribute.
@@ -350,7 +336,7 @@
 <li>The Pairwise strategy test case generation algorithm has been improved.
 </ul>
 
-<h4>Engine</h4>
+<h4>Engine - Alpha 4</h4>
 
 <ul>
 <li>A driver is now included, which allows running NUnit 2.x tests under NUnit 3.0.
@@ -368,13 +354,13 @@
    service of the engine, available to any runner.
 </ul>
 
-<h4>Console</h4>
+<h4>Console - Alpha 4</h4>
 
 <ul>
 <li>The command-line may now include any number of assemblies and/or supported projects.
 </ul>
 
-<h4>Issues Resolved</h4>
+<h4>Issues Resolved - Alpha 4</h4>
 
 <ul>
 <li>37	Multiple SetUpFixtures should be permitted on same namespace
@@ -399,15 +385,13 @@
 <li>420	Create Settings file in proper location
 </ul>
 
-<h3>NUnit 3.0.0 Alpha 3 - November 29, 2014</h3>
-
-<h4>Breaking Changes</h4>
+<h4>Breaking Changes - Alpha 3</h4>
 
 <ul>
 <li>NUnitLite tests must reference both the nunit.framework and nunitlite assemblies.
 </ul>
 
-<h4>Framework</h4>
+<h4>Framework - Alpha 3</h4>
 
 <ul>
 <li>The NUnit and NUnitLite frameworks have now been merged. There is no longer any distinction
@@ -424,7 +408,7 @@
   </ul>
 </ul>
 
-<h4>Engine</h4>
+<h4>Engine - Alpha 3</h4>
 
 <ul>
 <li>The logic of runtime selection has now changed so that each assembly runs by default
@@ -433,7 +417,7 @@
    depending on the platform specified for the test assembly. 
 </ul>
 
-<h4>Console</h4>
+<h4>Console - Alpha 3</h4>
 
 <ul>
 <li>The console runner now runs tests in a separate process per assembly by default. They may
@@ -445,7 +429,7 @@
 <li>The -teamcity option is now supported.
 </ul>
 
-<h4>Issues Resolved</h4>
+<h4>Issues Resolved - Alpha 3</h4>
 
 <ul>
  <li>12   Compact framework should support generic methods
@@ -478,9 +462,7 @@
  <li>386  Console Output Improvements
 </ul>
 
-<h3>NUnit 3.0.0 Alpha 2 - November 2, 2014</h3>
-
-<h4>Breaking Changes</h4>
+<h4>Breaking Changes - Alpha 2</h4>
 
 <ul>
  <li>The console runner no longer displays test results in the debugger.
@@ -488,7 +470,7 @@
  <li>All addin support has been removed from the framework. Documentation of NUnit 3.0 extensibility features will be published in time for the beta release. In the interim, please ask for support on the nunit-discuss list.
 </ul>
 
-<h4>General</h4>
+<h4>General - Alpha 2</h4>
 
 <ul>
  <li>A separate solution has been created for Linux
@@ -496,7 +478,7 @@
  <li>The compact framework 3.5 build is now working and will be supported in future releases.
 </ul>
 
-<h4>New Features</h4>
+<h4>New Features - Alpha 2</h4>
 
 <ul>
  <li>The console runner now automatically detects 32- versus 64-bit test assemblies.
@@ -508,7 +490,7 @@
  <li>The console runner refuses to run tests build with older versions of NUnit. A plugin will be available to run older tests in the future.
 </ul>
 
-<h4>Issues Resolved</h4>
+<h4>Issues Resolved - Alpha 2</h4>
 
 <ul>
  <li>222	Color console for NUnitLite
@@ -535,23 +517,21 @@
  <li>322	Remove Stopwatch tests where they test the real .NET Stopwatch
 </ul>
 
-<h3>NUnit 3.0.0 Alpha 1 - September 22, 2014</h3>
-
-<h4>Breaking Changes</h4>
+<h4>Breaking Changes - Alpha 1</h4>
 
 <ul>
  <li>Legacy suites are no longer supported
  <li>Assert.NullOrEmpty is no longer supported (Use Is.Null.Or.Empty)
 </ul>
 
-<h4>General</h4>
+<h4>General - Alpha 1</h4>
 
 <ul>
  <li>MsBuild is now used for the build rather than NAnt
  <li>The framework test harness has been removed now that nunit-console is at a point where it can run the tests.
 </ul>
 
-<h4>New Features</h4>
+<h4>New Features - Alpha 1</h4>
 
 <ul>
  <li>Action Attributes have been added with the same features as in NUnit 2.6.3.
@@ -560,7 +540,7 @@
  <li>Does prefix operator supplies several added constraints.
 </ul>
 
-<h4>Issues Resolved</h4>
+<h4>Issues Resolved - Alpha 1</h4>
 <ul>
  <li>6	Log4net not working with NUnit
  <li>13	Standardize commandline options for nunitlite runner
@@ -599,16 +579,14 @@
  <li>38	Confusing Excluded categories output
 </ul>
 
-<h3>NUnit 2.9.7 - August 8, 2014</h3>
-
-<h4>Breaking Changes</h4>
+<h4>Breaking Changes - 2.9.7</h4>
 
 <ul>
   <li>NUnit no longer supports void async test methods. You should use a Task return Type instead.
   <li>The ExpectedExceptionAttribute is no longer supported. Use Assert.Throws() or Assert.That(..., Throws) instead for a more precise specification of where the exception is expected to be thrown.
 </ul>
 
-<h4>New Features</h4>
+<h4>New Features - 2.9.7</h4>
 
 <ul>
   <li>Parallel test execution is supported down to the Fixture level. Use ParallelizableAttribute to indicate types that may be run in parallel.
@@ -623,7 +601,7 @@
   <li>The XML output now includes a start and end time for each test.
 </ul>
 
-<h4>Issues Resolved</h4>
+<h4>Issues Resolved - 2.9.7</h4>
 
 <ul>
   <li>8    [SetUpFixture] is not working as expected
@@ -660,9 +638,7 @@
   <li>161  Update API to support stopping an ongoing test run
 </ul>
 
-<h3>NUnit 2.9.6 - October 4, 2013</h3>
-
-<h4>Main Features</h4>
+<h4>Main Features - 2.9.6</h4>
 
 <ul>
   <li>Separate projects for nunit-console and nunit.engine
@@ -673,7 +649,7 @@
   <li>Solutions and projects now use VS2012 (except for Compact framework)
 </ul>
  
-<h4>Bug Fixes</h4>
+<h4>Bug Fixes - 2.9.6</h4>
 
 <ul>
   <li>463470 	We should encapsulate references to pre-2.0 collections
@@ -750,9 +726,7 @@
   <li>1225542 	Standardize commandline options for test harness
 </ul>
 	
-<h3>NUnit 2.9.5 - July 30, 2010</h3>
-
-<h4>Bug Fixes</h4>
+<h4>Bug Fixes - 2.9.5</h4>
 
 <ul>
   <li>483836 	Allow non-public test fixtures consistently
@@ -772,9 +746,7 @@
   <li>608875 	NUnit Equality Comparer incorrectly defines equality for Dictionary objects
 </ul>
 	
-<h3>NUnit 2.9.4 - May 4, 2010</h3>
-
-<h4>Bug Fixes</h4>
+<h4>Bug Fixes - 2.9.4</h4>
 
 <ul>
   <li>419411 	Fixture With No Tests Shows as Non-Runnable
@@ -794,9 +766,7 @@
   <li>563532 	DatapointsAttribute should be allowed on properties and methods
 </ul>
 	 
-<h3>NUnit 2.9.3 - October 26, 2009</h3>
-
-<h4>Main Features</h4>
+<h4>Main Features - 2.9.3</h4>
  
 <ul>
   <li>Created new API for controlling framework
@@ -805,16 +775,14 @@
   <li>New adhoc runner for testing the framework
 </ul>
 
-<h4>Bug Fixes</h4>
+<h4>Bug Fixes - 2.9.3</h4>
 
 <ul>
   <li>432805 	Some Framework Tests don't run on Linux
   <li>440109 	Full Framework does not support "Contains"
 </ul>
 
-<h3>NUnit 2.9.2 - September 19, 2009</h3>
-
-<h4>Main Features</h4>
+<h4>Main Features - 2.9.2</h4>
 
 <ul>
   <li>NUnitLite code is now merged with NUnit
@@ -822,7 +790,7 @@
   <li>Added Compact framework builds
 </ul>
  
-<h4>Bug Fixes</h4>
+<h4>Bug Fixes - 2.9.2</h4>
 
 <ul>
   <li>430100 	Assert.Catch<T> should return T
@@ -830,9 +798,7 @@
   <li>432573 	Mono test should be at runtime
 </ul>
 
-<h3>NUnit 2.9.1 - August 27, 2009</h3>
-
-<h4>Main Features</h4>
+<h4>Main Features - 2.9.1</h4>
 
 <ul>
   <li>Created a separate project for the framework and framework tests
@@ -840,7 +806,7 @@
   <li>Created Windows installer for the framework
 </ul>
 
-<h4>Bug Fixes</h4>
+<h4>Bug Fixes - 2.9.1</h4>
 
 <ul>
   <li>400502 	NUnitEqualityComparer.StreamsE­qual fails for same stream
@@ -855,7 +821,7 @@
 <h3>Earlier Releases</h3>
 
 <ul>
-<li>Release Notes for <a href="http://www.nunit.org/?p=releaseNotes&r=2.6.3">NUnit 2.6 through 2.6.3</a>
+<li>Release Notes for <a href="http://www.nunit.org/?p=releaseNotes&r=2.6.4">NUnit 2.6 through 2.6.4</a>
 <li>Release Notes for <a href="http://www.nunit.org/?p=releaseNotes&r=2.5.10">NUnit 2.5 through 2.5.10</a>
 <li>Release Notes for <a href="http://www.nunit.org/?p=releaseNotes&r=2.4.8">NUnit 2.4 through 2.4.8</a>
 <li>Release Notes for <a href="http://www.nunit.org/?p=releaseNotes&r=2.2.10">NUnit 2.0 through 2.2.10</a>

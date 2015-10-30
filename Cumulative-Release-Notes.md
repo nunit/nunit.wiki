@@ -1,7 +1,61 @@
+####General - Beta 1
+
+ * There is now a master windows installer for the framework, engine and console runner.
+
 ####Framework - Beta 5
 
  * Parameterized test cases now support nullable arguments.
  * The NUnit framework may now be built for the .NET Core framework. Note that this is only available through building the source code. A binary will be available in the next release.
+
+####Framework - Beta 4
+
+ * A new RetryAttribute allows retrying of failing tests.
+ * New SupersetConstraint and Is.SupersetOf syntax complement SubsetConstraint.
+ * Tests skipped due to ExplicitAttribute are now reported as skipped.
+
+####Framework - Beta 3
+
+ * The RangeAttribute has been extended to support more data types including 
+   uint, long and ulong
+ * Added platform support for Windows 10 and fixed issues with Windows 8 and
+   8.1 support
+ * Added async support to the portable version of NUnit Framework
+ * The named members of the TestCaseSource and ValueSource attributes must now be
+   static.
+ * RandomAttribute has been extended to add support for new data types including 
+   uint, long, ulong, short, ushort, float, byte and sbyte
+ * TestContext.Random has also been extended to add support for new data types including 
+   uint, long, ulong, short, ushort, float, byte, sbyte and decimal
+ * Removed the dependency on Microsoft.Bcl.Async from the NUnit Framework assembly
+   targeting .NET 4.0. If you want to write async tests in .NET 4.0, you will need
+   to reference the NuGet package yourself.
+ * Added a new TestFixtureSource attribute which is the equivalent to TestCaseSource
+   but provides for instantiation of fixtures.
+ * Significant improvements have been made in how NUnit deduces the type arguments of 
+   generic methods based on the arguments provided.
+ 
+####Framework - Beta 2
+
+ * The Compact Framework version of the framework is now packaged separately
+   and will be distributed as a ZIP file and as a NuGet package.
+ * The NUnit 2.x RepeatAttribute was added back into the framework.
+ * Added Throws.ArgumentNullException
+ * Added GetString methods to NUnit.Framework.Internal.RandomGenerator to 
+   create repeatable random strings for testing
+ * When checking the equality of DateTimeOffset, you can now use the 
+   WithSameOffset modifier
+ * Some classes intended for internal usage that were public for testing
+   have now been made internal. Additional classes will be made internal
+   for the final 3.0 release.
+
+####Framework - Beta 1
+
+ * We no longer create a separate framework build for .NET 3.5. The 2.0 and 3.5 builds were essentially the same, so the former should now be used under both runtimes.
+ * A new Constraint, <b>DictionaryContainsKeyConstraint</b>, may be used to test that a specified key is present in a dictionary.
+ * <b>LevelOfParallelizationAttribute</b> has been renamed to <b>LevelOfParallelismAttribute</b>.
+ * The Silverlight runner now displays output in color and includes any text output created by the tests.
+ * The class and method names of each test are included in the output xml where applicable.
+ * String arguments used in test case names are now truncated to 40 rather than 20 characters.
 
 ####Engine - Beta 5
 
@@ -9,6 +63,27 @@
  * The output XML now includes more information about the test run, including the text of the command used, any engine settings and the filter used to select tests.
  * Extensions may now specify data in an identifying attribute, for use by the engine in deciding whether to load that extension.
 
+####Engine - Beta 4
+
+ * We now use Cecil to examine assemblies prior to loading them.
+ * Extensions are no longer based on Mono.Addins but use our own extension framework.
+
+####Engine - Beta 3
+
+ * If the target framework is not specified, test assemblies that are compiled
+   to target .NET 4.5 will no longer run in .NET 4.0 compatibility mode 
+   
+####Engine - Beta 2
+
+ * Added a core engine which is a non-extensible, minimal engine for use by 
+   devices and similar situations where reduced functionality is compensated 
+   for by reduced size and simplicity of usage. See
+   https://github.com/nunit/dev/wiki/Core-Engine for more information.
+
+####Engine - Beta 1
+
+ * The engine API has now been finalized. It permits specifying a minimum version of the engine that a runner is able to use. The best installed version of the engine will be loaded. Third-party runners may override the selection process by including a copy of the engine in their installation directory and specifying that it must be used.
+ * The V2 framework driver now uses the event listener and test listener passed to it by the runner. This corrects several outstanding issues  caused by events not being received and allows selecting V2 tests to  be run from the command-line, in the same way that V3 tests are selected.
 
 ####Console Runner - Beta 5
 
@@ -16,6 +91,14 @@
  * The console runner accepts a new option --maxagents. If multiple assemblies are run in separate processes, this value may be used to limit the number that are executed simultaneously in parallel.
  * The console runner no longer accepts the --include and --exclude options. Instead, the new --where option provides a more general way to express which tests will be executed, such as --where "cat==Fast && Priority==High". See the docs for details of the syntax.
  * The new --debug option causes NUnit to break in the debugger immediately before tests are run. This simplifies debugging, especially when the test is run in a separate process.
+
+####Console - Beta 3
+ 
+ * If the console is run without arguments, it will now display help
+
+####Console - Beta 1
+
+ * The console now defaults to not using shadowcopy. There is a new option **--shadowcopy** to turn it on if needed.
 
 ####Issues Resolved - Beta 5
 
@@ -61,17 +144,6 @@
  * 894	Give nunit.engine and nunit.engine.api assemblies strong names
  * 896	NUnit 3.0 console runner not placing test result xml in --work directory
 
-####Framework - Beta 4
-
- * A new RetryAttribute allows retrying of failing tests.
- * New SupersetConstraint and Is.SupersetOf syntax complement SubsetConstraint.
- * Tests skipped due to ExplicitAttribute are now reported as skipped.
-
-####Engine - Beta 4
-
- * We now use Cecil to examine assemblies prior to loading them.
- * Extensions are no longer based on Mono.Addins but use our own extension framework.
-
 ####Issues Resolved - Beta 4
 
  * 125 3rd-party dependencies should be downloaded on demand
@@ -96,36 +168,6 @@
  * 778 Build and build.cmd scripts invoke nuget.exe improperly
  * 780 Teamcity fix
  * 782 No sources for 2.6.4
-
-####Framework - Beta 3
-
- * The RangeAttribute has been extended to support more data types including 
-   uint, long and ulong
- * Added platform support for Windows 10 and fixed issues with Windows 8 and
-   8.1 support
- * Added async support to the portable version of NUnit Framework
- * The named members of the TestCaseSource and ValueSource attributes must now be
-   static.
- * RandomAttribute has been extended to add support for new data types including 
-   uint, long, ulong, short, ushort, float, byte and sbyte
- * TestContext.Random has also been extended to add support for new data types including 
-   uint, long, ulong, short, ushort, float, byte, sbyte and decimal
- * Removed the dependency on Microsoft.Bcl.Async from the NUnit Framework assembly
-   targeting .NET 4.0. If you want to write async tests in .NET 4.0, you will need
-   to reference the NuGet package yourself.
- * Added a new TestFixtureSource attribute which is the equivalent to TestCaseSource
-   but provides for instantiation of fixtures.
- * Significant improvements have been made in how NUnit deduces the type arguments of 
-   generic methods based on the arguments provided.
- 
-####Engine - Beta 3
-
- * If the target framework is not specified, test assemblies that are compiled
-   to target .NET 4.5 will no longer run in .NET 4.0 compatibility mode 
-   
-####Console - Beta 3
- 
- * If the console is run without arguments, it will now display help
 
 ####Issues Resolved - Beta 3
 
@@ -156,27 +198,6 @@
  * 723 Does nunit.nuspec require dependency on Microsoft.Bcl.Async? 
  * 724 Adds support for Nullable<bool> to Assert.IsTrue and Assert.IsFalse
  * 734 Console without parameters doesn't show help
-
-####Framework - Beta 2
-
- * The Compact Framework version of the framework is now packaged separately
-   and will be distributed as a ZIP file and as a NuGet package.
- * The NUnit 2.x RepeatAttribute was added back into the framework.
- * Added Throws.ArgumentNullException
- * Added GetString methods to NUnit.Framework.Internal.RandomGenerator to 
-   create repeatable random strings for testing
- * When checking the equality of DateTimeOffset, you can now use the 
-   WithSameOffset modifier
- * Some classes intended for internal usage that were public for testing
-   have now been made internal. Additional classes will be made internal
-   for the final 3.0 release.
-
-####Engine - Beta 2
-
- * Added a core engine which is a non-extensible, minimal engine for use by 
-   devices and similar situations where reduced functionality is compensated 
-   for by reduced size and simplicity of usage. See
-   https://github.com/nunit/dev/wiki/Core-Engine for more information.
 
 ####Issues Resolved - Beta 2
 
@@ -218,28 +239,6 @@
  * 628  Modify IService interface and simplify ServiceContext
  * 631  Separate packaging for the compact framework
  * 646  ConfigurationManager.AppSettings Params Return Null under Beta 1
-
-####General - Beta 1
-
- * There is now a master windows installer for the framework, engine and console runner.
-
-####Framework - Beta 1
-
- * We no longer create a separate framework build for .NET 3.5. The 2.0 and 3.5 builds were essentially the same, so the former should now be used under both runtimes.
- * A new Constraint, <b>DictionaryContainsKeyConstraint</b>, may be used to test that a specified key is present in a dictionary.
- * <b>LevelOfParallelizationAttribute</b> has been renamed to <b>LevelOfParallelismAttribute</b>.
- * The Silverlight runner now displays output in color and includes any text output created by the tests.
- * The class and method names of each test are included in the output xml where applicable.
- * String arguments used in test case names are now truncated to 40 rather than 20 characters.
-
-####Engine - Beta 1
-
- * The engine API has now been finalized. It permits specifying a minimum version of the engine that a runner is able to use. The best installed version of the engine will be loaded. Third-party runners may override the selection process by including a copy of the engine in their installation directory and specifying that it must be used.
- * The V2 framework driver now uses the event listener and test listener passed to it by the runner. This corrects several outstanding issues  caused by events not being received and allows selecting V2 tests to  be run from the command-line, in the same way that V3 tests are selected.
-
-####Console - Beta 1
-
- * The console now defaults to not using shadowcopy. There is a new option **--shadowcopy** to turn it on if needed.
 
 ####Issues Resolved - Beta 1
 
@@ -601,6 +600,42 @@
   <li>The XML output now includes a start and end time for each test.
 </ul>
 
+<h4>Main Features - 2.9.6</h4>
+
+<ul>
+  <li>Separate projects for nunit-console and nunit.engine
+  <li>New builds for .NET 4.5 and Silverlight
+  <li>TestContext is now supported and includes an additional property, <b>Random</b>, which may be used to generate repeatable random values for use in a test.
+  <li>The external framework API is now stable; internal interfaces are separate from API
+  <li>Tests may be run in parallel on separate threads
+  <li>Solutions and projects now use VS2012 (except for Compact framework)
+</ul>
+ 
+<h4>Main Features - 2.9.3</h4>
+ 
+<ul>
+  <li>Created new API for controlling framework
+  <li>New builds for .Net 3.5 and 4.0, compact framework 3.5
+  <li>Support for old style tests has been removed
+  <li>New adhoc runner for testing the framework
+</ul>
+
+<h4>Main Features - 2.9.2</h4>
+
+<ul>
+  <li>NUnitLite code is now merged with NUnit
+  <li>Added NUnitLite runner to the framework code
+  <li>Added Compact framework builds
+</ul>
+ 
+<h4>Main Features - 2.9.1</h4>
+
+<ul>
+  <li>Created a separate project for the framework and framework tests
+  <li>Changed license to MIT / X11
+  <li>Created Windows installer for the framework
+</ul>
+
 <h4>Issues Resolved - 2.9.7</h4>
 
 <ul>
@@ -638,17 +673,6 @@
   <li>161  Update API to support stopping an ongoing test run
 </ul>
 
-<h4>Main Features - 2.9.6</h4>
-
-<ul>
-  <li>Separate projects for nunit-console and nunit.engine
-  <li>New builds for .NET 4.5 and Silverlight
-  <li>TestContext is now supported and includes an additional property, <b>Random</b>, which may be used to generate repeatable random values for use in a test.
-  <li>The external framework API is now stable; internal interfaces are separate from API
-  <li>Tests may be run in parallel on separate threads
-  <li>Solutions and projects now use VS2012 (except for Compact framework)
-</ul>
- 
 <h4>Bug Fixes - 2.9.6</h4>
 
 <ul>
@@ -766,15 +790,6 @@
   <li>563532 	DatapointsAttribute should be allowed on properties and methods
 </ul>
 	 
-<h4>Main Features - 2.9.3</h4>
- 
-<ul>
-  <li>Created new API for controlling framework
-  <li>New builds for .Net 3.5 and 4.0, compact framework 3.5
-  <li>Support for old style tests has been removed
-  <li>New adhoc runner for testing the framework
-</ul>
-
 <h4>Bug Fixes - 2.9.3</h4>
 
 <ul>
@@ -782,28 +797,12 @@
   <li>440109 	Full Framework does not support "Contains"
 </ul>
 
-<h4>Main Features - 2.9.2</h4>
-
-<ul>
-  <li>NUnitLite code is now merged with NUnit
-  <li>Added NUnitLite runner to the framework code
-  <li>Added Compact framework builds
-</ul>
- 
 <h4>Bug Fixes - 2.9.2</h4>
 
 <ul>
   <li>430100 	Assert.Catch<T> should return T
   <li>432566 	NUnitLite shows empty string as argument
   <li>432573 	Mono test should be at runtime
-</ul>
-
-<h4>Main Features - 2.9.1</h4>
-
-<ul>
-  <li>Created a separate project for the framework and framework tests
-  <li>Changed license to MIT / X11
-  <li>Created Windows installer for the framework
 </ul>
 
 <h4>Bug Fixes - 2.9.1</h4>

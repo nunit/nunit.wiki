@@ -1,5 +1,8 @@
+###UNDER CONSTRUCTION
+
 ##General
 
+  * Changed license to MIT / X11
   * MsBuild is now used for the build rather than NAnt
 
 ##Framework
@@ -95,16 +98,55 @@
 
   * The NUnitLite compact framework 2.0 build has been removed.
   * All addin support has been removed from the framework. Documentation of NUnit 3.0 extensibility features will be published in time for the beta release. In the interim, please ask for support on the nunit-discuss list.
+  * ActionAttributes now allow specification of multiple targets on the attribute as designed. This didn't work in the first alpha.
+  * OneTimeSetUp and OneTimeTearDown failures are now shown on the test report. Individual test failures after OneTimeSetUp failure are no longer shown.
+
 
 ####Alpha 1
 
   * Legacy suites are no longer supported
   * Assert.NullOrEmpty is no longer supported (Use Is.Null.Or.Empty)
+  * Action Attributes have been added with the same features as in NUnit 2.6.3.
+  * TestContext now has a method that allows writing to the XML output.
+  * TestContext.CurrentContext.Result now provides the error message and stack trace during teardown.
+  * Does prefix operator supplies several added constraints.
 
 ####2.9.7
 
    * NUnit no longer supports void async test methods. You should use a Task return Type instead.
    * The ExpectedExceptionAttribute is no longer supported. Use Assert.Throws() or Assert.That(..., Throws) instead for a more precise specification of where the exception is expected to be thrown.
+   * Parallel test execution is supported down to the Fixture level. Use ParallelizableAttribute to indicate types that may be run in parallel.
+   * Async tests are supported for .NET 4.0 if the user has installed support for them.
+   * A new FileExistsConstraint has been added along with FileAssert.Exists and FileAssert.DoesNotExist
+   * ExpectedResult is now supported on simple (non-TestCase) tests.
+   * The Ignore attribute now takes a named parameter Until, which allows specifying a date after which the test is no longer ignored.
+   * The following new values are now recognized by PlatformAttribute: Win7, Win8, Win8.1, Win2012Server, Win2012ServerR2, NT6.1, NT6.2, 32-bit, 64-bit
+   * TimeoutAttribute is now supported under Silverlight
+   * ValuesAttribute may be used without any values on an enum or boolean argument. All possible values are used.
+   * You may now specify a tolerance using Within when testing equality of DateTimeOffset values.
+   * The XML output now includes a start and end time for each test.
+
+####2.9.6
+
+   * Separate projects for nunit-console and nunit.engine
+   * New builds for .NET 4.5 and Silverlight
+   * TestContext is now supported and includes an additional property, <b>Random</b>, which may be used to generate repeatable random values for use in a test.
+   * The external framework API is now stable; internal interfaces are separate from API
+   * Tests may be run in parallel on separate threads
+   * Solutions and projects now use VS2012 (except for Compact framework)
+
+####2.9.4
+
+   * Created new API for controlling framework
+   * New builds for .Net 3.5 and 4.0, compact framework 3.5
+   * Support for old style tests has been removed
+
+####2.9.2
+
+####2.9.1
+
+   * Created a separate project for the framework and framework tests
+   * Created Windows installer for the framework
 
 ##Engine
 
@@ -211,56 +253,16 @@
   * Both nunit-console and NUnitLite now display output in color.
   * The console runner refuses to run tests build with older versions of NUnit. A plugin will be available to run older tests in the future.
 
-##New Features
+##NUnitLite
 
 ####Alpha 2
 
   * The NUnitLite report output has been standardized to match that of nunit-console.
   * The NUnitLite command-line has been standardized to match that of nunit-console where they share the same options.
-  * ActionAttributes now allow specification of multiple targets on the attribute as designed. This didn't work in the first alpha.
-  * OneTimeSetUp and OneTimeTearDown failures are now shown on the test report. Individual test failures after OneTimeSetUp failure are no longer shown.
-
-####Alpha 1
-
-
-  * Action Attributes have been added with the same features as in NUnit 2.6.3.
-  * TestContext now has a method that allows writing to the XML output.
-  * TestContext.CurrentContext.Result now provides the error message and stack trace during teardown.
-  * Does prefix operator supplies several added constraints.
-
-####Through 2.9.7
-
-   * Parallel test execution is supported down to the Fixture level. Use ParallelizableAttribute to indicate types that may be run in parallel.
-   * Async tests are supported for .NET 4.0 if the user has installed support for them.
-   * A new FileExistsConstraint has been added along with FileAssert.Exists and FileAssert.DoesNotExist
-   * ExpectedResult is now supported on simple (non-TestCase) tests.
-   * The Ignore attribute now takes a named parameter Until, which allows specifying a date after which the test is no longer ignored.
-   * The following new values are now recognized by PlatformAttribute: Win7, Win8, Win8.1, Win2012Server, Win2012ServerR2, NT6.1, NT6.2, 32-bit, 64-bit
-   * TimeoutAttribute is now supported under Silverlight
-   * ValuesAttribute may be used without any values on an enum or boolean argument. All possible values are used.
-   * You may now specify a tolerance using Within when testing equality of DateTimeOffset values.
-   * The XML output now includes a start and end time for each test.
-
-   * Separate projects for nunit-console and nunit.engine
-   * New builds for .NET 4.5 and Silverlight
-   * TestContext is now supported and includes an additional property, <b>Random</b>, which may be used to generate repeatable random values for use in a test.
-   * The external framework API is now stable; internal interfaces are separate from API
-   * Tests may be run in parallel on separate threads
-   * Solutions and projects now use VS2012 (except for Compact framework)
-
-   * Created new API for controlling framework
-   * New builds for .Net 3.5 and 4.0, compact framework 3.5
-   * Support for old style tests has been removed
-   * New adhoc runner for testing the framework
 
    * NUnitLite code is now merged with NUnit
    * Added NUnitLite runner to the framework code
    * Added Compact framework builds
-
-   * Created a separate project for the framework and framework tests
-   * Changed license to MIT / X11
-   * Created Windows installer for the framework
-
 
 ##Issues Resolved
 

@@ -7,88 +7,74 @@
 
 ##Framework
 
-####Beta 5
-
- * Parameterized test cases now support nullable arguments.
+###Platforms
  * The NUnit framework may now be built for the .NET Core framework. Note that this is only available through building the source code. A binary will be available in the next release.
-
-####Beta 4
-
- * A new RetryAttribute allows retrying of failing tests.
- * New SupersetConstraint and Is.SupersetOf syntax complement SubsetConstraint.
- * Tests skipped due to ExplicitAttribute are now reported as skipped.
-
-####Beta 3
-
- * The RangeAttribute has been extended to support more data types including 
-   uint, long and ulong
  * Added platform support for Windows 10 and fixed issues with Windows 8 and
    8.1 support
- * Added async support to the portable version of NUnit Framework
- * The named members of the TestCaseSource and ValueSource attributes must now be
-   static.
- * RandomAttribute has been extended to add support for new data types including 
-   uint, long, ulong, short, ushort, float, byte and sbyte
- * TestContext.Random has also been extended to add support for new data types including 
-   uint, long, ulong, short, ushort, float, byte, sbyte and decimal
+ * The Compact Framework version of the framework is now packaged separately
+   and will be distributed as a ZIP file and as a NuGet package.
  * Removed the dependency on Microsoft.Bcl.Async from the NUnit Framework assembly
    targeting .NET 4.0. If you want to write async tests in .NET 4.0, you will need
    to reference the NuGet package yourself.
- * Added a new TestFixtureSource attribute which is the equivalent to TestCaseSource
-   but provides for instantiation of fixtures.
- * Significant improvements have been made in how NUnit deduces the type arguments of 
-   generic methods based on the arguments provided.
- 
-####Beta 2
-
- * The Compact Framework version of the framework is now packaged separately
-   and will be distributed as a ZIP file and as a NuGet package.
- * The NUnit 2.x RepeatAttribute was added back into the framework.
- * Added Throws.ArgumentNullException
- * Added GetString methods to NUnit.Framework.Internal.RandomGenerator to 
-   create repeatable random strings for testing
- * When checking the equality of DateTimeOffset, you can now use the 
-   WithSameOffset modifier
- * Some classes intended for internal usage that were public for testing
-   have now been made internal. Additional classes will be made internal
-   for the final 3.0 release.
-
-####Beta 1
-
+ * Added async support to the portable version of NUnit Framework
  * We no longer create a separate framework build for .NET 3.5. The 2.0 and 3.5 builds were essentially the same, so the former should now be used under both runtimes.
- * A new Constraint, <b>DictionaryContainsKeyConstraint</b>, may be used to test that a specified key is present in a dictionary.
- * <b>LevelOfParallelizationAttribute</b> has been renamed to <b>LevelOfParallelismAttribute</b>.
  * The Silverlight runner now displays output in color and includes any text output created by the tests.
- * The class and method names of each test are included in the output xml where applicable.
- * String arguments used in test case names are now truncated to 40 rather than 20 characters.
-
-####Alpha 5
-
- * TestCaseAttribute now allows arguments with default values to be omitted. Additionaly, it accepts IncludePlatform and ExcludePlatform properties to specify the platforms on which the test case should be run.
- * TestFixture and TestCase attributes now enforce the requirement that a reason needs to be provided when ignoring a test.
- * SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods may now be async.
- * String arguments over 20 characters in length are truncated when used as part of a test name.
-
-####Alpha 4
-
- * ApartmentAttribute has been added, replacing STAAttribute and MTAAttribute.
- * Unnecessary overloads of Assert.That and Assume.That have been removed.
- * Multiple SetUpFixtures may be specified in a single namespace.
- * The Pairwise strategy test case generation algorithm has been improved.
-
-####Alpha 3
-
  * The NUnit and NUnitLite frameworks have now been merged. There is no longer any distinction
    between them in terms of features, although some features are not available on all platforms.
  * The release includes two new framework builds: compact framework 3.5 and portable. The portable
    library is compatible with .NET 4.5, Silverlight 5.0, Windows 8, Windows Phone 8.1,
    Windows Phone Silverlight 8, Mono for Android and MonoTouch.
  * A number of previously unsupported features are available for the Compact Framework:
+  * The NUnitLite compact framework 2.0 build has been removed.
   
      * Generic methods as tests
      * RegexConstraint
      * TimeoutAttribute
      * FileAssert, DirectoryAssert and file-related constraints
+
+###Attributes
+ * A new RetryAttribute allows retrying of failing tests.
+ * Parameterized test cases now support nullable arguments.
+ * Tests skipped due to ExplicitAttribute are now reported as skipped.
+ * The RangeAttribute has been extended to support more data types including 
+   uint, long and ulong
+ * The named members of the TestCaseSource and ValueSource attributes must now be
+   static.
+ * RandomAttribute has been extended to add support for new data types including 
+   uint, long, ulong, short, ushort, float, byte and sbyte
+ * Added a new TestFixtureSource attribute which is the equivalent to TestCaseSource
+   but provides for instantiation of fixtures.
+ * Significant improvements have been made in how NUnit deduces the type arguments of 
+   generic methods based on the arguments provided.
+ * The NUnit 2.x RepeatAttribute was added back into the framework.
+ * <b>LevelOfParallelizationAttribute</b> has been renamed to <b>LevelOfParallelismAttribute</b>.
+ * TestCaseAttribute now allows arguments with default values to be omitted. Additionaly, it accepts IncludePlatform and ExcludePlatform properties to specify the platforms on which the test case should be run.
+ * TestFixture and TestCase attributes now enforce the requirement that a reason needs to be provided when ignoring a test.
+ * SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods may now be async.
+ * ApartmentAttribute has been added, replacing STAAttribute and MTAAttribute.
+ * Multiple SetUpFixtures may be specified in a single namespace.
+
+###Constraints
+ * New SupersetConstraint and Is.SupersetOf syntax complement SubsetConstraint.
+ * Added Throws.ArgumentNullException
+ * When checking the equality of DateTimeOffset, you can now use the 
+   WithSameOffset modifier
+ * A new Constraint, <b>DictionaryContainsKeyConstraint</b>, may be used to test that a specified key is present in a dictionary.
+
+###Other
+
+ * TestContext.Random has also been extended to add support for new data types including 
+   uint, long, ulong, short, ushort, float, byte, sbyte and decimal
+ * Added GetString methods to NUnit.Framework.Internal.RandomGenerator to 
+   create repeatable random strings for testing
+ * Some classes intended for internal usage that were public for testing
+   have now been made internal. Additional classes will be made internal
+   for the final 3.0 release.
+ * The class and method names of each test are included in the output xml where applicable.
+ * String arguments used in test case names are now truncated to 40 rather than 20 characters.
+ * String arguments over 20 characters in length are truncated when used as part of a test name.
+ * Unnecessary overloads of Assert.That and Assume.That have been removed.
+ * The Pairwise strategy test case generation algorithm has been improved.
 
 ####Alpha 3
 
@@ -96,7 +82,6 @@
 
 ####Alpha 2
 
-  * The NUnitLite compact framework 2.0 build has been removed.
   * All addin support has been removed from the framework. Documentation of NUnit 3.0 extensibility features will be published in time for the beta release. In the interim, please ask for support on the nunit-discuss list.
   * ActionAttributes now allow specification of multiple targets on the attribute as designed. This didn't work in the first alpha.
   * OneTimeSetUp and OneTimeTearDown failures are now shown on the test report. Individual test failures after OneTimeSetUp failure are no longer shown.

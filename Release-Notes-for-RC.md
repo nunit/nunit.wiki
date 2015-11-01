@@ -1,18 +1,22 @@
-###NUnit 3.0.0 Release Candidate - October 31, 2015
+###NUnit 3.0.0 Release Candidate - November 1, 2015
 
 ####Framework
 
-* The portable build now supports ASP.NET 5 and the new Core CLR.
-* `TestCaseAttribute` and `TestCaseData` now allow modifying the test name without replacing it entirely.
-* The framework Silverlight packages are now separate.
+ * The portable build now supports ASP.NET 5 and the new Core CLR.
+
+   **NOTE:** The `nunit3-console` runner cannot run tests that reference the portable build. 
+   You may run such tests using NUnitLite or a platform-specific runner.
+
+ * `TestCaseAttribute` and `TestCaseData` now allow modifying the test name without replacing it entirely.
+ * The Silverlight packages for are now separate downloads.
 
 ####NUnitLite
 
-* The NUnitLite runner now produces the same output display and XML results as the console runner when using features that are present in both runners.
+ * The NUnitLite runner now produces the same output display and XML results as the console runner.
 
 ####Engine
 
-* The format of the XML result file has been finalized
+ * The format of the XML result file has been finalized and documented.
 
 ####Console Runner
 
@@ -44,9 +48,11 @@
  * 940 Confirm or modify list of packages for release
  * 947 Breaking API change in ValueSourceAttribute
  * 949 Update copyright in NUnit Console
+ * 954 NUnitLite XML output is not consistent with the engine's
  * 955 NUnitLite does not display the where clause
  * 959 Restore filter options for NUnitLite portable build
  * 960 Intermittent failure of CategoryFilterTests
+ * 967 Run Settings Report is not being displayed.
 
 ###NUnit 3.0.0 Beta 5 - October 16, 2015
 

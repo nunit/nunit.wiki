@@ -2,12 +2,26 @@
 
 ####Framework
 
+* The portable build now supports ASP.NET 5 and the new Core CLR.
+* `TestCaseAttribute` and `TestCaseData` now allow modifying the test name without replacing it entirely.
+* The framework Silverlight packages are now separate.
+
+####NUnitLite
+
+* The NUnitLite runner now produces the same output display and XML results as the console runner when using features that are present in both runners.
+
 ####Engine
+
+* The format of the XML result file has been finalized
 
 ####Console Runner
 
+ * The console runner program is now called `nunit3-console`.
+ * Console runner output has been modified so that the summary comes at the end, to reduce the need for scrolling.
+
 ####Issues Resolved
 
+ *  59 Length of generated test names should be limited
  *  68 Customization of test case name generation
  * 404 Split tests between nunitlite.runner and nunit.framework
  * 575 Add support for ASP.NET 5 and the new Core CLR
@@ -27,7 +41,7 @@
  * 931 Remove beta warnings from NuGet packages
  * 936 Explicit skipped tests not displayed
  * 939 Installer complains about .NET even if already installed
- * 940 Confirm or modify list of packages for release closed:done is:build pri:high
+ * 940 Confirm or modify list of packages for release
  * 947 Breaking API change in ValueSourceAttribute
  * 949 Update copyright in NUnit Console
  * 955 NUnitLite does not display the where clause

@@ -8,6 +8,12 @@
 ##Framework
 
 ###Platforms
+ * The Silverlight packages for are now separate downloads.
+ * The portable build now supports ASP.NET 5 and the new Core CLR.
+
+   **NOTE:** The `nunit3-console` runner cannot run tests that reference the portable build. 
+   You may run such tests using NUnitLite or a platform-specific runner.
+
  * The NUnit framework may now be built for the .NET Core framework. Note that this is only available through building the source code. A binary will be available in the next release.
  * Added platform support for Windows 10 and fixed issues with Windows 8 and
    8.1 support
@@ -33,6 +39,8 @@
      * FileAssert, DirectoryAssert and file-related constraints
 
 ###Attributes
+ * `TestCaseAttribute` and `TestCaseData` now allow modifying the test name without replacing it entirely.
+
  * A new RetryAttribute allows retrying of failing tests.
  * Parameterized test cases now support nullable arguments.
  * Tests skipped due to ExplicitAttribute are now reported as skipped.
@@ -76,6 +84,7 @@
  * Unnecessary overloads of Assert.That and Assume.That have been removed.
  * The Pairwise strategy test case generation algorithm has been improved.
 
+ * The NUnitLite runner now produces the same output display and XML results as the console runner.
 ####Alpha 3
 
  * NUnitLite tests must reference both the nunit.framework and nunitlite assemblies.
@@ -134,6 +143,8 @@
    * Created Windows installer for the framework
 
 ##Engine
+
+ * The format of the XML result file has been finalized and documented.
 
 ####Beta 5
 
@@ -195,6 +206,9 @@
 
 
 ##Console Runner
+
+ * The console runner program is now called `nunit3-console`.
+ * Console runner output has been modified so that the summary comes at the end, to reduce the need for scrolling.
 
 ####Beta 5
 
@@ -275,6 +289,7 @@
  * 48 Explicit seems to conflict with Ignore
  * 54	Store message and stack trace in TestContext for use in TearDown
  * 55 Incorrect XML comments for CollectionAssert.IsSubsetOf
+ *  59 Length of generated test names should be limited
  * 60 NUnit should support async setup, teardown, fixture setup and fixture teardown.
  * 62   Matches(Constraint) does not work as expected
  * 63   Async support should handle Task return type without state machine
@@ -282,6 +297,7 @@
  * 65   Update NUnit Wiki to show the new location of samples
  * 66   Parallel Test Execution within test assemblies
  * 67   Allow Expected Result on simple tests
+ *  68 Customization of test case name generation
  * 70   EquivalentTo isn't compatible with IgnoreCase for dictioneries
  * 75   Async tests should be supported for projects that target .NET 4.0
  * 82   nunit-framework tests are timing out on Linux
@@ -311,7 +327,7 @@
  * 169	Design and implement distribution of NUnit packages
  * 171	Assert.That should work with any lambda returning bool
  * 175	Test Harness should return an error if any tests fail
- * 180	Errors in Linux CI build
+ * 180	 Errors in Linux CI build
  * 181	Replace NAnt with MsBuild / XBuild
  * 183	Standardize commandline options for test harness
  * 188	No output from NUnitLite when selected test is not found
@@ -343,7 +359,7 @@
  * 245	Multiple targets on action attributes not implemented
  * 246	C++ tests do not compile in VS2013
  * 247	Eliminate trace display when running tests in debug
- * 254	Finalize XML format for test results
+ * 254	 Finalize XML format for test results
  * 255	Add new result states for more precision in where failures occur
  * 256	ContainsConstraint break when used with AndConstraint
  * 257  TestCaseAttribute should not require parameters with default values to be specified.
@@ -406,29 +422,30 @@
  * 396	ApartmentAttribute
  * 397	CF nunitlite runner assembly has the wrong name
  * 403  Move ConsoleOptions.cs and Options.cs to Common and share...
+ * 404 Split tests between nunitlite.runner and nunit.framework
  * 407	Assert.Pass() with ]]> in message crashes console runner
- * 414	Simplify Assert overloads
+ * 414	 Simplify Assert overloads
  * 416	NUnit 2.x Framework Driver
- * 417	Complete work on NUnit projects
+ * 417	 Complete work on NUnit projects
  * 419  Create Windows Installer for NUnit.
- * 420	Create Settings file in proper location
+ * 420	 Create Settings file in proper location
  * 427  [TestFixture(Ignore=true)] should not be allowed.
- * 428	Add ExpectedExceptionAttribute to C# samples
+ * 428	 Add ExpectedExceptionAttribute to C# samples
  * 437  Errors in tests under Linux due to hard-coded paths.
- * 440	Automatic selection of Test Engine to use
+ * 440	 Automatic selection of Test Engine to use
  * 441  NUnit-Console should support --testlist option
  * 442  Add --stoponerror option back to nunit-console.
- * 450	Create master install that includes the framework, engine and console installs
+ * 450	 Create master install that includes the framework, engine and console installs
  * 454  Rare registry configurations may cause NUnit to fail
  * 456  Fix memory leak in RuntimeFramework.
  * 459  Remove the Mixed Platforms build configuration.
  * 468  Change default domain usage to multiple.
  * 469  Truncate string arguments in test names in order to limit the length.
  * 472 Overflow exception and DivideByZero exception from the RangeAttribute
- * 477	Assert does not work with ArraySegment
+ * 477	 Assert does not work with ArraySegment
  * 478  RepeatAttribute
  * 481  Testing multiple assemblies in nunitlite
- * 482	nunit-console has multiple errors related to -framework option
+ * 482 	nunit-console has multiple errors related to -framework option
  * 483	Adds constraint for asserting that a dictionary contains a particular key
  * 484	Missing file in NUnit.Console nuget package
  * 485	Can't run v2 tests with nunit-console 3.0
@@ -441,7 +458,7 @@
  * 512	Drop the .NET 3.5 build
  * 515	OSPlatform.IsMacOSX doesn't work
  * 517	V2 FrameworkDriver does not make use of passed in TestEventListener
- * 523	Provide an option to disable shadowcopy in NUnit v3
+ * 523	 Provide an option to disable shadowcopy in NUnit v3
  * 524 int and char do not compare correctly?
  * 528	V2 FrameworkDriver does not make use of passed in TestFilter
  * 530	Color display for Silverlight runner
@@ -462,6 +479,7 @@
  * 568  Isolate packaging from building
  * 570  ThrowsConstraint failure message should include stack trace of actual exception
  * 573	nunit-console hangs on Mac OS X after all tests have run
+ * 575 Add support for ASP.NET 5 and the new Core CLR
  * 576  Throws.ArgumentNullException would be nice
  * 577  Documentation on some members of Throws falsely claims that they return `TargetInvocationException` constraints
  * 579  No documentation for recommended usage of TestCaseSourceAttribute
@@ -520,6 +538,7 @@
  * 778 Build and build.cmd scripts invoke nuget.exe improperly
  * 780 Teamcity fix
  * 782 No sources for 2.6.4
+ * 783 Package separately for Silverlight
  * 784	Build Portable Framework on Linux
  * 790	Allow Extensions to provide data through an attribute
  * 794	Make it easier to debug tests as well as NUnit itself
@@ -530,25 +549,48 @@
  * 822	Test for Debugger in NUnitTestAssemblyRunner probably should not be in CF build
  * 824	Remove unused System.Reflection using statements
  * 826	Randomizer uniqueness tests fail randomly!
- * 828	Merge pull request #827 (issue 826)
+ * 828 	Merge pull request #827 (issue 826)
  * 830	Add ability to report test results synchronously to test runners
+ * 833 Intermittent failure of WorkItemQueueTests.StopQueue_WithWorkers
  * 837	Enumerators not disposed when comparing IEnumerables
  * 840	Add missing copyright notices
  * 844	Pull Request #835 (Issue #814) does not build in CF
- * 847	Add new --process:inprocess and --inprocess options
+ * 847	 Add new --process:inprocess and --inprocess options
  * 850	Test runner fails if test name contains invalid xml characters
- * 851	'Exclude' console option is not working in NUnit Lite
+ * 851	 'Exclude' console option is not working in NUnit Lite
  * 853	Cannot run NUnit Console from another directory
+ * 859 NUnit-Console output - move Test Run Summary to end
  * 860	Use CDATA section for message, stack-trace and output elements of XML
  * 863	Eliminate core engine
  * 865	Intermittent failures of StopWatchTests
+ * 867 Remove Warnings from Ignored tests
+ * 868 Review skipped tests
  * 869	Tests that use directory separator char to determine platform misreport Linux on MaxOSX
  * 870	NUnit Console Runtime Environment misreports on MacOSX
- * 874	Add .NET Core Framework
+ * 874 	Add .NET Core Framework
  * 878	Cannot exclude MacOSX or XBox platforms when running on CF
+ * 887 Move environment and settings elements to the assembly suite in the result file
  * 892	Fixed test runner returning early when executing more than one test run.
  * 894	Give nunit.engine and nunit.engine.api assemblies strong names
  * 896	NUnit 3.0 console runner not placing test result xml in --work directory
+ * 899 Colors for ColorConsole on grey background are too light
+ * 904 InternalPreserveStackTrace is not supported on all Portable platforms
+ * 914 Unclear error message from console runner when assembly has no tests
+ * 916 Console runner dies when test agent dies
+ * 918 Console runner --where parameter is case sensitive
+ * 920 Remove addins\nunit.engine.api.dll from NuGet package
+ * 929 Rename nunit-console.exe
+ * 931 Remove beta warnings from NuGet packages
+ * 936 Explicit skipped tests not displayed
+ * 939 Installer complains about .NET even if already installed
+ * 940 Confirm or modify list of packages for release
+ * 947 Breaking API change in ValueSourceAttribute
+ * 949 Update copyright in NUnit Console
+ * 954 NUnitLite XML output is not consistent with the engine's
+ * 955 NUnitLite does not display the where clause
+ * 959 Restore filter options for NUnitLite portable build
+ * 960 Intermittent failure of CategoryFilterTests
+ * 967 Run Settings Report is not being displayed.
 
 ####GitHub Issues from former nunit-console repository
 

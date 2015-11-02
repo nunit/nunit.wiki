@@ -38,6 +38,8 @@ The right-hand side of the comparison may be a sequence of non-blank, non-specia
   test=~TestCaseAttributeTest
 ```
 
+For matching regular expressions, NUnit users .NET's `Regex.IsMatch` method. For detailed information on the syntax of regular expressions in .NET, see https://msdn.microsoft.com/en-us/library/az24scfc%28v=vs.110%29.aspx.
+
 ####Filtering Based on Properties
 
 Although the syntax will accept any property name - including names that don't actually exist - filtering is only useful for existing, string-valued properties.  The following properties are created by NUnit and have string values:

@@ -3,7 +3,7 @@ The console command-line allows you to specify a filter, which will select which
 Some of the characters used in the expression, such as space, | or &am;, may have a special meaning when entered on the command-line. In such a case, you should place the expression in quotation marks. 
 
 ```
-        nunit3-console mytest.dll --where "cat == Urgent || Priority == High"
+  nunit3-console mytest.dll --where "cat == Urgent || Priority == High"
 ```
 
 ####Simple Expressions

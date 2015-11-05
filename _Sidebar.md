@@ -1,7 +1,7 @@
 **[[Home]]**<br/>
 **[[Release Notes]]**<br/>
 **[[License]]**<br/>
-  * [[Version Index]]**<br/>
+**[[Version Index]]**<br/>
 
 **Getting Started**
   * [[Installation]]

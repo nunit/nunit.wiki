@@ -6,6 +6,8 @@ Some of the characters used in the expression, such as space, | or &amp;, may ha
   nunit3-console mytest.dll --where "cat == Urgent || Priority == High"
 ```
 
+Note that TSL is handled by the NUnit engine but requires framework support to actually select the tests. The NUnit 3.0 framework supports it fully. See below for support limitations in NUnit V2 tests.
+
 ####Simple Expressions
 
 Simple Expressions are essentially comparisons, consisting of a key word or property name on the left-hand side, an operator and some constant value on the right-hand side. Here are some examples:
@@ -84,3 +86,9 @@ Because TSL contains special characters and may contain blank spaces, you will u
 ````
   nunit-console test.dll --where "method =~ /Source.*Test/ && class =~ 'My.Namespace.Classname'"
 ````
+
+####Support in NUnit V2
+
+The driver for NUnit V2 supports a subset of TSL. Because the V2 NUnit framework only allowed filtering on test names and categories, you may only use the `cat` and `test` keywords in comparisons. In addition, the regular expression operators `=~` and `!~` are not supported.
+
+If you use any of the unsupported keywords or operators with V2 tests, an error message is displayed and the tests are not run.

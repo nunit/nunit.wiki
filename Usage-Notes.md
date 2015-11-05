@@ -9,3 +9,4 @@
  * [[Parameterized Tests]]
  * [[Addin Replacement in the Framework]]
  * [[Counting Tests]]
+ * [[Parallel Test Execution]]

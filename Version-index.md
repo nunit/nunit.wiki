@@ -8,3 +8,8 @@ This is a list of internal version numbers used  by each of the NUnit 3 releases
 | 3.0.5674  | NUnit 3.0.0 Beta 3 |
 | 3.0.5610  | NUnit 3.0.0 Beta 2 |
 | 3.0.5562  | NUnit 3.0.0 Beta 1 |
+| 3.0.5509  | NUnit 3.0.0 Alpha 5 |
+| 3.0.5476  | NUnit 3.0.0 Alpha 4 |
+| 3.0.5446  | NUnit 3.0.0 Alpha 3 |
+| 3.0.5419  | NUnit 3.0.0 Alpha 2 |
+| 3.0.5378  | NUnit 3.0.0 Alpha 1 |

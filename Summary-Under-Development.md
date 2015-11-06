@@ -1,46 +1,37 @@
 ###UNDER CONSTRUCTION
 
-##General
+NUnit 3.0 is based on NUnit version 2, but with substantial redesign and a new codebase. This page summarizes what's different between NUnit 2.6.4, the last version 2 release, and NUnit 3.0.
 
-  * Changed license to MIT / X11
-  * MsBuild is now used for the build rather than NAnt
+##General Changes
+
+  * The previous NUnitLite framework, released as version 1.0, is now merged with the NUnit framework.
+  * The license for NUnit is now MIT / X11.
 
 ##Framework
 
 ###Platforms
- * The Silverlight packages for are now separate downloads.
- * The portable build now supports ASP.NET 5 and the new Core CLR.
-
-   **NOTE:** The `nunit3-console` runner cannot run tests that reference the portable build. 
-   You may run such tests using NUnitLite or a platform-specific runner.
-
- * The NUnit framework may now be built for the .NET Core framework. Note that this is only available through building the source code. A binary will be available in the next release.
- * Added platform support for Windows 10 and fixed issues with Windows 8 and
-   8.1 support
- * The Compact Framework version of the framework is now packaged separately
-   and will be distributed as a ZIP file and as a NuGet package.
- * Removed the dependency on Microsoft.Bcl.Async from the NUnit Framework assembly
-   targeting .NET 4.0. If you want to write async tests in .NET 4.0, you will need
-   to reference the NuGet package yourself.
- * Added async support to the portable version of NUnit Framework
- * We no longer create a separate framework build for .NET 3.5. The 2.0 and 3.5 builds were essentially the same, so the former should now be used under both runtimes.
- * The release includes two new framework builds: compact framework 3.5 and portable. The portable
-   library is compatible with .NET 4.5, Silverlight 5.0, Windows 8, Windows Phone 8.1,
-   Windows Phone Silverlight 8, Mono for Android and MonoTouch.
-   * New builds for .Net 3.5 and 4.0, compact framework 3.5
-  * The NUnitLite compact framework 2.0 build has been removed. 
-
- * Added Compact framework builds
- * A number of previously unsupported features are available for the Compact Framework:
-     * Generic methods as tests
-     * RegexConstraint
-     * TimeoutAttribute
-     * FileAssert, DirectoryAssert and file-related constraints
+ * The NUnit framework is now built for a number of different platforms:
+   * .NET 2.0
+   * .Net 4.0
+   * .NET 4.5 (also used for runtimes greater than 4.5)
+   * .NET Compact Framework 3.5
+   * Silverlight 5.0
+   * Portable Class Library supporting .NET 4.5+, Windows 8, Windows Phone 8.1 and Silverlight 8
+     * **Rob** What about ASP.NET 5, Windows 10, Core CLR?
+ * The Silverlight and Compact Framework packages are separate downloads.
+ * Users targeting .NET 4.0 who want to write async tests will need
+   to reference the Microsoft.Bcl.Async NuGet package.
 
 ###Attributes
+
+ * The following new attributes have been added:
+   * **TestFixtureSourceAttribute** is equivalent to TestCaseSource for fixtures.
+   * **RetryAttribute** allows retrying of failing tests.
+   * **LevelOfParallelismAttribute** and **ParallelizableAttribute** support test execution in parallel.
+   * **ApartmentAttribute** is used to specify the apartment in which a test should be run.
+
  * `TestCaseAttribute` and `TestCaseData` now allow modifying the test name without replacing it entirely.
 
- * A new RetryAttribute allows retrying of failing tests.
  * Parameterized test cases now support nullable arguments.
  * Tests skipped due to ExplicitAttribute are now reported as skipped.
  * The RangeAttribute has been extended to support more data types including 
@@ -49,16 +40,11 @@
    static.
  * RandomAttribute has been extended to add support for new data types including 
    uint, long, ulong, short, ushort, float, byte and sbyte
- * Added a new TestFixtureSource attribute which is the equivalent to TestCaseSource
-   but provides for instantiation of fixtures.
  * Significant improvements have been made in how NUnit deduces the type arguments of 
    generic methods based on the arguments provided.
- * The NUnit 2.x RepeatAttribute was added back into the framework.
- * <b>LevelOfParallelizationAttribute</b> has been renamed to <b>LevelOfParallelismAttribute</b>.
  * TestCaseAttribute now allows arguments with default values to be omitted. Additionaly, it accepts IncludePlatform and ExcludePlatform properties to specify the platforms on which the test case should be run.
  * TestFixture and TestCase attributes now enforce the requirement that a reason needs to be provided when ignoring a test.
  * SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods may now be async.
- * ApartmentAttribute has been added, replacing STAAttribute and MTAAttribute.
  * Multiple SetUpFixtures may be specified in a single namespace.
  * ActionAttributes now allow specification of multiple targets on the attribute as designed. This didn't work in the first alpha.
  * Action Attributes have been added with the same features as in NUnit 2.6.3.
@@ -66,7 +52,6 @@
  * ExpectedResult is now supported on simple (non-TestCase) tests.
  * The Ignore attribute now takes a named parameter Until, which allows specifying a date after which the test is no longer ignored.
  * The following new values are now recognized by PlatformAttribute: Win7, Win8, Win8.1, Win2012Server, Win2012ServerR2, NT6.1, NT6.2, 32-bit, 64-bit
- * TimeoutAttribute is now supported under Silverlight
  * ValuesAttribute may be used without any values on an enum or boolean argument. All possible values are used.
 
 ###Asserts
@@ -157,6 +142,8 @@
 
 ##Console Runner
 
+   **NOTE:** The `nunit3-console` runner cannot run tests that reference the portable build. 
+   You may run such tests using NUnitLite or a platform-specific runner.
  * The console runner program is now called `nunit3-console`.
  * Console runner output has been modified so that the summary comes at the end, to reduce the need for scrolling.
  * The console now displays all settings used by the engine to run tests as well as the filter used to select tests.

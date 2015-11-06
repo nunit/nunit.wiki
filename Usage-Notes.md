@@ -10,5 +10,3 @@
  * [[Addin Replacement in the Framework]]
  * [[Counting Tests]]
  * [[Parallel Test Execution]]
-   * [[Engine Parallel Test Execution]]
-   * [[Framework Parallel Test Execution]]

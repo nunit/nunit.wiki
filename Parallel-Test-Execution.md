@@ -2,9 +2,11 @@ NUnit 3.0 offers two forms of parallel execution, allowing tests to be run more 
 
 ####Parallel Execution of Multiple Assemblies
 
-This level of parallelism is simple to implement, provided that the tests in each assembly do not use common external resources such as files or databases. The engine runs the tests for each assembly in parallel in a separate process. This is the default when multiple test assemblies are run together.
+The NUnit test engine is able to offer a certain degree of parallelization by running the tests in each test assembly in a different Process. If tests are already split across multiple assemblies, this is the simplest way to improve performance through parallel execution.
 
-See [[Engine Parallel Test Execution]] for details.
+In order to use this level of parallelism is simple to implement, that the tests in each assembly must not use any common external resources such as files or databases. **This is the default behavior when running multiple assemblies together.**
+
+Normally, all the test processes run simultaneously. If you need to reduce the number of processes allowed to run at one time, you may specify a value for the `--agents` option on the nunit-console command-line. For example, if you are running tests in 10 different processes, a setting of `--agents=3` will allow no more than three of them to execute simultaneously.
 
 ####Parallel Execution within an Assembly
 

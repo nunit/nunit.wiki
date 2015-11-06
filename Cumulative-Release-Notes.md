@@ -24,15 +24,13 @@
    to reference the NuGet package yourself.
  * Added async support to the portable version of NUnit Framework
  * We no longer create a separate framework build for .NET 3.5. The 2.0 and 3.5 builds were essentially the same, so the former should now be used under both runtimes.
- * The Silverlight runner now displays output in color and includes any text output created by the tests.
- * The NUnit and NUnitLite frameworks have now been merged. There is no longer any distinction
-   between them in terms of features, although some features are not available on all platforms.
  * The release includes two new framework builds: compact framework 3.5 and portable. The portable
    library is compatible with .NET 4.5, Silverlight 5.0, Windows 8, Windows Phone 8.1,
    Windows Phone Silverlight 8, Mono for Android and MonoTouch.
    * New builds for .Net 3.5 and 4.0, compact framework 3.5
   * The NUnitLite compact framework 2.0 build has been removed. 
 
+ * Added Compact framework builds
  * A number of previously unsupported features are available for the Compact Framework:
      * Generic methods as tests
      * RegexConstraint
@@ -62,6 +60,19 @@
  * SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods may now be async.
  * ApartmentAttribute has been added, replacing STAAttribute and MTAAttribute.
  * Multiple SetUpFixtures may be specified in a single namespace.
+ * ActionAttributes now allow specification of multiple targets on the attribute as designed. This didn't work in the first alpha.
+ * Action Attributes have been added with the same features as in NUnit 2.6.3.
+ * The ExpectedExceptionAttribute is no longer supported. Use Assert.Throws() or Assert.That(..., Throws) instead for a more precise specification of where the exception is expected to be thrown.
+ * ExpectedResult is now supported on simple (non-TestCase) tests.
+ * The Ignore attribute now takes a named parameter Until, which allows specifying a date after which the test is no longer ignored.
+ * The following new values are now recognized by PlatformAttribute: Win7, Win8, Win8.1, Win2012Server, Win2012ServerR2, NT6.1, NT6.2, 32-bit, 64-bit
+ * TimeoutAttribute is now supported under Silverlight
+ * ValuesAttribute may be used without any values on an enum or boolean argument. All possible values are used.
+
+###Asserts
+ * Unnecessary overloads of Assert.That and Assume.That have been removed.
+ * Assert.NullOrEmpty is no longer supported (Use Is.Null.Or.Empty)
+ * FileAssert.Exists and FileAssert.DoesNotExist
 
 ###Constraints
  * New SupersetConstraint and Is.SupersetOf syntax complement SubsetConstraint.
@@ -69,9 +80,11 @@
  * When checking the equality of DateTimeOffset, you can now use the 
    WithSameOffset modifier
  * A new Constraint, <b>DictionaryContainsKeyConstraint</b>, may be used to test that a specified key is present in a dictionary.
+ * Does prefix operator supplies several added constraints.
+ * A new FileExistsConstraint has been added.
+ * You may now specify a tolerance using Within when testing equality of DateTimeOffset values.
 
 ###Other
-
  * TestContext.Random has also been extended to add support for new data types including 
    uint, long, ulong, short, ushort, float, byte, sbyte and decimal
  * Added GetString methods to NUnit.Framework.Internal.RandomGenerator to 
@@ -82,78 +95,50 @@
  * The class and method names of each test are included in the output xml where applicable.
  * String arguments used in test case names are now truncated to 40 rather than 20 characters.
  * String arguments over 20 characters in length are truncated when used as part of a test name.
- * Unnecessary overloads of Assert.That and Assume.That have been removed.
  * The Pairwise strategy test case generation algorithm has been improved.
+ * All addin support has been removed from the framework. Documentation of NUnit 3.0 extensibility features will be published in time for the beta release. In the interim, please ask for support on the nunit-discuss list.
+ * Legacy suites are no longer supported
+ * TestContext now has a method that allows writing to the XML output.
+ * TestContext.CurrentContext.Result now provides the error message and stack trace during teardown.
+ * NUnit no longer supports void async test methods. You should use a Task return Type instead.
+ * Parallel test execution is supported down to the Fixture level. Use ParallelizableAttribute to indicate types that may be run in parallel.
+ * Async tests are supported for .NET 4.0 if the user has installed support for them.
+ * The XML output now includes a start and end time for each test.
+ * TestContext is now supported and includes an additional property, <b>Random</b>, which may be used to generate repeatable random values for use in a test.
+ * The external framework API is now stable; internal interfaces are separate from API
+ * Tests may be run in parallel on separate threads
+ * Created new API for controlling framework
+ * Support for old style tests has been removed
 
+##NUnitLite
 
-
-  * All addin support has been removed from the framework. Documentation of NUnit 3.0 extensibility features will be published in time for the beta release. In the interim, please ask for support on the nunit-discuss list.
-  * ActionAttributes now allow specification of multiple targets on the attribute as designed. This didn't work in the first alpha.
-
-
-
-  * Legacy suites are no longer supported
-  * Assert.NullOrEmpty is no longer supported (Use Is.Null.Or.Empty)
-  * Action Attributes have been added with the same features as in NUnit 2.6.3.
-  * TestContext now has a method that allows writing to the XML output.
-  * TestContext.CurrentContext.Result now provides the error message and stack trace during teardown.
-  * Does prefix operator supplies several added constraints.
-
-
-   * NUnit no longer supports void async test methods. You should use a Task return Type instead.
-   * The ExpectedExceptionAttribute is no longer supported. Use Assert.Throws() or Assert.That(..., Throws) instead for a more precise specification of where the exception is expected to be thrown.
-   * Parallel test execution is supported down to the Fixture level. Use ParallelizableAttribute to indicate types that may be run in parallel.
-   * Async tests are supported for .NET 4.0 if the user has installed support for them.
-   * A new FileExistsConstraint has been added along with FileAssert.Exists and FileAssert.DoesNotExist
-   * ExpectedResult is now supported on simple (non-TestCase) tests.
-   * The Ignore attribute now takes a named parameter Until, which allows specifying a date after which the test is no longer ignored.
-   * The following new values are now recognized by PlatformAttribute: Win7, Win8, Win8.1, Win2012Server, Win2012ServerR2, NT6.1, NT6.2, 32-bit, 64-bit
-   * TimeoutAttribute is now supported under Silverlight
-   * ValuesAttribute may be used without any values on an enum or boolean argument. All possible values are used.
-   * You may now specify a tolerance using Within when testing equality of DateTimeOffset values.
-   * The XML output now includes a start and end time for each test.
-
-
-   * TestContext is now supported and includes an additional property, <b>Random</b>, which may be used to generate repeatable random values for use in a test.
-   * The external framework API is now stable; internal interfaces are separate from API
-   * Tests may be run in parallel on separate threads
-
-
-   * Created new API for controlling framework
-   * Support for old style tests has been removed
-
-
-   * Created a separate project for the framework and framework tests
-   * Created Windows installer for the framework
+ * The NUnitLite report output has been standardized to match that of nunit-console.
+ * The NUnitLite command-line has been standardized to match that of nunit-console where they share the same options.
+ * The NUnitLite runner now produces the same output display and XML results as the console runner.
+ * NUnitLite tests must reference both the nunit.framework and nunitlite assemblies.
+ * NUnitLite code is now merged with NUnit
+ * Added NUnitLite runner to the framework code
+ * The Silverlight runner now displays output in color and includes any text output created by the tests.
+ * The NUnit and NUnitLite frameworks have now been merged. There is no longer any distinction
+   between them in terms of features, although some features are not available on all platforms.
 
 ##Engine
 
  * The format of the XML result file has been finalized and documented.
-
  * The engine now runs multiple test assemblies in parallel by default
  * The output XML now includes more information about the test run, including the text of the command used, any engine settings and the filter used to select tests.
  * Extensions may now specify data in an identifying attribute, for use by the engine in deciding whether to load that extension.
-
  * We now use Cecil to examine assemblies prior to loading them.
  * Extensions are no longer based on Mono.Addins but use our own extension framework.
-
  * If the target framework is not specified, test assemblies that are compiled
-   to target .NET 4.5 will no longer run in .NET 4.0 compatibility mode 
-   
- * Added a core engine which is a non-extensible, minimal engine for use by 
-   devices and similar situations where reduced functionality is compensated 
-   for by reduced size and simplicity of usage. See
-   https://github.com/nunit/dev/wiki/Core-Engine for more information.
-
+   to target .NET 4.5 will no longer run in .NET 4.0 compatibility mode  
  * The engine API has now been finalized. It permits specifying a minimum version of the engine that a runner is able to use. The best installed version of the engine will be loaded. Third-party runners may override the selection process by including a copy of the engine in their installation directory and specifying that it must be used.
  * The V2 framework driver now uses the event listener and test listener passed to it by the runner. This corrects several outstanding issues  caused by events not being received and allows selecting V2 tests to  be run from the command-line, in the same way that V3 tests are selected.
-
  * The engine is now extensible using Mono.Addins. In this release, extension points are provided for FrameworkDrivers, ProjectLoaders and OutputWriters. The following addins are bundled as a part of NUnit:
    * A FrameworkDriver that allows running NUnit V2 tests under NUnit 3.0.
    * ProjectLoaders for NUnit and Visual Studio projects.
    * An OutputWriter that creates XML output in NUnit V2 format.
  * DomainUsage now defaults to Multiple if not specified by the runner
-
  * A driver is now included, which allows running NUnit 2.x tests under NUnit 3.0.
  * The engine can now load and run tests specified in a number of project formats:
    * NUnit (.nunit)
@@ -165,36 +150,26 @@
    * Support for the current C++ format (.csxproj) is not yet available
  * Creation of output files like TestResult.xml in various formats is now a
    service of the engine, available to any runner.
-
  * The logic of runtime selection has now changed so that each assembly runs by default
    in a separate process using the runtime for which it was built.
  * On 64-bit systems, each test process is automatically created as 32-bit or 64-bit,
    depending on the platform specified for the test assembly. 
 
-
-
 ##Console Runner
 
  * The console runner program is now called `nunit3-console`.
  * Console runner output has been modified so that the summary comes at the end, to reduce the need for scrolling.
-
  * The console now displays all settings used by the engine to run tests as well as the filter used to select tests.
  * The console runner accepts a new option --maxagents. If multiple assemblies are run in separate processes, this value may be used to limit the number that are executed simultaneously in parallel.
  * The console runner no longer accepts the --include and --exclude options. Instead, the new --where option provides a more general way to express which tests will be executed, such as --where "cat==Fast && Priority==High". See the docs for details of the syntax.
  * The new --debug option causes NUnit to break in the debugger immediately before tests are run. This simplifies debugging, especially when the test is run in a separate process.
-
-  * OneTimeSetUp and OneTimeTearDown failures are now shown on the test report. Individual test failures after OneTimeSetUp failure are no longer shown.
-
+ * OneTimeSetUp and OneTimeTearDown failures are now shown on the test report. Individual test failures after OneTimeSetUp failure are no longer shown.
  * If the console is run without arguments, it will now display help
-
  * The console now defaults to not using shadowcopy. There is a new option **--shadowcopy** to turn it on if needed.
-
  * New options supported:
    * --testlist provides a list of tests to run in a file
    * --stoponerror indicates that the run should terminate when any test fails.
-
  * The command-line may now include any number of assemblies and/or supported projects.
-
  * The console runner now runs tests in a separate process per assembly by default. They may
    still be run in process or in a single separate process by use of command-line options.
  * The console runner now starts in the highest version of the .NET runtime available, making
@@ -202,25 +177,10 @@
  * The -x86 command-line option is provided to force execution in a 32-bit process on a 64-bit system.
  * A writeability check is performed for each output result file before trying to run the tests.
  * The -teamcity option is now supported.
-
-  * The console runner no longer displays test results in the debugger.
-  * The console runner now automatically detects 32- versus 64-bit test assemblies.
-  * Both nunit-console and NUnitLite now display output in color.
-  * The console runner refuses to run tests build with older versions of NUnit. A plugin will be available to run older tests in the future.
-
-##NUnitLite
-
-  * The NUnitLite report output has been standardized to match that of nunit-console.
-  * The NUnitLite command-line has been standardized to match that of nunit-console where they share the same options.
-
- * The NUnitLite runner now produces the same output display and XML results as the console runner.
-
-
- * NUnitLite tests must reference both the nunit.framework and nunitlite assemblies.
-
-   * NUnitLite code is now merged with NUnit
-   * Added NUnitLite runner to the framework code
-   * Added Compact framework builds
+ * The console runner no longer displays test results in the debugger.
+ * The console runner now automatically detects 32- versus 64-bit test assemblies.
+ * Both nunit-console and NUnitLite now display output in color.
+ * The console runner refuses to run tests build with older versions of NUnit. A plugin will be available to run older tests in the future.
 
 ##Issues Resolved
 

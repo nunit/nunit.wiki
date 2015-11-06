@@ -1,5 +1,7 @@
 ###NUnit 3.0.0 Release Candidate 2 - November 6, 2015
 
+####Issues Resolved
+
  * 970 Define PARALLEL in CF build of nunitlite
  * 978 It should be possible to determine version of NUnit using nunit console tool
  * 982 Document relation of assembly versions to release packages

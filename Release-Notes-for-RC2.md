@@ -1,0 +1,9 @@
+###NUnit 3.0.0 Release Candidate 2 - November 6, 2015
+
+ * 970 Define PARALLEL in CF build of nunitlite
+ * 978 It should be possible to determine version of NUnit using nunit console tool
+ * 982 Document relation of assembly versions to release packages
+ * 983 Inconsistent return codes depending on ProcessModel
+ * 990 V2 driver is passing invalid filter elements to NUnit V2
+ * 991 Mono.Options should not be exposed to public directly
+ * 993 Give error message when a regex filter is used with NUnit V2

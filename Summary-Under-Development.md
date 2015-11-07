@@ -5,20 +5,29 @@ NUnit 3.0 is based on NUnit version 2, but with substantial redesign and a new c
 ##General Changes
 
   * The previous NUnitLite framework, released as version 1.0, is now merged with the NUnit framework.
+
   * The license for NUnit is now MIT / X11.
 
 ##Framework
 
 ###Platforms
+
  * The NUnit framework is now built for a number of different platforms:
-   * .NET 2.0
-   * .Net 4.0
    * .NET 4.5 (also used for runtimes greater than 4.5)
-   * .NET Compact Framework 3.5
+   * .Net 4.0
+   * .NET 2.0
+   * Portable Class Library supporting 
+     * .NET 4.5+
+     * .NET Core (Universal Windows Apps 10+, DNX Core 5+)
+     * Windows 8
+     * Windows Phone 8 (Silverlight)
+     * Universal (Windows Phone 8.1+, Windows 8.1+), 
+     * Xamarin (MonoTouch, MonoAndroid, Xamarin iOS Universal)
    * Silverlight 5.0
-   * Portable Class Library supporting .NET 4.5+, Windows 8, Windows Phone 8.1 and Silverlight 8
-     * **Rob** What about ASP.NET 5, Windows 10, Core CLR?
- * The Silverlight and Compact Framework packages are separate downloads.
+   * .NET Compact Framework 3.5
+
+ * The Silverlight and Compact Framework builds are separate downloads for those who need them.
+
  * Users targeting .NET 4.0 who want to write async tests will need
    to reference the Microsoft.Bcl.Async NuGet package.
 
@@ -30,24 +39,22 @@ NUnit 3.0 is based on NUnit version 2, but with substantial redesign and a new c
    * **LevelOfParallelismAttribute** and **ParallelizableAttribute** support test execution in parallel.
    * **ApartmentAttribute** is used to specify the apartment in which a test should be run.
 
- * `TestCaseAttribute` and `TestCaseData` now allow modifying the test name without replacing it entirely.
+ * The following attributes have been modified:
+   * `TestCaseAttribute` and `TestCaseData` now allow modifying the test name without replacing it entirely.
+   * The RangeAttribute has been extended to support more data types including uint, long and ulong
+   * The named members of the TestCaseSource and ValueSource attributes must now be static.
+   * RandomAttribute has been extended to add support for new data types including uint, long, ulong, short, ushort, float, byte and sbyte
+   * TestCaseAttribute now allows arguments with default values to be omitted. Additionaly, it accepts IncludePlatform and ExcludePlatform properties to specify the platforms on which the test case should be run.
+   * TestFixture and TestCase attributes now enforce the requirement that a reason needs to be provided when ignoring a test.
+   * SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods may now be async.
+   * Multiple SetUpFixtures may be specified in a single namespace.
+   * ActionAttributes now allow specification of multiple targets on the attribute as designed. This didn't work in the first alpha.
+   * Action Attributes have been added with the same features as in NUnit 2.6.3.
 
  * Parameterized test cases now support nullable arguments.
  * Tests skipped due to ExplicitAttribute are now reported as skipped.
- * The RangeAttribute has been extended to support more data types including 
-   uint, long and ulong
- * The named members of the TestCaseSource and ValueSource attributes must now be
-   static.
- * RandomAttribute has been extended to add support for new data types including 
-   uint, long, ulong, short, ushort, float, byte and sbyte
  * Significant improvements have been made in how NUnit deduces the type arguments of 
    generic methods based on the arguments provided.
- * TestCaseAttribute now allows arguments with default values to be omitted. Additionaly, it accepts IncludePlatform and ExcludePlatform properties to specify the platforms on which the test case should be run.
- * TestFixture and TestCase attributes now enforce the requirement that a reason needs to be provided when ignoring a test.
- * SetUp, TearDown, OneTimeSetUp and OneTimeTearDown methods may now be async.
- * Multiple SetUpFixtures may be specified in a single namespace.
- * ActionAttributes now allow specification of multiple targets on the attribute as designed. This didn't work in the first alpha.
- * Action Attributes have been added with the same features as in NUnit 2.6.3.
  * The ExpectedExceptionAttribute is no longer supported. Use Assert.Throws() or Assert.That(..., Throws) instead for a more precise specification of where the exception is expected to be thrown.
  * ExpectedResult is now supported on simple (non-TestCase) tests.
  * The Ignore attribute now takes a named parameter Until, which allows specifying a date after which the test is no longer ignored.

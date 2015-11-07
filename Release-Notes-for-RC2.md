@@ -1,4 +1,4 @@
-###NUnit 3.0.0 Release Candidate 2 - November 6, 2015
+###NUnit 3.0.0 Release Candidate 2 - November 8, 2015
 
 ####Issues Resolved
 
@@ -9,3 +9,4 @@
  * 990 V2 driver is passing invalid filter elements to NUnit V2
  * 991 Mono.Options should not be exposed to public directly
  * 993 Give error message when a regex filter is used with NUnit V2
+ * 997 Add missing XML documentation

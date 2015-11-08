@@ -9,7 +9,7 @@
 
 <h3>Downloading the Zip File</h3>
 
-<p>Download the latest binary zip from our <a href="http://nunit.org/index.php?p=download">Download</a> page ot from <a href="https://github.com/nunit/nunit/releases">GitHub</a>. Unzip the file into any convenient directory.</p>
+<p>Download the latest binary zip from our <a href="http://nunit.org/index.php?p=download">Download</a> page or from <a href="https://github.com/nunit/nunit/releases">GitHub</a>. Unzip the file into any convenient directory.</p>
 
 <p>If you would like be able to run nunit3-console from the commandline, put the bin directory, containing nunit3-console.exe on your path.</p>
 

@@ -42,7 +42,7 @@ Without the V2 driver, only version 3.0 and higher tests may be run.
 <tr><th>--inprocess</th>
     <td>This option is a synonym for --process=Single</td></tr>
 
-<tr><th>--maxagents=NUMBER</th>
+<tr><th>--agents=NUMBER</th>
     <td>NUMBER of agents that may be allowed to run simultaneously. If not specified, all agent processes run tests at the same time, whatever the number of assemblies.</td></tr>
     
 <tr><th>--domain=DOMAIN</th>

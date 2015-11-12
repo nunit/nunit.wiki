@@ -38,6 +38,7 @@ This table lists all the attributes supported by NUnit.
 | [[TestCaseSource Attribute]]      ||
 | [[TestFixture Attribute]]         ||
 | [[TestFixtureSetup Attribute]]    ||
+| [[TestFixtureSource Attribute]]   ||
 | [[TestFixtureTeardown Attribute]] ||
 | [[TestOf Attribute]]              ||
 | [[Theory Attribute]]              ||

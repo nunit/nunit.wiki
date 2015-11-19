@@ -25,7 +25,6 @@ The following key words are recognized on the left-hand side of the comparison:
   * `name` - The test name assigned by NUnit, e.g. TestMethod(5)
   * `class` - The full name of the class containing the test, e.g. My.Name.Space.TestFixture
   * `method` - The name of the method, e.g. TestMethod
-  * `id` - The id NUnit assigned to the test, e.g. 1-1014
   * `cat` - A category assigned to the test, e.g. SmokeTests
 
 If the left-hand side of the comparison does not consist of a key word, it is treated as the name of a property on the test whose value is to be checked. See below for restrictions on use of properties.
@@ -63,6 +62,10 @@ Although the syntax will accept any property name - including names that don't a
 In general, these properties were not created with filtering in mind, but you can use them if it suits your needs. Using the Category property currently accomplishes the same thing as the cat keyword. You should be aware that the use of these properties by NUnit is considered an implementation detail and they may change in the future.
 
 We envision that most filtering by property will be based on user-defined properties, created for this purpose by inheriting from [[Property Attribute]]. When defining a property, you should keep the limitation to string values in mind. For example, a PriorityAttribute taking values of "High", "Medium" and "Low" could be used for filtering, while one that took the integers 1, 2 and 3 could not.
+
+####Filtering by Test Id
+
+In addition to the left-hand-side items listed, NUnit supports filtering by the test id through the `id` keyword. The id may only be selected using the `==` operator and is intended only for use by programs that have explored the tests and cached the ids, not for general use by users. The reason for this restriction is that users have no way of predicting the id that will be assigned to a test. The id is not persistent across test runs and it's format can differ between different framework drivers.
 
 ####Compound Expressions
 

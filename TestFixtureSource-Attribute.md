@@ -18,7 +18,7 @@ public class MyTestClass
 
     ...
 
-    static object [] FixtureArgs{
+    static object [] FixtureArgs = {
         new object[] { "Question", 1 },
         new object[] { "Answer", 42 }
     };

@@ -59,7 +59,7 @@ namespace NUnitTests
   };
 }
 
-#include &quot;cppsample.h&quot;
+#include "cppsample.h"
 
 namespace NUnitTests {
   // ...

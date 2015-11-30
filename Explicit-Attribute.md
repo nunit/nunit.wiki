@@ -30,18 +30,20 @@ namespace NUnit.Tests
 ```
 
 #####Visual Basic
-```vb
+
+```VB
 Imports System
 Imports Nunit.Framework
 
 Namespace Nunit.Tests
 
-  &lt;TestFixture(), Explicit()&gt;
+  <TestFixture(), Explicit()>
   Public Class ExplicitTests
-    &#39; ...
+    ' ...
   End Class
 End Namespace
 ```
+
 #####C++
 ```C++
 using namespace System;
@@ -89,10 +91,9 @@ Imports Nunit.Framework
 
 Namespace Nunit.Tests
 
-  &lt;TestFixture()&gt;
-  Public Class SuccessTests
-    &lt;Test(), Explicit()&gt; Public Sub ExplicitTest()
-      &#39; ...
+  <TestFixture()> Public Class SuccessTests
+    <Test(), Explicit()> Public Sub ExplicitTest()
+      ' ...
     End Sub
   End Class
 End Namespace
@@ -100,7 +101,7 @@ End Namespace
 
 #####C++
 ```c++
-#using &lt;Nunit.Framework.dll&gt;
+#using <Nunit.Framework.dll>
 using namespace System;
 using namespace NUnit::Framework;
 
@@ -113,7 +114,7 @@ namespace NUnitTests
   };
 }
 
-#include &quot;cppsample.h&quot;
+#include "cppsample.h"
 
 namespace NUnitTests {
   // ...

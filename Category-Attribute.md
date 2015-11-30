@@ -17,7 +17,7 @@ namespace NUnit.Tests
   using NUnit.Framework;
 
   [TestFixture]
-  [Category(&quot;LongRunning&quot;)]
+  [Category("LongRunning")]
   public class LongRunningTests
   {
     // ...
@@ -38,7 +38,7 @@ namespace NUnit.Tests
   public class SuccessTests
   {
     [Test]
-    [Category(&quot;Long&quot;)]
+    [Category("Long")]
     public void VeryLongTest()
     { /* ... */ }
 }

@@ -2,6 +2,7 @@ This is an index of internal version numbers used  by each of the NUnit 3 releas
 
 |  Version  |  Release   |
 |-----------|------------|
+| 3.0.5813  | Nunit 3.0.1 |
 | 3.0.5797  | NUnit 3.0.0 Final Release |
 | 3.0.5795  | NUnit 3.0.0 Release Candidate 3 |
 | 3.0.5790  | NUnit 3.0.0 Release Candidate 2 |

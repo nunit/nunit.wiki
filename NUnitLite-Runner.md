@@ -18,7 +18,7 @@ To run tests under NUnitLite, proceed as follows:
    ```C#
     public static void Main(string[] args)
     {
-      new Autorun().Execute(args);
+      new AutoRun().Execute(args);
     }
    ```
 

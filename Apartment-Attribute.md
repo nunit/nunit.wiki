@@ -54,13 +54,13 @@ public class FixtureRequiringSTA
 [TestFixture]
 public class AnotherFixture
 {
-  [Test, ApartmentState(ApartmentSTate.MTA)]
+  [Test, ApartmentState(ApartmentState.MTA)]
   public void TestRequiringMTA()
   {
     // This test will run in the MTA.
   }
   
-  [Test, ApartmentState(ApartmentSTate.STA)]
+  [Test, ApartmentState(ApartmentState.STA)]
   public void TestRequiringSTA()
   {
     // This test will run in the STA.

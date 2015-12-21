@@ -15,7 +15,7 @@ Is.SubsetOf( IEnumerable )
 <h4>Example of Use</h4>
 
 ```C#
-int[] iarray = new int[] { 1, 2, 3 };
-Assert.That( new int[] { 1, 3 }, Is.SubsetOf( iarray ) );
+int[] iarray = new int[] { 1, 3 };
+Assert.That( iarray, Is.SubsetOf( new int[] { 1, 2, 3 }) );
 ```
 

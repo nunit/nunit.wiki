@@ -20,13 +20,16 @@ namespace NUnit.Tests
   [TestFixture]
   public class SuccessTests
   {
-    [OneTimeSetUp] public void Init()
+    [OneTimeSetUp]
+    public void Init()
     { /* ... */ }
 
-    [OneTimeTearDown] public void Cleanup()
+    [OneTimeTearDown]
+    public void Cleanup()
     { /* ... */ }
 
-    [Test] public void Add()
+    [Test]
+    public void Add()
     { /* ... */ }
   }
 }

@@ -16,6 +16,6 @@ Is.SupersetOf( IEnumerable )
 
 ```C#
 int[] iarray = new int[] { 1, 2, 3 };
-Assert.That( new int[] { 1, 3 }, Is.SupersetOf( iarray ) );
+Assert.That( iarray, Is.SupersetOf( new int[] { 1, 3 }) );
 ```
 

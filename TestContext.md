@@ -74,12 +74,12 @@ Gets a representation of the current test, with the following properties:
 Gets a representation of the test result, with the following properties:
 
  * **Outcome** - A `ResultState` representing the outcome of the test. `ResultState` has the following properties:
-   * **Status** - A `TestStatus` with possible values
+   * **Status** - A `TestStatus` with four possible values:
      * Inconclusive
      * Skipped
      * Passed
      * Failed
-   * **Label** - An optional string value, which further characterizes the result
+   * **Label** - An optional string value, which can provide sub-categories for each Status. See below for a list of common outcomes supported internally by NUNit.
    * **Site** - A `FailureSite` value, indicating the stage of execution in which the test generated its result. Possible values are
      * Test
      * SetUp
@@ -88,6 +88,19 @@ Gets a representation of the test result, with the following properties:
      * Child
 
 Although the outcome of the test may be accessed during setup or test execution, it only has a useful value in the teardown stage.
+
+#####Common Outcomes
+
+The following is a list of outcomes currently produced by NUnit. Others may be added in the future.
+   * Success: the test passed. (Status=Passed)
+   * Inconclusive: the test was inconclusive. (Status=Inconclusive)
+   * Failure: a test assertion failed. (Status=Failed, Label=empty)
+   * Error = an unexpected exception occurred. (Status=Failed, Label=Error)
+   * NotRunnable: the test was invalid and could not be run. (Status=Failed, Label=Invalid)
+   * Cancelled: the user cancelled while this test was running. (Status=Failed, Label=Cancelled)
+   * Ignored: the test was ignored. (Status=Skipped, Label=Ignored)
+   * Explicit: the test was not run because it is marked Explicit. (Status=Skipped, Label=Explicit)
+   * Skipped: the test was skipped for some other reason. (Status=Skipped, Label=empty)
 
 ####TestDirectory
 

@@ -43,7 +43,7 @@ Without the V2 driver, only version 3.0 and higher tests may be run.
     <td>This option is a synonym for --process=Single</td></tr>
 
 <tr><th>--agents=NUMBER</th>
-    <td>NUMBER of agents that may be allowed to run simultaneously. If not specified, all agent processes run tests at the same time, whatever the number of assemblies.</td></tr>
+    <td>NUMBER of agents that may be allowed to run simultaneously assuming you are not running inprocess. If not specified, all agent processes run tests at the same time, whatever the number of assemblies. This setting is used to control running your assemblies in parallel.</td></tr>
     
 <tr><th>--domain=DOMAIN</th>
     <td>DOMAIN isolation for test assemblies.  Values: None, Single, Multiple. If not specified, defaults to Separate for a single assembly or Multiple for more than one.</td></tr>
@@ -64,7 +64,7 @@ Without the V2 driver, only version 3.0 and higher tests may be run.
     <td>Set the random SEED used to generate test cases.</td></tr>
     
 <tr><th>--workers=NUMBER</th>
-    <td>Specify the NUMBER of worker threads to be used in running tests.</td></tr>
+    <td>Specify the NUMBER of worker threads to be used in running tests. This setting is used to control running your tests in parallel and is used in conjunction with the [[Parallelizable Attribute]]. If not specified, workers defaults to the number of processors on the machine, or 2, whichever is greater.</td></tr>
     
 <tr><th>--stoponerror</th>
     <td>Stop run immediately upon any test failure or error.</td></tr>

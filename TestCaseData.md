@@ -23,23 +23,13 @@ public class MyDataClass
             yield return new TestCaseData( 12, 3 ).Returns( 4 );
             yield return new TestCaseData( 12, 2 ).Returns( 6 );
             yield return new TestCaseData( 12, 4 ).Returns( 3 );
-            yield return new TestCaseData( 0, 0 )
-                .SetName("DivideByZero")
-                .SetDescription("An exception is expected");
         }
     }  
 }
 ```
 
 This example uses the fluent interface supported by <b>TestCaseData</b>
-to make the program more readable. The last yield statement above  is equivalent to
-
-```C#
-      TestCaseData data = new TestCaseData(0,0);
-      data.TestName = "DivideByZero";
-      data.Description = "An exception is expected";
-      yield return data;
-```
+to make the program more readable.
 
 **TestCaseData** supports the following properties
 and methods, which may be appended to an instance in any order.

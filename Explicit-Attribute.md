@@ -1,17 +1,16 @@
-The Explicit attribute causes a test or test fixture to be ignored unless it is 
+The Explicit attribute causes a test or test fixture to be skipped unless it is 
 explicitly selected for running. The test or fixture will be run if it is 
-selected in the gui, if its name is specified on the console runner command 
-line as the fixture to run or if it is included by use of a Category filter.
+selected by name or if it is included by use of a filter. Note that a **not**
+filter, which excludes certain tests, is not treated as an explicit selection
+and never causes an explicit test to be run.
 
 An optional string argument may be used to give the reason for marking
 the test Explicit.
 
 If a test or fixture with the Explicit attribute is encountered in the course of 
 running tests, it is skipped unless it has been specifically selected by one
-of the above means. The test does not affect the outcome of the run at all:
-it is not considered as ignored and is not even counted in the total number
-of tests. In the gui, the tree node for the test remains gray and the
-status bar color is not affected.
+of the above means. The test does not affect the overall result of the test run.
+Explicit tests are displayed in the gui as skipped.
 	
 <h4>Test Fixture Syntax</h4>
 #####C\# #####

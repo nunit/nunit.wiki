@@ -21,13 +21,13 @@ values using `Convert.ChangeType()` before supplying it to the test.
 which may also carry other attributes providing test data.
 The method may optionally be marked with the [[Test Attribute]] as well.
 
-By using the named parameter `Result` this test set may be simplified
+By using the named parameter `ExpectedResult` this test set may be simplified
 further:
 
 ```C#
-[TestCase(12,3, Result=4)]
-[TestCase(12,2, Result=6)]
-[TestCase(12,4, Result=3)]
+[TestCase(12,3, ExpectedResult=4)]
+[TestCase(12,2, ExpectedResult=6)]
+[TestCase(12,4, ExpectedResult=3)]
 public int DivideTest(int n, int d)
 {
   return( n / d );

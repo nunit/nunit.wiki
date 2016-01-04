@@ -72,7 +72,7 @@ public class AbstractFixtureBase
 }
 
 [TestFixture(typeof(string))]
-public class DerivedFixture&lt;T&gt; : AbstractFixtureBase
+public class DerivedFixture<T> : AbstractFixtureBase
 {
     ...
 }

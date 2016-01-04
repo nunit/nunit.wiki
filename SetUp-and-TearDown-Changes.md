@@ -4,7 +4,7 @@ Existing NUnit 2.6.4 attributes used for SetUp and TearDown were
 
   * SetUpAttribute
   * TearDownAttribute
-  * TestFixtureSetUpAttrribute
+  * TestFixtureSetUpAttribute
   * TestFixtureTearDownAttribute
   * SetUpFixtureAttribute
 

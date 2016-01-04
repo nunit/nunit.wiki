@@ -154,7 +154,7 @@ the following forms:</p>
 <p>If --explore is used without any specification following, a list of
 test cases is output to the console.</p>
 
-<p>If none of the options {--result, --explore, --noxml} is used,
+<p>If neither --result nor --explore is used,
 NUnit saves the results to TestResult.xml in nunit3 format.</p>
 
 <p>Any transforms provided must handle input in the native nunit3 format.</p>

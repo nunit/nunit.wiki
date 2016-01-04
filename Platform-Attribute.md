@@ -40,7 +40,7 @@ namespace NUnit.Tests
   public class SuccessTests
   {
     [Test]
-    [Platform(Exclude=&quot;Win98,WinME&quot;)]
+    [Platform(Exclude="Win98,WinME")]
     public void SomeTest()
     { /* ... */ }
 }

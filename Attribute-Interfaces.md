@@ -1,4 +1,4 @@
-###DRAFT IN PROCESS
+###OUT OF DATE - UPDATE IN PROCESS
 
 NUnit 3.0 implements a great deal of its functionality in its attributes. This functionality is accessed through a number of standard interfaces, which are implemented by the attributes. This technical note describes the interfaces used on NUnit attributes and recognized by NUnit when loading or running tests.
 

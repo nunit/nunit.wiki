@@ -41,7 +41,7 @@ Assert.That( SomeMethod, Throws.TypeOf<ArgumentException>()
 Assert.That( SomeMethod, Throws.ArgumentException );
 Assert.That( SomeMethod, Throws.TargetInvocationException
                     .With.InnerException.TypeOf<ArgumentException>());
-Assert.That(() => throw ArgumentException, Throws.ArgumentException);
+Assert.That(() => { throw new ArgumentException(); }, Throws.ArgumentException);
 ```
 
 <h4>Notes</h4>

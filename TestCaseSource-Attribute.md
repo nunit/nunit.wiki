@@ -13,7 +13,7 @@ Consider a test of the divide operation, taking three arguments: the numerator, 
 ```C#
 public class MyTestClass
 {
-    [TestCaseSource("DivideCases)]
+    [TestCaseSource("DivideCases")]
     public void DivideTest(int n, int d, int q)
     {
         Assert.AreEqual( q, n / d );
